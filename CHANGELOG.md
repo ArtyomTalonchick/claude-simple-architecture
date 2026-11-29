@@ -15,6 +15,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `source: src/orders/, as it is`. The diff modes are as before. Word budgets raised to fit: the reviewer agent
   1950→2100 — a repeated Glob pattern was cut first, and the rest is new text; `README.md` 600→650 — the file was
   at its budget.
+- The frame of an eval suite for the `architecture-reviewer` agent, in `evals/`, run with `claude plugin eval` and
+  not by `node --test`: one trial case with a small fixture project that holds one known violation, and graders
+  for the file of the finding, the number of findings and its reason — never the name of a rule. A run needs no
+  shell, on Windows too. How a case is written and how the suite is run: `docs/evals.md`.
 
 ## [0.3.4] — 2026-11-27
 

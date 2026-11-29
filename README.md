@@ -32,6 +32,8 @@ claude --plugin-dir path/to/claude-simple-architecture
 claude plugin validate .
 ```
 
+The evals of the reviewer: [docs/evals.md](docs/evals.md).
+
 ## How the rules are organised
 
 - **Core rules** apply to every project. They describe structure — layers, module boundaries, dependency
