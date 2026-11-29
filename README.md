@@ -88,6 +88,9 @@ diff, and reports each finding as `file:line`, the rule it breaks and why — or
 Ask for it before you commit, for example: "Run the architecture-reviewer agent on my changes." By default it
 reviews staged and unstaged changes against `HEAD`; you can pass a commit range or a list of files instead.
 
+To check code as it lies on disk, with no diff, pass a folder or files to review "as they are" and the path of
+the project root. The reviewer reads every file under the path in full and runs no git command.
+
 ## License
 
 [MIT](LICENSE)

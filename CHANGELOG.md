@@ -5,6 +5,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- The `architecture-reviewer` agent reviews code as it lies on disk, with no diff: the caller passes a folder or
+  files to review "as they are" and the path of the project root. The reviewer reads every file under the path in
+  full, counts every line as added, reads the config at the root the caller names and runs no git or shell command
+  — Read, Grep and Glob only — so it works in a folder with no git history. The users of a file are searched in
+  the whole project, and the first line of the report names the source, for example
+  `source: src/orders/, as it is`. The diff modes are as before. Word budgets raised to fit: the reviewer agent
+  1950→2100 — a repeated Glob pattern was cut first, and the rest is new text; `README.md` 600→650 — the file was
+  at its budget.
+
 ## [0.3.4] — 2026-11-27
 
 ### Added
