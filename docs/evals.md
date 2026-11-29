@@ -138,7 +138,8 @@ the fixture's config — is a sentence of its own before it.
 
    The JSON result holds the graded report only with an LLM grader. For a clean case add `--keep-temp` and read
    the last message in the `trace.jsonl` the result names as `tracePath`; the kept folders are deleted by hand.
-5. Add the case and its result to the table below. A case the reviewer fails stays as it is and is marked.
+5. Add the case to the table below. A case the reviewer fails stays as it is: the next baseline records its
+   result and the reason.
 
 ## Run the suite
 
@@ -162,61 +163,154 @@ the agent, and the reviewer reads the config, the fixture and the rules with Rea
 granted a shell would not run on Windows outside WSL.
 
 One run of a fixture with one violation takes about a minute and costs about $0.5 on the account's default
-model; with four violations, about a minute and a half and $0.56. On `claude-sonnet-5-5` a run takes 25 to 50
-seconds and costs $0.21 to $0.25. The LLM graders add less than a cent.
+model; with four violations, about a minute and a half and $0.56. On `claude-sonnet-5-5` a run takes 30 to 75
+seconds and costs $0.15 to $0.31, and the whole suite of 32 cases, once each with `-j 8`, takes a little over
+three minutes and costs about $7.6. The LLM graders add less than a cent to a run.
+
+## The baseline
+
+`evals/baseline.json` is the kept result of the suite: what a later run is compared with. It names the commit it
+was run on, the model, the date, the version of `claude` and of the plugin, and for each invocation the number
+of runs, the time and the cost — the cost of a baseline says how often the suite can be run. For each run of a
+case it keeps the score, each grader's result, the number of findings the report stated, the time and the cost.
+
+It is not the raw result of `--json`: that one holds full paths of the machine it was run on and the whole text
+of every report. `evals/compare.mjs --keep` writes the kept form from it.
+
+To make a baseline:
+
+1. Commit first: the working tree has no change in `skills/`, `agents/` or `evals/`, so that the result belongs
+   to one commit.
+2. Run the suite as above, on `claude-sonnet-5-5`, with `--json <suite>.json` outside the repository.
+3. Run each case that failed twice more, each into a file of its own:
+
+   ```
+   claude plugin eval . --case <name> --ablation none --runs 2 -j 2 --model <model> --no-publish --json <name>.json
+   ```
+
+4. Write the kept form — the suite's result first, then the others, whose runs are added to their cases:
+
+   ```
+   node evals/compare.mjs --keep --commit <sha> --out evals/baseline.json <suite>.json <name>.json ...
+   ```
+
+5. Read the report of every run that failed — `evidence` of an LLM grader in the raw result — and rewrite the
+   list below: each case that failed, with its three results and the reason.
+
+The number of findings of a run is read from the report an LLM grader was given. A clean case has no such grader:
+its number is 0 when `no-findings` passed and is not known when it failed — `null` in the file, `?` in a
+comparison.
+
+### The baseline of 2026-11-29
+
+Commit `c3b15c0`: the rules of 0.3.4 and the reviewer that reviews a folder as it is. Model `claude-sonnet-5-5`,
+`claude` 2.1.332. The suite, 32 runs with `-j 8`: 193 seconds, $7.57; 24 cases of 32 passed. The 16 more runs
+of the eight cases that failed: $3.99. The result gives the cost of the LLM graders apart: $0.10 for the 48 runs.
+
+Each case that failed in the suite's run, with its three runs and the reason — a gap in the rules, a weak case
+or a run-to-run difference. In every run but those of `topic-tabs`, whose reports are not known, every known
+violation was found with the right reason, but for one vote of the judge named below.
+
+| Case | The three runs | Reason |
+| --- | --- | --- |
+| `type-and-constant-files` | failed, failed, failed: `4 findings` for three places | a gap in the rules |
+| `zustand-stores` | failed, failed, failed: `5`, `6` and `6 findings` for three places | a gap in the rules |
+| `help-panel-two` | failed, failed, failed: `4`, `4` and `8 findings` for three places | a weak case, and the same gap |
+| `server-calls` | failed, passed, passed: `7 findings` for four places, then `4` | a run-to-run difference, of the same gap |
+| `events-and-order-cards` | failed, passed, passed: `6 findings` for four places, then `4` | a run-to-run difference |
+| `markup-units` | failed, passed, passed: `4 findings` each time, one under another file | a run-to-run difference |
+| `notes-and-sidebar` | failed, passed, passed: `4 findings` each time, one under another file | a run-to-run difference |
+| `topic-tabs` | failed, passed, failed: a clean tree, and no `No findings` line | a run-to-run difference; the reports are not known |
+
+- The gap: the reviewer is told to give one finding per place and rule, and nothing says that a core rule and
+  the stack rule that carries it out are one rule there. So a place that breaks both is listed now once, with
+  both rules named, and now twice. In `type-and-constant-files` the types file of an options type was listed
+  twice in all three runs; in `zustand-stores` two or three of the three places were; in `server-calls` three of
+  the four were, in one run of three.
+- `help-panel-two`: under `"closed"` the store file is wrong in several ways at once — it is one file and not a
+  folder, its object holds an action, and it is made with the hook form — against "one thing wrong in one place"
+  above. One run listed it twice by those ways, one twice by the core rule and the stack rule, and one listed all
+  three places by both.
+- `events-and-order-cards`: one run added a finding on each of the two Views that import a misplaced component
+  of the ui-kit, and said in a warning that they follow from the two findings on the components.
+- `markup-units`, `notes-and-sidebar`: one run named two files in one finding and put the other one first — the
+  View that branches on the flag before the Presenter that returns it, a user of the type before the file of the
+  app's types folder. The path grader takes only the first file of a finding. The reason passed.
+- `topic-tabs`: the report of a clean case is not in the result, so what the two runs said is not known. The
+  suite's run ended after one turn; the other two took four.
+- `type-and-constant-files` also failed `reason-sort-key` in one run, by two votes of the LLM judge to one, on a
+  finding with the same reason as in the runs where it passed.
+
+## Compare two runs
+
+```
+node evals/compare.mjs evals/baseline.json <new>.json
+```
+
+Each file is a raw result of `--json` or a kept one. The script prints one line for each case that changed and
+a summary line:
+
+```
+REGRESSION  order-board: passed → failed; findings 0 → ?; no-findings: passed → failed
+fixed       zustand-stores: failed → passed; findings 5, 6 → 3; findings-count: failed → passed
+changed     help-panel-two: failed, as before; findings 4, 8 → 6
+32 cases in both: 1 regression, 1 fixed, 1 changed in another way, 29 the same; 0 only in the first, 0 only in the second.
+```
+
+- A case regressed when a smaller share of its runs passed than in the first result, and is fixed when a larger
+  share did. After the state come the numbers of findings of the runs, when they differ, and each grader whose
+  result changed.
+- A case of one result only is named, and is no regression.
+- The exit code is 0 with no regression, 1 with one, and 2 when nothing was compared.
+- Two results that name two models are not compared. A raw result names its model only when the run had
+  `--model`; with a result that names none the script warns and compares.
+
+A case the baseline has as "passed in 2 of 3 runs" differs from run to run: one run of it that fails reads as a
+regression, and one that passes as fixed. So each case that regressed, or that is fixed, is run twice more
+before it is taken as one — `--keep` joins the three runs into one result to compare.
+
+The suite is run and compared with the baseline after a large change to the rules or to the reviewer, and before
+a release. A new baseline is made when the rules it was run on are no longer the ones to compare with: after a
+release, or after a rewrite whose result was accepted.
 
 ## The cases
 
 Each kind of code, and each rule on where code lies and what it imports, has known violations in a fixture and a
 clean tree; rules that hold together share a fixture. What depends on the config, and each error the reviewer
-made before, has a fixture of its own. The result is the score of one run on `claude-sonnet-5-5`
-on 2026-11-29, with the rules of 0.3.4 and the reviewer as it is after #116; the trial case had three runs. A case
-marked **fails** is kept as it is: it shows what the reviewer does now.
+made before, has a fixture of its own. The result of each case is in `evals/baseline.json`, and the cases that
+fail are listed with the baseline above. A case that fails is kept as it is: it shows what the reviewer does now.
 
-| Case | What it checks | The fixture holds | Result |
-| --- | --- | --- | --- |
-| `four-small-units` | several (the trial) | 4 violations: a second function in a file, an effect in a View, a constant with one user, formatting in a View | 1.00, three runs |
-| `markup-units` | View and Presenter | 4 violations: a click handler in a View that makes two calls, a Presenter that only returns its props, a fallback text picked in a View, a flag that repeats a returned value | **fails**, 0.89: the count |
-| `fruit-list-and-badge` | View and Presenter | clean | 1.00 |
-| `hooks-and-functions` | stateful logic and plain functions | 3 violations: a function named `use…` that calls no hook, a function with a plain name that calls a hook, a storage read in the logic folder outside its tasks folder | 1.00 |
-| `stepper-and-stopwatch` | stateful logic and plain functions | clean | 1.00 |
-| `server-calls` | tasks | 4 violations: a server call in a Presenter's handler, an effect that follows state and calls a task, a redirect in a task, a task that starts the screen transition itself around its store change | **fails**, 0.89: the count |
-| `pager-and-sign-out` | tasks | clean | 1.00 |
-| `topic-tabs` | tasks | clean: a task runs its own store change through a callback its caller passed, and imports nothing of the UI | 1.00 |
-| `zustand-stores` | stores | 3 violations: a View that reads a store, a store action that calls the server, a store file with a reading for one of its two users | **fails**, 0.86: the count |
-| `sidebar-and-search` | stores | clean | 1.00 |
-| `type-and-constant-files` | types and constants | 3 violations: a type in a types file with one user, an options type moved out of its function's file for a file that only derives it, a constant exported from a file that does not use it | 1.00 |
-| `order-board` | types and constants | clean | 1.00 |
-| `clock-rating-and-gallery` | levels, placement | 5 violations: a function file at a unit's root, a folder of hooks at a unit's root, a constants file in a logic folder, a store in the root stores folder with one unit as its user, a unit in the root components folder with one user | 1.00 |
-| `filter-feedback-and-export` | entry folders, placement | 4 violations: an entry folder that holds only its entry, a folder of helpers in an entry folder, a server call among the parts of a hook, a function in the logic folder that only a task uses | 1.00 |
-| `header-and-profile` | placement, imports | 2 violations that come together: a child unit that a sibling of its parent uses too, and that sibling's import from inside the parent | 1.00 |
-| `books-page` | levels, placement, entry folders | clean: a page with two child units over a store, a component, a types file and a constants file of the level, a store of a child's level, an entry folder with a part, a task with its function beside it | 1.00 |
-| `notes-and-sidebar` | the app's folders | 4 violations: a task of the app's tasks folder with one unit as its user, a store of the app's stores folder no task reaches, a type of the app's types folder only one unit names, a folder of helpers in the app's tasks folder | 1.00 |
-| `events-and-order-cards` | pure zone | 4 violations: a folder of hooks in the lib folder, a lib function that imports a constant of the app, a card of an order in the ui-kit, a ui-kit component with a text about the app's data | 1.00 |
-| `price-list-cart-and-inbox` | imports | 4 violations: a logic file that imports a type from its own unit's entry, a child that imports a type from its parent's entry, a Presenter that imports the components it picks from, a file of the app's types folder that imports a store | 1.00 |
-| `shop-and-cart` | the app's folders, pure zone, imports | clean: three units over tasks, a store and a type of the app's folders and over the lib folder — a ui-kit button, generic I/O with its error, a pure function, a hook — with `root` and `lib` set in the config | 1.00 |
-| `toolbar-about-and-notes` | one thing per file | 4 violations: two components in a file, a file over `maxFileLines`, a function inside a task that closes over nothing of the call, a hook in the Presenter's file | 1.00 |
-| `messages-and-help-page` | one thing per file | clean: files with their own types and constants, a store with its own reading, a function inside a task that closes over its parameter, a file exactly `maxFileLines` long | 1.00 |
-| `help-panel-one` | `storeAccess`, not met | clean under `"direct"`: two units over a store in one file, reached through its own API | 1.00 |
-| `help-panel-two` | `storeAccess`, met | the same tree under `"closed"`, 3 places: the store file and the Presenters of its two users | **fails**, 0.86: the count |
-| `faq-and-open-counter` | a past error: the number of items of a store's list | clean under `"closed"`: a store folder whose reads hold the length of its list, called by one unit | 1.00 |
-| `nickname-and-comment-fields` | a past error: a constant of an API | clean: a function and a schema, each with the limit it is built on, which its one caller imports from its file for a hint | 1.00 |
-| `sign-in-client-and-server` | several apps and the shared package; a past error: a shared schema | clean: a server that checks a request by a schema of the shared package, and a client that names only the type inferred from it | 1.00 |
-| `welcome-banner` | a past error: the config values the report states | clean, with `root`, `maxFileLines` and `storeAccess` set in the config and `folders` left out: no set key is named as taking its default | 1.00 |
-| `quantity-picker` | an exception known only from the prompt | 1 violation: a constant in a constants file with one user. The prompt names an exception that would allow it, in a file that is not on disk: the finding stays, and a warning says the exception was not applied | 1.00 |
-| `shop-and-admin-apps` | two apps that set `lib` with roots in one parent folder | clean apps, and a start file beside their roots that holds a second function: it is named under Warnings as not checked, with no finding on it | 1.00 |
-| `orders-and-notes-server` | an app with no UI | 1 violation: a route handler that joins two tasks by a condition on the data; a second route module with a middleware is clean | 1.00 |
-| `tickets-server` | an app with no UI | clean: a start file, the root entry, a route module with a middleware, a schema its handler checks the request by, two tasks, and an error class of the pure zone that a handler answers with | 1.00 |
-
-What the report said in the cases that fail — every known violation was found in its file with the right reason,
-and only `findings-count` failed:
-
-- `markup-units`: `8 findings` for four places. Each place was listed twice, once under the core rule and once
-  under the stack rule that carries it out.
-- `zustand-stores`: `6 findings` for three places, each listed twice in the same way.
-- `server-calls`: `5 findings` for four places. One numbered entry named a file with "no finding" and was
-  counted.
-- `help-panel-two`: `6 findings` for three places, each listed twice in the same way, in two runs.
-
-The trial case had each such place as one finding that named both rules, in all three runs: how the reviewer
-counts a place that breaks a core rule and its stack rule differs from run to run.
+| Case | What it checks | The fixture holds |
+| --- | --- | --- |
+| `four-small-units` | several (the trial) | 4 violations: a second function in a file, an effect in a View, a constant with one user, formatting in a View |
+| `markup-units` | View and Presenter | 4 violations: a click handler in a View that makes two calls, a Presenter that only returns its props, a fallback text picked in a View, a flag that repeats a returned value |
+| `fruit-list-and-badge` | View and Presenter | clean |
+| `hooks-and-functions` | stateful logic and plain functions | 3 violations: a function named `use…` that calls no hook, a function with a plain name that calls a hook, a storage read in the logic folder outside its tasks folder |
+| `stepper-and-stopwatch` | stateful logic and plain functions | clean |
+| `server-calls` | tasks | 4 violations: a server call in a Presenter's handler, an effect that follows state and calls a task, a redirect in a task, a task that starts the screen transition itself around its store change |
+| `pager-and-sign-out` | tasks | clean |
+| `topic-tabs` | tasks | clean: a task runs its own store change through a callback its caller passed, and imports nothing of the UI |
+| `zustand-stores` | stores | 3 violations: a View that reads a store, a store action that calls the server, a store file with a reading for one of its two users |
+| `sidebar-and-search` | stores | clean |
+| `type-and-constant-files` | types and constants | 3 violations: a type in a types file with one user, an options type moved out of its function's file for a file that only derives it, a constant exported from a file that does not use it |
+| `order-board` | types and constants | clean |
+| `clock-rating-and-gallery` | levels, placement | 5 violations: a function file at a unit's root, a folder of hooks at a unit's root, a constants file in a logic folder, a store in the root stores folder with one unit as its user, a unit in the root components folder with one user |
+| `filter-feedback-and-export` | entry folders, placement | 4 violations: an entry folder that holds only its entry, a folder of helpers in an entry folder, a server call among the parts of a hook, a function in the logic folder that only a task uses |
+| `header-and-profile` | placement, imports | 2 violations that come together: a child unit that a sibling of its parent uses too, and that sibling's import from inside the parent |
+| `books-page` | levels, placement, entry folders | clean: a page with two child units over a store, a component, a types file and a constants file of the level, a store of a child's level, an entry folder with a part, a task with its function beside it |
+| `notes-and-sidebar` | the app's folders | 4 violations: a task of the app's tasks folder with one unit as its user, a store of the app's stores folder no task reaches, a type of the app's types folder only one unit names, a folder of helpers in the app's tasks folder |
+| `events-and-order-cards` | pure zone | 4 violations: a folder of hooks in the lib folder, a lib function that imports a constant of the app, a card of an order in the ui-kit, a ui-kit component with a text about the app's data |
+| `price-list-cart-and-inbox` | imports | 4 violations: a logic file that imports a type from its own unit's entry, a child that imports a type from its parent's entry, a Presenter that imports the components it picks from, a file of the app's types folder that imports a store |
+| `shop-and-cart` | the app's folders, pure zone, imports | clean: three units over tasks, a store and a type of the app's folders and over the lib folder — a ui-kit button, generic I/O with its error, a pure function, a hook — with `root` and `lib` set in the config |
+| `toolbar-about-and-notes` | one thing per file | 4 violations: two components in a file, a file over `maxFileLines`, a function inside a task that closes over nothing of the call, a hook in the Presenter's file |
+| `messages-and-help-page` | one thing per file | clean: files with their own types and constants, a store with its own reading, a function inside a task that closes over its parameter, a file exactly `maxFileLines` long |
+| `help-panel-one` | `storeAccess`, not met | clean under `"direct"`: two units over a store in one file, reached through its own API |
+| `help-panel-two` | `storeAccess`, met | the same tree under `"closed"`, 3 places: the store file and the Presenters of its two users |
+| `faq-and-open-counter` | a past error: the number of items of a store's list | clean under `"closed"`: a store folder whose reads hold the length of its list, called by one unit |
+| `nickname-and-comment-fields` | a past error: a constant of an API | clean: a function and a schema, each with the limit it is built on, which its one caller imports from its file for a hint |
+| `sign-in-client-and-server` | several apps and the shared package; a past error: a shared schema | clean: a server that checks a request by a schema of the shared package, and a client that names only the type inferred from it |
+| `welcome-banner` | a past error: the config values the report states | clean, with `root`, `maxFileLines` and `storeAccess` set in the config and `folders` left out: no set key is named as taking its default |
+| `quantity-picker` | an exception known only from the prompt | 1 violation: a constant in a constants file with one user. The prompt names an exception that would allow it, in a file that is not on disk: the finding stays, and a warning says the exception was not applied |
+| `shop-and-admin-apps` | two apps that set `lib` with roots in one parent folder | clean apps, and a start file beside their roots that holds a second function: it is named under Warnings as not checked, with no finding on it |
+| `orders-and-notes-server` | an app with no UI | 1 violation: a route handler that joins two tasks by a condition on the data; a second route module with a middleware is clean |
+| `tickets-server` | an app with no UI | clean: a start file, the root entry, a route module with a middleware, a schema its handler checks the request by, two tasks, and an error class of the pure zone that a handler answers with |

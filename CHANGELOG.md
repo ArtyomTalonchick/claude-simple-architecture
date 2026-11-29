@@ -36,6 +36,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   one parent folder, and an app with no UI with one violation and as a clean tree. Ten cases; `docs/evals.md`
   lists them with their result on the current rules — one fails on the number of findings and is kept — and
   describes the graders for what a report must not say and for its warnings.
+- The baseline of the eval suite, `evals/baseline.json`: one run of each of the 32 cases on the rules of 0.3.4,
+  with the commit, the model, the time and the cost, and two more runs of each case that failed. 24 cases pass;
+  `docs/evals.md` lists the eight that fail, each with its three runs and the reason — a gap in the rules, a weak
+  case or a run-to-run difference — in place of a result for every case. `evals/compare.mjs` compares two results
+  case by case — passed to failed, failed to passed, the number of findings, the graders that changed — ends
+  with an exit code of 1 on a regression, and does not compare the results of two models; with `--keep` it writes
+  the kept form of a result, with no path of the machine it was run on.
 
 ## [0.3.4] — 2026-11-27
 

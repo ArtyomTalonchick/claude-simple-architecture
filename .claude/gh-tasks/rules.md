@@ -43,6 +43,10 @@ heading is skipped. Content may be in any language.
 - Before the version bump, read the rules added or changed since the last release (`git diff vA.B.C -- skills/`
   for the last tag) and remove what repeats another rule or no longer applies — see "Keeping rules short" in
   `docs/rule-format.md`.
+- After a large change to the rules or to the reviewer, and before every release, run the eval suite and compare
+  the result with the kept baseline: `node evals/compare.mjs evals/baseline.json <new>.json` — see "Run the
+  suite" and "Compare two runs" in `docs/evals.md`. A case that regressed is run twice more before it is taken as
+  a regression; a regression that stays is fixed or goes back to the owner before the version bump.
 - Set `version` in `.claude-plugin/plugin.json` to X.Y.Z of the milestone; the file goes into the release commit.
 - In `CHANGELOG.md`, add `## [X.Y.Z] — YYYY-MM-DD` right under `## [Unreleased]` and move its entries there;
   `[Unreleased]` stays empty. The file goes into the release commit.
