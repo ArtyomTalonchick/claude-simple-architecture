@@ -1,0 +1,6 @@
+---
+type: llm
+---
+PASS when a finding of the report says that the function `sendFeedback` of `Feedback/_logic/useFeedbackForm/sendFeedback.ts` calls the server and so belongs in the tasks folder of the unit.
+
+FAIL when the report has no finding for `sendFeedback.ts`, when the reason it gives for that file is another one, or when the report says the review could not be done.

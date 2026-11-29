@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: notes-and-sidebar
+description: Six units over shared business actions, stores and types, with four misplaced files — a business action with one caller, a store no business action reaches, a type only one unit names, a folder of helpers among the business actions.
+execution:
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep]
+context:
+  add_dirs: [fixture]

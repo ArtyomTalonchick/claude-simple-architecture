@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: header-and-profile
+description: Two units that show the same small component, which lies inside one of them — the component is misplaced, and the other unit imports it from inside its sibling.
+execution:
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep]
+context:
+  add_dirs: [fixture]

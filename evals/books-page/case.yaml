@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: books-page
+description: A page with two child units over a shared store, a shared component, a types file and a constants file, a hook in a folder with its part, and a business action with its function beside it — it must give no finding.
+execution:
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep]
+context:
+  add_dirs: [fixture]

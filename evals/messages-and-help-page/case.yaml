@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: messages-and-help-page
+description: Units whose files hold one thing with its own types and constants — a store with its own reading, a business action with a function that uses a value of its call, a component that passes on its props type — and a file exactly as long as the limit of the config; it must give no finding.
+execution:
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep]
+context:
+  add_dirs: [fixture]

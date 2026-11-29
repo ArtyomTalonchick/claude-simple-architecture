@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: price-list-cart-and-inbox
+description: Four places with one wrong import each — a logic file that takes a type from the component of its own unit, a child that takes a type from its parent's component, a Presenter that imports the components it picks from, a type file that takes its type from a store — under a clean entry.
+execution:
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep]
+context:
+  add_dirs: [fixture]

@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: toolbar-about-and-notes
+description: Four units with one violation each — two components in one file, a file longer than the limit of the config, a function inside a business action that uses nothing of its call, a hook in the file of another hook — under a clean entry.
+execution:
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep]
+context:
+  add_dirs: [fixture]

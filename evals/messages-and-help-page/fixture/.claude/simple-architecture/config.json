@@ -1,0 +1,4 @@
+{
+  "stack": ["react", "zustand"],
+  "maxFileLines": 40
+}

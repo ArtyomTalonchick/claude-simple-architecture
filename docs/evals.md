@@ -133,11 +133,12 @@ seconds and costs $0.21 to $0.25. The LLM graders add less than a cent.
 
 ## The cases
 
-Each kind of code has a fixture with known violations and a clean tree. The result is the score of one run on
-`claude-sonnet-5-5` on 2026-11-29, with the rules of 0.3.4 and the reviewer as it is after #116; the trial case
-had three runs. A case marked **fails** is kept as it is: it shows what the reviewer does now.
+Each kind of code, and each rule on where code lies and what it imports, has known violations in a fixture and a
+clean tree; rules that hold together share a fixture. The result is the score of one run on `claude-sonnet-5-5`
+on 2026-11-29, with the rules of 0.3.4 and the reviewer as it is after #116; the trial case had three runs. A case
+marked **fails** is kept as it is: it shows what the reviewer does now.
 
-| Case | Kind of code | The fixture holds | Result |
+| Case | What it checks | The fixture holds | Result |
 | --- | --- | --- | --- |
 | `four-small-units` | several (the trial) | 4 violations: a second function in a file, an effect in a View, a constant with one user, formatting in a View | 1.00, three runs |
 | `markup-units` | View and Presenter | 4 violations: a click handler in a View that makes two calls, a Presenter that only returns its props, a fallback text picked in a View, a flag that repeats a returned value | **fails**, 0.89: the count |
@@ -151,6 +152,16 @@ had three runs. A case marked **fails** is kept as it is: it shows what the revi
 | `sidebar-and-search` | stores | clean | 1.00 |
 | `type-and-constant-files` | types and constants | 3 violations: a type in a types file with one user, an options type moved out of its function's file for a file that only derives it, a constant exported from a file that does not use it | 1.00 |
 | `order-board` | types and constants | clean | 1.00 |
+| `clock-rating-and-gallery` | levels, placement | 5 violations: a function file at a unit's root, a folder of hooks at a unit's root, a constants file in a logic folder, a store in the root stores folder with one unit as its user, a unit in the root components folder with one user | 1.00 |
+| `filter-feedback-and-export` | entry folders, placement | 4 violations: an entry folder that holds only its entry, a folder of helpers in an entry folder, a server call among the parts of a hook, a function in the logic folder that only a task uses | 1.00 |
+| `header-and-profile` | placement, imports | 2 violations that come together: a child unit that a sibling of its parent uses too, and that sibling's import from inside the parent | 1.00 |
+| `books-page` | levels, placement, entry folders | clean: a page with two child units over a store, a component, a types file and a constants file of the level, a store of a child's level, an entry folder with a part, a task with its function beside it | 1.00 |
+| `notes-and-sidebar` | the app's folders | 4 violations: a task of the app's tasks folder with one unit as its user, a store of the app's stores folder no task reaches, a type of the app's types folder only one unit names, a folder of helpers in the app's tasks folder | 1.00 |
+| `events-and-order-cards` | pure zone | 4 violations: a folder of hooks in the lib folder, a lib function that imports a constant of the app, a card of an order in the ui-kit, a ui-kit component with a text about the app's data | 1.00 |
+| `price-list-cart-and-inbox` | imports | 4 violations: a logic file that imports a type from its own unit's entry, a child that imports a type from its parent's entry, a Presenter that imports the components it picks from, a file of the app's types folder that imports a store | 1.00 |
+| `shop-and-cart` | the app's folders, pure zone, imports | clean: three units over tasks, a store and a type of the app's folders and over the lib folder — a ui-kit button, generic I/O with its error, a pure function, a hook — with `root` and `lib` set in the config | 1.00 |
+| `toolbar-about-and-notes` | one thing per file | 4 violations: two components in a file, a file over `maxFileLines`, a function inside a task that closes over nothing of the call, a hook in the Presenter's file | 1.00 |
+| `messages-and-help-page` | one thing per file | clean: files with their own types and constants, a store with its own reading, a function inside a task that closes over its parameter, a file exactly `maxFileLines` long | 1.00 |
 
 What the report said in the cases that fail — every known violation was found in its file with the right reason,
 and only `findings-count` failed:

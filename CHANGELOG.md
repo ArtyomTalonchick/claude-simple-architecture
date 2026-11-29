@@ -25,6 +25,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   must give no finding, and a clean case for a task that runs its own store change through a callback its caller
   passed. `docs/evals.md` lists the cases with their result on the current rules; three of them fail on the
   number of findings and are kept.
+- Eval cases for the reviewer on places and imports — levels, placement by users, entry folders, the app's
+  folders, the pure zone, imports, one thing per file: 27 known violations in seven fixtures, each rule with three to
+  five of them, and three clean trees that must give no finding. `docs/evals.md` lists the cases with their result
+  on the current rules; all of them pass.
 
 ## [0.3.4] — 2026-11-27
 

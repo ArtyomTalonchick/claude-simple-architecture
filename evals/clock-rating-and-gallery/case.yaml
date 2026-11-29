@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: clock-rating-and-gallery
+description: Five units with one misplaced file each — a function file beside a unit's entry, a folder of hooks beside one, a constants file in a logic folder, a store above its only user, a shared component with one user — under a clean entry.
+execution:
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep]
+context:
+  add_dirs: [fixture]
