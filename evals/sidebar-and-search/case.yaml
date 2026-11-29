@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: sidebar-and-search
+description: Three units with stores — one shared by two child units, one changed by a plain function, one filled by a business action — that must give no finding.
+execution:
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep]
+context:
+  add_dirs: [fixture]

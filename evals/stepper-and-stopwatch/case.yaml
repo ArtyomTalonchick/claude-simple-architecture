@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: stepper-and-stopwatch
+description: Three units with hooks and plain functions, one of them acting on the screen, that must give no finding.
+execution:
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep]
+context:
+  add_dirs: [fixture]

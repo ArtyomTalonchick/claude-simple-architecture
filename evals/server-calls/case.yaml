@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: server-calls
+description: Four units with one violation each — a server call in a click handler, a request that follows a state value, a redirect inside a business action, a business action that starts the screen transition itself — under a clean entry.
+execution:
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep]
+context:
+  add_dirs: [fixture]

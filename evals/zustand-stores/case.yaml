@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: zustand-stores
+description: Three units with one violation each — a markup file that reads a store, a store action that calls the server, a store file with a reading for one of its two users — under a clean entry.
+execution:
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep]
+context:
+  add_dirs: [fixture]

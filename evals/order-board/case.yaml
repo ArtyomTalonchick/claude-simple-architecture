@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: order-board
+description: One unit with a types file and a constants file that have two users each, an options type kept in its function, and a child unit, which must give no finding.
+execution:
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep]
+context:
+  add_dirs: [fixture]

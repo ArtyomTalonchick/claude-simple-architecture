@@ -6,7 +6,9 @@ not a part of `node --test` and is run by hand, with `claude plugin eval`.
 
 ## A case
 
-A case is a folder in `evals/`, named by what its fixture holds — never by a rule:
+A case is a folder in `evals/`, named by what its fixture holds — never by a rule, and never by the result it
+must give (`-clean`, `-allowed`): the reviewer reads the fixture by its full path, and the name reaches its
+report:
 
 ```
 evals/four-small-units/
@@ -26,7 +28,8 @@ A violation is one thing wrong in one place. State with the handler that sets it
 now as one finding and now as two: such a file makes the count differ from run to run.
 
 A violation gets a fixture of its own when it needs another config, when it would cause a finding in another
-unit of the fixture, or when it is a past error of the reviewer that must be seen alone.
+unit of the fixture, or when it is a past error of the reviewer that must be seen alone. A form the rules allow
+that the reviewer may take for a violation gets one too: a clean tree that holds it alone, as `topic-tabs`.
 
 `case.yaml`:
 
@@ -99,6 +102,10 @@ matches of the pattern, and `target` for a text other than the last message. The
    claude plugin eval . --case <name> --ablation none --runs 1 --no-publish
    ```
 
+   The JSON result holds the graded report only with an LLM grader. For a clean case add `--keep-temp` and read
+   the last message in the `trace.jsonl` the result names as `tracePath`; the kept folders are deleted by hand.
+5. Add the case and its result to the table below. A case the reviewer fails stays as it is and is marked.
+
 ## Run the suite
 
 ```
@@ -121,4 +128,38 @@ the agent, and the reviewer reads the config, the fixture and the rules with Rea
 granted a shell would not run on Windows outside WSL.
 
 One run of a fixture with one violation takes about a minute and costs about $0.5 on the account's default
-model; with four violations, about a minute and a half and $0.56. The LLM graders add less than a cent.
+model; with four violations, about a minute and a half and $0.56. On `claude-sonnet-5-5` a run takes 25 to 50
+seconds and costs $0.21 to $0.25. The LLM graders add less than a cent.
+
+## The cases
+
+Each kind of code has a fixture with known violations and a clean tree. The result is the score of one run on
+`claude-sonnet-5-5` on 2026-11-29, with the rules of 0.3.4 and the reviewer as it is after #116; the trial case
+had three runs. A case marked **fails** is kept as it is: it shows what the reviewer does now.
+
+| Case | Kind of code | The fixture holds | Result |
+| --- | --- | --- | --- |
+| `four-small-units` | several (the trial) | 4 violations: a second function in a file, an effect in a View, a constant with one user, formatting in a View | 1.00, three runs |
+| `markup-units` | View and Presenter | 4 violations: a click handler in a View that makes two calls, a Presenter that only returns its props, a fallback text picked in a View, a flag that repeats a returned value | **fails**, 0.89: the count |
+| `fruit-list-and-badge` | View and Presenter | clean | 1.00 |
+| `hooks-and-functions` | stateful logic and plain functions | 3 violations: a function named `use…` that calls no hook, a function with a plain name that calls a hook, a storage read in the logic folder outside its tasks folder | 1.00 |
+| `stepper-and-stopwatch` | stateful logic and plain functions | clean | 1.00 |
+| `server-calls` | tasks | 4 violations: a server call in a Presenter's handler, an effect that follows state and calls a task, a redirect in a task, a task that starts the screen transition itself around its store change | **fails**, 0.89: the count |
+| `pager-and-sign-out` | tasks | clean | 1.00 |
+| `topic-tabs` | tasks | clean: a task runs its own store change through a callback its caller passed, and imports nothing of the UI | 1.00 |
+| `zustand-stores` | stores | 3 violations: a View that reads a store, a store action that calls the server, a store file with a reading for one of its two users | **fails**, 0.86: the count |
+| `sidebar-and-search` | stores | clean | 1.00 |
+| `type-and-constant-files` | types and constants | 3 violations: a type in a types file with one user, an options type moved out of its function's file for a file that only derives it, a constant exported from a file that does not use it | 1.00 |
+| `order-board` | types and constants | clean | 1.00 |
+
+What the report said in the cases that fail — every known violation was found in its file with the right reason,
+and only `findings-count` failed:
+
+- `markup-units`: `8 findings` for four places. Each place was listed twice, once under the core rule and once
+  under the stack rule that carries it out.
+- `zustand-stores`: `6 findings` for three places, each listed twice in the same way.
+- `server-calls`: `5 findings` for four places. One numbered entry named a file with "no finding" and was
+  counted.
+
+The trial case had each such place as one finding that named both rules, in all three runs: how the reviewer
+counts a place that breaks a core rule and its stack rule differs from run to run.

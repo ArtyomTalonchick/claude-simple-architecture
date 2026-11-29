@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: topic-tabs
+description: One unit whose business action runs its own store change through a callback its caller passes, and imports nothing of the UI, which must give no finding.
+execution:
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep]
+context:
+  add_dirs: [fixture]

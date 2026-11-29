@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: fruit-list-and-badge
+description: Three markup units — one with no logic, one with a list and a selection, one with a style table read by a ready key — that must give no finding.
+execution:
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep]
+context:
+  add_dirs: [fixture]

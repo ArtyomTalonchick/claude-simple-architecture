@@ -20,6 +20,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   unit, and graders for the file and the reason of each finding and for the number of findings — never the name
   of a rule. One run checks several violations at nearly the cost of one. A run needs no
   shell, on Windows too. How a case is written and how the suite is run: `docs/evals.md`.
+- Eval cases for the reviewer on the kinds of code — View and Presenter, stateful logic and plain functions, tasks,
+  stores, types and constants: for each kind a fixture with three or four known violations and a clean tree that
+  must give no finding, and a clean case for a task that runs its own store change through a callback its caller
+  passed. `docs/evals.md` lists the cases with their result on the current rules; three of them fail on the
+  number of findings and are kept.
 
 ## [0.3.4] — 2026-11-27
 
