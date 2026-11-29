@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: orders-and-notes-server
+description: A server with no UI and two route modules. The handler of one runs two business steps joined by a condition on the data; the other, with a middleware, is clean.
+execution:
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep]
+context:
+  add_dirs: [fixture]

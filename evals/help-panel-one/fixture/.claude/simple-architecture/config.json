@@ -1,0 +1,4 @@
+{
+  "stack": ["react", "zustand"],
+  "storeAccess": "direct"
+}

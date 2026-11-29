@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: help-panel-one
+description: A button and a panel over one store of the root level that holds whether the panel is open, with `storeAccess` set to `direct`; it must give no finding. The same tree as `help-panel-two`.
+execution:
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep]
+context:
+  add_dirs: [fixture]

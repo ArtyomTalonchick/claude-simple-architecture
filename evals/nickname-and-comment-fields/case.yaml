@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: nickname-and-comment-fields
+description: Two fields — one checks its text by a function, the other by a schema; each takes a length limit from the file of that function or schema, which is built on it, to name it in a hint. It must give no finding.
+execution:
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep]
+context:
+  add_dirs: [fixture]

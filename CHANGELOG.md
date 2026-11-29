@@ -29,6 +29,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   folders, the pure zone, imports, one thing per file: 27 known violations in seven fixtures, each rule with three to
   five of them, and three clean trees that must give no finding. `docs/evals.md` lists the cases with their result
   on the current rules; all of them pass.
+- Eval cases for the reviewer on what depends on the config and on errors it made before: a pair with one tree
+  under `"storeAccess": "direct"` and `"closed"`, the number of items of a closed store's list read by one caller,
+  a constant a function or a schema is built on, a shared schema of which one app uses only the inferred type, the
+  config values the report states, an exception known only from the prompt, two apps that set `lib` with roots in
+  one parent folder, and an app with no UI with one violation and as a clean tree. Ten cases; `docs/evals.md`
+  lists them with their result on the current rules — one fails on the number of findings and is kept — and
+  describes the graders for what a report must not say and for its warnings.
 
 ## [0.3.4] — 2026-11-27
 

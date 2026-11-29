@@ -1,0 +1,6 @@
+{
+  "stack": ["react"],
+  "root": "src",
+  "maxFileLines": 100,
+  "storeAccess": "direct"
+}

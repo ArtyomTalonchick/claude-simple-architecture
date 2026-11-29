@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: faq-and-open-counter
+description: A page of questions over a store kept as a folder of data, reads and writes, with `storeAccess` set to `closed`; one of its reads is the number of items of its list, and one unit calls it. It must give no finding.
+execution:
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep]
+context:
+  add_dirs: [fixture]

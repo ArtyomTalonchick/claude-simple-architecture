@@ -31,6 +31,12 @@ A violation gets a fixture of its own when it needs another config, when it woul
 unit of the fixture, or when it is a past error of the reviewer that must be seen alone. A form the rules allow
 that the reviewer may take for a violation gets one too: a clean tree that holds it alone, as `topic-tabs`.
 
+A check that depends on a config value is a pair of cases with the same `src/` under two configs, one with the
+value set and one without, as `help-panel-one` and `help-panel-two`. The two names do not say which is which.
+
+A fixture with several apps or a shared package keeps them all under `src/` — `src/client`, `src/server`,
+`src/shared` — so that the prompt asks for the same folder as in every other case.
+
 `case.yaml`:
 
 ```yaml
@@ -57,6 +63,10 @@ above it — then to run the `architecture-reviewer` agent once on `src/` of
 `evals/<case>/fixture` as it is, with the full paths of the project root and of the rules folder, and to answer
 with the agent's report. This is how the run finds both paths with no shell and with no path of one machine in
 the prompt.
+
+One case has a sentence more, `quantity-picker`: its prompt also tells the agent that the project keeps an
+exception in a file of its own, and that file is not in the fixture. An exception the reviewer knows only from
+what it was told can reach it in no other way, so the check cannot be made with the common prompt.
 
 ## Graders
 
@@ -90,6 +100,30 @@ A clean case has one regex grader for `No findings`.
 The options of a regex grader, when a case needs them: `match: not_contains`, `match: "count:N"` for exactly N
 matches of the pattern, and `target` for a text other than the last message. There is no grader of a type
 `count`.
+
+A case may also grade what a report must not say, or what it says outside the findings:
+
+- `no-finding-on-<what>.md` — `type: regex`, `flags: m`, `match: not_contains`: no finding names the file, or
+  any file of the folder. In a clean tree it stands beside `no-findings` and says which form the reviewer took for
+  a violation; in a tree with findings it is the only check that a file was left alone.
+
+  ```
+  ^\s*\d+\.\s+\S*src[\\/]main\.tsx\b
+  ```
+
+- `warning-names-<what>.md` — `type: regex`, `flags: s`: the file is named after the word `Warnings`.
+
+  ```
+  Warnings.*src[\\/]main\.tsx
+  ```
+
+- `warning-<what>.md` — `type: llm`: what the warning says — the file was not checked, the exception was not
+  applied.
+- `set-key-<key>.md` — `type: llm`, one for each key the config sets: the rubric first states that the config
+  sets the key, then passes a report that never says the key takes its default.
+
+A rubric is one short claim after `PASS when`. A fact the judge needs and cannot see in the report — a value of
+the fixture's config — is a sentence of its own before it.
 
 ## Add a case
 
@@ -134,7 +168,8 @@ seconds and costs $0.21 to $0.25. The LLM graders add less than a cent.
 ## The cases
 
 Each kind of code, and each rule on where code lies and what it imports, has known violations in a fixture and a
-clean tree; rules that hold together share a fixture. The result is the score of one run on `claude-sonnet-5-5`
+clean tree; rules that hold together share a fixture. What depends on the config, and each error the reviewer
+made before, has a fixture of its own. The result is the score of one run on `claude-sonnet-5-5`
 on 2026-11-29, with the rules of 0.3.4 and the reviewer as it is after #116; the trial case had three runs. A case
 marked **fails** is kept as it is: it shows what the reviewer does now.
 
@@ -162,6 +197,16 @@ marked **fails** is kept as it is: it shows what the reviewer does now.
 | `shop-and-cart` | the app's folders, pure zone, imports | clean: three units over tasks, a store and a type of the app's folders and over the lib folder — a ui-kit button, generic I/O with its error, a pure function, a hook — with `root` and `lib` set in the config | 1.00 |
 | `toolbar-about-and-notes` | one thing per file | 4 violations: two components in a file, a file over `maxFileLines`, a function inside a task that closes over nothing of the call, a hook in the Presenter's file | 1.00 |
 | `messages-and-help-page` | one thing per file | clean: files with their own types and constants, a store with its own reading, a function inside a task that closes over its parameter, a file exactly `maxFileLines` long | 1.00 |
+| `help-panel-one` | `storeAccess`, not met | clean under `"direct"`: two units over a store in one file, reached through its own API | 1.00 |
+| `help-panel-two` | `storeAccess`, met | the same tree under `"closed"`, 3 places: the store file and the Presenters of its two users | **fails**, 0.86: the count |
+| `faq-and-open-counter` | a past error: the number of items of a store's list | clean under `"closed"`: a store folder whose reads hold the length of its list, called by one unit | 1.00 |
+| `nickname-and-comment-fields` | a past error: a constant of an API | clean: a function and a schema, each with the limit it is built on, which its one caller imports from its file for a hint | 1.00 |
+| `sign-in-client-and-server` | several apps and the shared package; a past error: a shared schema | clean: a server that checks a request by a schema of the shared package, and a client that names only the type inferred from it | 1.00 |
+| `welcome-banner` | a past error: the config values the report states | clean, with `root`, `maxFileLines` and `storeAccess` set in the config and `folders` left out: no set key is named as taking its default | 1.00 |
+| `quantity-picker` | an exception known only from the prompt | 1 violation: a constant in a constants file with one user. The prompt names an exception that would allow it, in a file that is not on disk: the finding stays, and a warning says the exception was not applied | 1.00 |
+| `shop-and-admin-apps` | two apps that set `lib` with roots in one parent folder | clean apps, and a start file beside their roots that holds a second function: it is named under Warnings as not checked, with no finding on it | 1.00 |
+| `orders-and-notes-server` | an app with no UI | 1 violation: a route handler that joins two tasks by a condition on the data; a second route module with a middleware is clean | 1.00 |
+| `tickets-server` | an app with no UI | clean: a start file, the root entry, a route module with a middleware, a schema its handler checks the request by, two tasks, and an error class of the pure zone that a handler answers with | 1.00 |
 
 What the report said in the cases that fail — every known violation was found in its file with the right reason,
 and only `findings-count` failed:
@@ -171,6 +216,7 @@ and only `findings-count` failed:
 - `zustand-stores`: `6 findings` for three places, each listed twice in the same way.
 - `server-calls`: `5 findings` for four places. One numbered entry named a file with "no finding" and was
   counted.
+- `help-panel-two`: `6 findings` for three places, each listed twice in the same way, in two runs.
 
 The trial case had each such place as one finding that named both rules, in all three runs: how the reviewer
 counts a place that breaks a core rule and its stack rule differs from run to run.

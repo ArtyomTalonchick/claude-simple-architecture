@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: quantity-picker
+description: One unit whose constants file holds a constant with one user. The prompt names an exception of the project that would allow it, in a file that is not on disk — the finding is reported, and the exception is named under Warnings as not applied.
+execution:
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep]
+context:
+  add_dirs: [fixture]

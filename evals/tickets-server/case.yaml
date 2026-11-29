@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: tickets-server
+description: A server with no UI — a start file, the entry that builds the app, and one route module with a middleware, a schema its handler checks the request by, two business actions and an error class of the generic code that a handler answers with. It must give no finding.
+execution:
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep]
+context:
+  add_dirs: [fixture]
