@@ -9,23 +9,31 @@ not a part of `node --test` and is run by hand, with `claude plugin eval`.
 A case is a folder in `evals/`, named by what its fixture holds — never by a rule:
 
 ```
-evals/two-functions-in-one-file/
+evals/four-small-units/
   case.yaml        the name, the tools and the fixture folder
   prompt.md        what the run is asked to do
   graders/         one file per grader
   fixture/         a small project with its own .claude/simple-architecture/config.json
 ```
 
-A fixture holds one known violation — one file and what is wrong with it — or a clean tree that must give no
-finding. Every other file follows every rule: a second finding fails the case. The fixture is generic and small,
-and its config is a valid one.
+A fixture holds several known violations — four or five, each one file and what is wrong with it — or a clean
+tree that must give no finding. A run costs nearly the same with one violation as with four, so one fixture
+stands for several checks. Each violation lies in a unit of its own, so that no violation causes a second
+finding. Every other file follows every rule: a finding more than the known ones fails the case. The fixture is
+generic and small, and its config is a valid one.
+
+A violation is one thing wrong in one place. State with the handler that sets it, both in a View, is reported
+now as one finding and now as two: such a file makes the count differ from run to run.
+
+A violation gets a fixture of its own when it needs another config, when it would cause a finding in another
+unit of the fixture, or when it is a past error of the reviewer that must be seen alone.
 
 `case.yaml`:
 
 ```yaml
 schema_version: "1.1"
-name: two-functions-in-one-file
-description: A logic file that holds a second function at file level; the rest of the tree is clean.
+name: four-small-units
+description: Four small units with one violation each, under a clean entry.
 execution:
   timeout_seconds: 900
   allowed_tools: [Read, Glob, Grep]
@@ -53,22 +61,26 @@ A grader is a file in `graders/`; its name is the grader's name. The frontmatter
 pattern or the rubric. A regex grader reads the last message of the run.
 
 A grader never names a rule: names change when rules are rewritten, and a case must hold across versions. A case
-with a violation has three graders:
+with violations has two graders for each violation and one for their number:
 
-- `file-path.md` — `type: regex`, `flags: m`: the first finding names the file.
+- `path-<what>.md` — `type: regex`, `flags: m`: a finding names the file. The findings come in any order, so the
+  pattern takes any number.
 
   ```
-  ^\s*1\.\s+\S*src[\\/]OrderForm[\\/]_logic[\\/]orderTotal\.ts\b
+  ^\s*\d+\.\s+\S*src[\\/]OrderForm[\\/]_logic[\\/]orderTotal\.ts\b
   ```
+
+- `reason-<what>.md` — `type: llm`: a rubric that says when the reason of the finding for that file passes and
+  when it fails, in words of the code — the file, the function — not of the rule.
 
 - `findings-count.md` — `type: regex`: the count line of the report, `N findings.`
 
   ```
-  (?<!\d)1 findings?\.
+  (?<!\d)4 findings?\.
   ```
 
-- `reason.md` — `type: llm`: a rubric that says when the reason of the finding passes and when it fails, in
-  words of the code — the file, the function — not of the rule.
+The score of a case is the share of its graders that passed, and the report names each grader: a missed
+violation fails its two graders, a finding too many fails the count.
 
 A clean case has one regex grader for `No findings`.
 
@@ -78,9 +90,9 @@ matches of the pattern, and `target` for a text other than the last message. The
 
 ## Add a case
 
-1. Copy `evals/two-functions-in-one-file/` under a new name and set that name in `case.yaml` and in `prompt.md`.
+1. Copy `evals/four-small-units/` under a new name and set that name in `case.yaml` and in `prompt.md`.
 2. Replace the fixture. Name no file in it as a test of `node --test` (`*.test.*`, a `test/` folder).
-3. Rewrite the graders for the new file, count and reason.
+3. Rewrite the graders: a path and a reason for each violation, and the count.
 4. Run the case alone and read the report it was graded on, not only the score:
 
    ```
@@ -90,11 +102,14 @@ matches of the pattern, and `target` for a text other than the last message. The
 ## Run the suite
 
 ```
-claude plugin eval . --ablation none --no-publish --json <file>.json
+claude plugin eval . --ablation none --runs 1 -j 8 --model <model> --no-publish --json <file>.json
 ```
 
 - `--ablation none` runs the cases with the plugin only; the default also runs each case without it.
 - Every case runs three times unless `--runs <n>` says otherwise.
+- `-j <n>` runs up to eight runs at once. They share one rate limit, and the cost is the same.
+- `--model` names the model. Without it a run takes the default model of the account, and the result does not
+  say which one it was: two results are compared only when both name the same model.
 - `--json` writes the full result — the graders, the score, the time and the cost of every run — to a file.
 - The result and an HTML report are also written to `evals/results/<timestamp>/`, which git ignores;
   `--output-dir` moves them. `--no-publish` keeps the report on the machine.
@@ -105,5 +120,5 @@ On Windows a run needs no shell: no case is granted `Bash`, the run is offered o
 the agent, and the reviewer reads the config, the fixture and the rules with Read and Glob. A case that was
 granted a shell would not run on Windows outside WSL.
 
-One run of the trial case takes about a minute and costs about $0.5 on the session's default model; the LLM
-grader adds less than a cent.
+One run of a fixture with one violation takes about a minute and costs about $0.5 on the account's default
+model; with four violations, about a minute and a half and $0.56. The LLM graders add less than a cent.
