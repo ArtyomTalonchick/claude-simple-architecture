@@ -14,6 +14,7 @@ and changing that data — and nothing else.
 | A computation for one of its users: one page's title | a violation: that user's own logic |
 | A server call or a step of a business action in a store file | a violation: a [task](task.md) |
 | Code that subscribes to a store to show its data | [stateful logic](stateful-logic.md). The store itself is not: reaching it calls no stateful logic |
+| A store in the app's stores folder | one that a task of the app's tasks folder reads or changes. One no such task reaches is a violation: it lies in the stores folder of the lowest level that covers its users. So is a store of a level that such a task reaches: it moves to the app's stores folder |
 | What only one unit shows | no store: it stays in that unit's [Presenter](presenter.md). A store is for what several units read, in the shape they read it, a few units' UI state included — advice, not checked |
 
 **Good.**

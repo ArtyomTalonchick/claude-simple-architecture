@@ -5,6 +5,49 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+The rules are rewritten as a model: seven kinds of code, the places of an app and five laws on one page, a card
+per kind and per place, additions read by condition and stack files that add to the cards. The entries below
+tell it change by change; this is what a project that follows 0.3.4 does.
+
+### Moving a project from 0.3.4
+
+What breaks:
+
+- **The root level is a folder of its own.** The default of `root` is `src/App`, not `src`. Move the root unit —
+  its entry, `_logic/`, `_stores/`, `_components/`, the child units — into `src/App/`, or set `root` to the
+  folder it lies in. The start file and the test infrastructure stay beside that folder.
+- **The pure zone is three places beside the root level.** What lay in `<root>/lib/` is split: the ui-kit to
+  `src/ui-kit/`, the code that knows nothing of the app to `src/utils/`, and only the modules that hide an
+  integration stay in `src/lib/`.
+- **Every request, storage access and platform subscription lies in a module of `lib`** — a folder with `index`,
+  `core/` and `adapters/`. The kind "generic I/O" is gone: a task calls `lib` for an action of the app, a
+  Presenter or stateful logic takes a value with no business meaning through an adapter.
+- **The app's `tasks`, `stores` and `types` folders lie beside the root level**, with a new `logic` folder. The
+  tasks folder holds tasks and the parts of tasks only: a function that more than one task or unit uses moves to
+  `logic/`, and a types file or a constants file of the tasks folder to `types/`.
+- **With `apps`**, each app's root level needs a parent folder of its own (`client/src/App`), or every place of
+  each app set apart.
+
+What to rename:
+
+| In 0.3.4 | Now |
+|---|---|
+| `"root": "src"`, or no `root` | `"root": "src/App"`, or no `root`, with the root unit moved |
+| `folders.lib` | `utils`, `uiKit` and `lib`, each a path relative to the project root |
+| `folders.uiKit` | `uiKit`, a path relative to the project root |
+| `lib` for the whole pure zone | `lib` for the modules that hide an integration; `utils` and `uiKit` for the rest |
+| `tasks`, `stores`, `types` under the root level | the same keys, each a folder beside the root level; `logic` is new |
+| The rules "View and Presenter", "Stateful logic and plain functions", "Tasks", "Types and constants" | the cards View, Presenter, Stateful logic, Task, Plain function, Store, Type |
+| The rules "Levels", "Placement by users", "Entry folders", "One thing per file", "Imports" | the laws of `references/model.md` and the card "A unit" |
+| The rule "Pure zone" | the cards "Utils", "The ui-kit" and "Lib" |
+| The rule "The app's folders" | the places of `references/model.md` and the card "The app's logic folder" |
+| The rule "Closed store access" | the addition "Store: closed store access", read when `storeAccess` is `"closed"` |
+
+An old key is reported at session start as a config error that names the new one; no default stands in for it.
+A project's own rule files and written exceptions that name a rule of 0.3.4 name the card, the addition or the
+law instead: the reviewer's findings do. `folders.components`, `folders.tasks`, `folders.logic`,
+`folders.stores`, `maxFileLines`, `storeAccess`, `stack`, `apps` and `shared` are as before.
+
 ### Added
 
 - The `architecture-reviewer` agent reviews code as it lies on disk, with no diff: the caller passes a folder or
@@ -12,8 +55,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   full, counts every line as added, reads the config at the root the caller names and runs no git or shell command
   — Read, Grep and Glob only — so it works in a folder with no git history. The users of a file are searched in
   the whole project, and the first line of the report names the source, for example
-  `source: src/orders/, as it is`. The diff modes are as before. Word budgets raised to fit: the reviewer agent
-  1950→2100 — a repeated Glob pattern was cut first, and the rest is new text; `README.md` 600→650 — the file was
+  `source: src/orders/, as it is`. The diff modes are as before. Word budget raised to fit: `README.md` 600→650 — the file was
   at its budget.
 - The frame of an eval suite for the `architecture-reviewer` agent, in `evals/`, run with `claude plugin eval` and
   not by `node --test`: one trial case with a small fixture project that holds four known violations, one in each
@@ -50,8 +92,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - The model of the rules on one page, `skills/simple-architecture/references/model.md`: the seven kinds of code
   with the question that decides each, the places of an app — a unit and its parts, the app's folders, the base
   (`utils`, the ui-kit, `lib`) and the shared package — the five laws, and two tables of imports, by place and by
-  kind, with a map of an app's folders and a diagram of the imports. It is the base the cards are derived from:
-  the skill and the reviewer do not read it yet, and the old rules stay until their cards replace them. After
+  kind, with a map of an app's folders and a diagram of the imports. It is the base the cards are derived from, and the skill and the reviewer read it first. After
   the owner's review it also says that the questions of the kinds are asked top-down and the first yes decides,
   what a closed store is, and that code of the shared package counts as the utils, types or lib of the app that
   imports it. Word budget: 1,250.
@@ -61,8 +102,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   goes to `docs/questions.md`, to a line of a card's table or to an addition, never to a new paragraph of a card.
   `test/word-budgets.json` holds two totals — 17,000 words for the whole rule text, 7,000 for the model and the
   cards — split into groups; `node --test` holds the groups within the totals, the files of the new layout within
-  their groups, and every card and addition to its template. The files not yet rewritten keep their budgets
-  outside the totals until their cards replace them. A budget is raised only inside the totals, and the reason is
+  their groups, and every card and addition to its template. A budget is raised only inside the totals, and the reason is
   written in this file.
 - The core rules "View and Presenter", "Stateful logic and plain functions", "Tasks" and "Types and constants" are
   replaced by seven cards — View, Presenter, stateful logic, task, plain function, store, type — in
@@ -74,8 +114,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   are left for the additions read by condition.
 - A callback that reaches a task as an argument is not reported: only what a task imports and calls directly
   counts, so a task may run its own store change through a callback of the UI side, and a task that imports the
-  screen transition itself is a violation as before. Written into the card of a task, "Tasks in React" and the
-  `architecture-reviewer` agent; a plain function "that a task calls" is now one "that a task imports". No word
+  screen transition itself is a violation as before. Written into the card of a task and "Task: React"; a plain function "that a task calls" is now one "that a task imports". No word
   budget raised.
 - The app's logic folder (default `logic/`, config key `logic`) has a card, `references/core/logic.md`: it
   holds the functions and stateful logic that know the app and have users in two or more units, or among the app's
@@ -83,7 +122,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   store lies with the store's reads, stateful logic that runs a task takes it as an argument, and a business
   request is still a task's. Code with one user stays with that user. **The app's tasks folder now holds tasks and
   the parts of tasks only**: a plain function on the app's data that more than one task or unit uses is a
-  violation there and moves to the logic folder — "The places of an app" says so. Word budget of the card: 400, in the group of the cards of places; no other budget raised. Two eval cases,
+  violation there and moves to the logic folder. Word budget of the card: 400, in the group of the cards of places; no other budget raised. Two eval cases,
   `paid-orders-and-cart-total` and `order-summary-and-cart-bar`: such a function in the tasks folder and a logic
   file that imports a store are findings, the same function in the logic folder is none. They are not in the
   baseline yet.
@@ -100,7 +139,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   server holds functions only, one per request, called by tasks. Getting a value from outside the app or sending
   one out — the network, a storage, geolocation, an SDK — outside `lib` is a violation; acting on an element the
   UI itself owns (focus, scroll, selection) stays where it is. State that outlives a call is a detail of the
-  module, never a store. "The places of an app" and the card of a plain function no longer name generic I/O or the check that only a task calls it. To update: move each request, storage
+  module, never a store. The card of a plain function no longer names generic I/O or the check that only a task calls it. To update: move each request, storage
   access and platform subscription into a module of `lib`, with its code in `core/` or `adapters/` behind an
   `index`. Word budget of the card: 650, in the group of the cards of places, which keeps 650 for the card of a
   unit; no other budget raised. Two eval cases, `layout-note-and-trial-button` and
@@ -121,8 +160,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   the rule text: the advice on integration tests and on when to import by a relative path. Shared behaviour of the UI is no longer "a component, never
   shared logic": a function or stateful logic that two units use lies in the app's logic folder or in utils, by
   law 3. **A constants file in the app's tasks folder is now a violation**, as a types file there is: a constant
-  the app's folders share is placed as a type, in the types folder. The skill, the reviewer, "The places of an
-  app", "Closed store access" and two stack files point at the card or at the model in place of the removed
+  the app's folders share is placed as a type, in the types folder. The skill, the reviewer and the stack files point at the card or at the model in place of the removed
   files; the cards of utils and of the app's logic folder link to the card of lib. To update: move a constants
   file of the app's tasks folder to the types folder.
 - **The rules of rare cases are read by condition, as stacks are.** Six additions in
@@ -135,7 +173,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   change holds a ui-kit file that keeps data longer than one call). An addition never overrides the model. The
   core rule "Closed store access" is now the addition `closed-store-access/store.md`, with the same checks; the
   cards of a unit, of the ui-kit and of lib no longer hold the cases of an app with no UI, of a library's state
-  and of the shared package. `SKILL.md` and the `architecture-reviewer` agent list the additions with their
+  and of the shared package. `SKILL.md` lists the additions with their
   conditions, the reviewer decides every condition before it reads any addition, and the first line of its
   report names the additions read — `additions: schemas`, or `additions: none`. The React stack says it is a UI
   stack. Word budgets, all inside the group of the additions (3,400): 1,150 for closed store access, 225, 200 and
@@ -162,6 +200,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- **The reviewer, `SKILL.md` and `README.md` point at the model, and every file of the rule text is inside the
+  totals.** `SKILL.md` lists what is read always — the model and the cards of the seven kinds and the five places
+  — and what by condition: the six additions with their conditions and the stacks, with the files a stack's
+  README lists. The `architecture-reviewer` agent reads the same way and takes the conditions from `SKILL.md`;
+  it keeps how to review — the project, the diff, the rules folder, the users of a file, exceptions, the report —
+  and no longer repeats what the cards, the additions and the stack files say: its reminders "on every run alike",
+  on a callback of a task, on a state update during render and on store access are gone, each held by the text
+  it belongs to. The report is as before; the rule a finding names is the heading of a card, an addition or a
+  stack file, or a law of the model. The core rule "The places of an app" is removed: what it said is the places
+  and the table of places of `references/model.md`, the cards of the places and `references/config.md`. Two
+  statements moved: the model says that the app's types folder holds the constants the app's folders share and
+  that the tasks folder holds no types file and no constants file, and the card of a store says which stores lie
+  in the app's stores folder. `README.md` shows the map of an app's folders with the config key of each.
+  `docs/rule-format.md` no longer has the rule template. Word budgets: the reviewer 2,100→1,500 and `SKILL.md`
+  1,000→800, each now the budget of its group; `test/word-budgets.json` has no list of old files, so the two
+  totals — 17,000 and 7,000 — cover every file. No budget raised.
 - **Breaking: the pure zone is split into three places, and every place of an app lies beside its root level.**
   The one folder `lib/` for everything that knows nothing of the app is replaced by `utils` (functions and
   stateful logic that know neither the app nor the world outside), the ui-kit (generic UI: components, the theme,
@@ -170,7 +224,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   in the folder that holds the root level's folder, never inside a level, and what each imports is stated once, as
   the table of places in `references/model.md`. The core rule "Pure zone" is replaced by the cards
   `references/core/utils.md` and `references/core/ui-kit.md` (word budgets 450 and 650, in the group of the cards
-  of places); "The app's folders" is now "The places of an app". The ui-kit imports utils only — a value from outside reaches a component as a prop — and its
+  of places). The ui-kit imports utils only — a value from outside reaches a component as a prop — and its
   theme and toasts lie in it. The rules of lib modules are in their own card, `references/core/lib.md`.
 - **Breaking: the config.** New keys `utils`, `uiKit`, `lib` and `logic`, next to `tasks`, `stores` and
   `types`, at the top level and in each app of `apps`: each a folder relative to the project root, beside the

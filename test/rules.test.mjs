@@ -1,6 +1,6 @@
-// Keeps the rules short and in the formats of docs/rule-format.md. Every budgeted file stays within its word
-// budget from test/word-budgets.json, and the budgets of the new layout stay within its two totals. Every file of
-// references/core/ but the README is a card, or a rule while the budgets list it under "old"; every file of
+// Keeps the rules short and in the formats of docs/rule-format.md. Every file of the rule text stays within its
+// word budget from test/word-budgets.json, and the budgets stay within the two totals. Every file of
+// references/core/ but the README is a card; every file of
 // references/additions/<condition>/ is an addition; every file of references/stack/<tech>/ but the README is a
 // stack file, written as an addition and named as the card it adds to — in a folder named as a condition, as the
 // addition it adds to.
@@ -13,13 +13,11 @@ import { fileURLToPath } from 'node:url';
 
 const pluginRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const references = 'skills/simple-architecture/references';
-const { totals, groups, files: newBudgets, old: oldBudgets } = JSON.parse(
+const { totals, groups, files: budgets } = JSON.parse(
   readFileSync(join(pluginRoot, 'test', 'word-budgets.json'), 'utf8'),
 );
-const budgets = { ...newBudgets, ...oldBudgets };
 
 // The sections of each template, in order: "A|B" is one of the two, "A?" may be left out.
-const ruleSections = ['Rule', 'Why', 'How to check', 'Good', 'Bad', 'Stack notes'];
 const cardSections = ['Kind|Place', 'Imports', 'Cases?', 'Good', 'Bad'];
 const additionSections = ['When', 'Adds', 'Cases?', 'Good', 'Bad'];
 
@@ -72,9 +70,9 @@ function findSections(text, template) {
 }
 
 // What the text lacks of the template: the heading and the sections, each once and in order.
-function formatProblems(text, template = ruleSections) {
+function formatProblems(text, template) {
   const problems = [];
-  if (!/^## \S/.test(text)) problems.push('does not start with a "## <Rule name>" heading');
+  if (!/^## \S/.test(text)) problems.push('does not start with a "## <name>" heading');
   const slots = slotsOf(template);
   const found = findSections(text, template);
   for (const slot of slots) {
@@ -102,8 +100,6 @@ function sectionBlock(text, name) {
   }
   return block.join(' ').trim();
 }
-
-const ruleBlock = (text) => sectionBlock(text, 'Rule');
 
 // A text as one lower-case line, to find a phrase whatever its line breaks and its first letter.
 const flat = (text) => text.replace(/\s+/g, ' ').trim().toLowerCase();
@@ -242,16 +238,16 @@ function filesOnDisk() {
 
 const read = (file) => readFileSync(join(pluginRoot, file), 'utf8');
 
-// The format a file is held to: 'rule', 'card', 'addition' or 'stack'; null for a file with no template.
+// The format a file is held to: 'card', 'addition' or 'stack'; null for a file with no template.
 function formatOf(file) {
   if (file.endsWith('/README.md')) return null;
   if (/\/references\/stack\/[^/]+\/([^/]+\/)?[^/]+\.md$/.test(file)) return 'stack';
   if (/\/references\/additions\/[^/]+\/[^/]+\.md$/.test(file)) return 'addition';
-  if (/\/references\/core\/[^/]+\.md$/.test(file)) return file in oldBudgets ? 'rule' : 'card';
+  if (/\/references\/core\/[^/]+\.md$/.test(file)) return 'card';
   return null;
 }
 
-// The group of the budgets a file of the new layout counts in; null for the repository's README, which is not
+// The group of the budgets a file counts in; null for the repository's README, which is not
 // rule text; undefined for a file no group takes.
 function groupOf(file) {
   if (file === 'README.md') return null;
@@ -281,41 +277,6 @@ test('countSentences counts sentence ends outside code spans', () => {
   assert.equal(countSentences('Keep `unit.md` and `a. b` apart, e.g. in `lib/`, i.e. the pure zone.'), 1);
   assert.equal(countSentences('A limit of 1.5 lines ([Tasks](tasks.md)). Really? Yes!'), 3);
   assert.equal(countSentences('No end mark'), 0);
-});
-
-const rule = (ruleText) => `## Orders
-
-**Rule.** ${ruleText}
-
-**Why.** Because.
-
-**How to check.**
-
-- look.
-
-**Good.**
-
-\`\`\`
-**Bad.** inside a code block does not count
-\`\`\`
-
-**Bad.**
-
-\`\`\`
-bad
-\`\`\`
-
-**Stack notes.** None.
-`;
-
-test('ruleBlock takes the Rule paragraph up to the blank line', () => {
-  assert.equal(ruleBlock(rule('One line.\nAnd a second line.')), 'One line. And a second line.');
-  assert.equal(ruleBlock('## Orders\n\n**Why.** No rule.'), null);
-});
-
-test('a Rule of three sentences is too long', () => {
-  assert.equal(countSentences(ruleBlock(rule('Do this. Do that.'))), 2);
-  assert.equal(countSentences(ruleBlock(rule('Do this. Do that. And this.'))), 3);
 });
 
 const sampleModel = {
@@ -428,14 +389,15 @@ test('additionProblems finds what an addition lacks of its template', () => {
 });
 
 test('formatProblems finds a missing, repeated or misplaced section', () => {
-  assert.deepEqual(formatProblems(rule('Do this.')), []);
-  assert.deepEqual(formatProblems(rule('Do this.').replace('**Why.** Because.', '')), ['lacks the **Why.** section']);
-  assert.deepEqual(formatProblems(rule('Do this.').replace('## Orders', '# Orders')), [
-    'does not start with a "## <Rule name>" heading',
+  const problems = (text) => formatProblems(text, cardSections);
+  const noImports = card.replace(/\*\*Imports\.\*\*[^]*?\n\n/, '');
+  assert.deepEqual(problems(card), []);
+  assert.deepEqual(problems(noImports), ['lacks the **Imports.** section']);
+  assert.deepEqual(problems(card.replace('## View', '# View')), ['does not start with a "## <name>" heading']);
+  assert.deepEqual(problems(card + '\n**Imports.** Again.\n'), ['has the **Imports.** section 2 times']);
+  assert.deepEqual(problems(noImports + '\n**Imports.** Types.\n'), [
+    'has the sections out of order: Kind, Cases, Good, Bad, Imports',
   ]);
-  assert.deepEqual(formatProblems(rule('Do this.') + '\n**Why.** Again.\n'), ['has the **Why.** section 2 times']);
-  const swapped = rule('Do this.').replace('**Why.** Because.', 'x').replace('**Stack notes.** None.', '**Why.** B.\n\n**Stack notes.** None.');
-  assert.deepEqual(formatProblems(swapped), ['has the sections out of order: Rule, How to check, Good, Bad, Why, Stack notes']);
 });
 
 // --- The plugin's files ---
@@ -446,11 +408,9 @@ test('every budgeted file exists, and every file on disk has a budget', () => {
   assert.deepEqual(missing, [], 'budgets for files that do not exist: remove them from test/word-budgets.json');
   const unbudgeted = onDisk.filter((f) => !(f in budgets));
   assert.deepEqual(unbudgeted, [], 'files with no word budget: add each to test/word-budgets.json');
-  const twice = Object.keys(newBudgets).filter((f) => f in oldBudgets);
-  assert.deepEqual(twice, [], 'files under both "files" and "old" of test/word-budgets.json');
 });
 
-test('the groups of the new layout are within the two totals', () => {
+test('the groups are within the two totals', () => {
   const all = sum(Object.values(groups));
   assert.ok(all <= totals.all, `the groups give ${all} words, over the total of ${totals.all} for the whole rule text`);
   const everyRun = sum(everyRunGroups.map((group) => groups[group]));
@@ -460,9 +420,9 @@ test('the groups of the new layout are within the two totals', () => {
   );
 });
 
-test('the budgets of the files of the new layout are within their groups', () => {
+test('the budgets of the files are within their groups', () => {
   const used = {};
-  for (const [file, budget] of Object.entries(newBudgets)) {
+  for (const [file, budget] of Object.entries(budgets)) {
     if (!existsSync(join(pluginRoot, file))) continue; // reported by the test above
     const group = groupOf(file);
     if (group === null) continue;
@@ -495,15 +455,6 @@ for (const [file, budget] of Object.entries(budgets)) {
   });
 }
 
-for (const file of filesOnDisk().filter((f) => formatOf(f) === 'rule')) {
-  test(`${file} follows the rule format`, () => {
-    const text = read(file);
-    assert.deepEqual(formatProblems(text), [], `${file} breaks the rule template of docs/rule-format.md`);
-    const sentences = countSentences(ruleBlock(text));
-    assert.ok(sentences >= 1 && sentences <= 2, `${file}: its **Rule.** has ${sentences} sentences, not one or two`);
-  });
-}
-
 for (const file of filesOnDisk().filter((f) => formatOf(f) === 'card')) {
   test(`${file} follows the card format`, () => {
     const model = modelTables(read(`${references}/model.md`));
@@ -516,7 +467,6 @@ for (const file of filesOnDisk().filter((f) => formatOf(f) === 'addition')) {
     assert.deepEqual(additionProblems(read(file)), [], `${file} breaks the addition template of docs/rule-format.md`);
     const card = `${references}/core/${file.split('/').pop()}`;
     assert.ok(existsSync(join(pluginRoot, card)), `${file} is not named as a card: there is no ${card}`);
-    assert.equal(formatOf(card), 'card', `${file} is not named as a card: ${card} is an old rule`);
   });
 }
 
@@ -532,7 +482,6 @@ for (const file of filesOnDisk().filter((f) => formatOf(f) === 'stack')) {
     assert.deepEqual(additionProblems(text), [], `${file} breaks the addition template of docs/rule-format.md`);
     const { tech, target } = stackTarget(file);
     assert.ok(existsSync(join(pluginRoot, target)), `${file} is not named as what it adds to: there is no ${target}`);
-    assert.notEqual(formatOf(target), 'rule', `${file} is not named as a card: ${target} is an old rule`);
     const stack = '`' + tech + '`';
     assert.ok(sectionBlock(text, 'When').includes(stack), `${file}: its **When.** does not name the stack ${stack}`);
     const link = target.slice(references.length + 1);

@@ -3,9 +3,9 @@
 Every text of the rules has a fixed shape, so the agent reads each one the same way and a review can check each
 one the same way.
 
-The rules are being rewritten as a model: one page, [model.md](../skills/simple-architecture/references/model.md),
-with a short **card** per kind of code and per place, and **additions** for the rare cases. A core file written as
-a list of cases — a **rule** — stays as it is until its card replaces it.
+The rules are a model: one page, [model.md](../skills/simple-architecture/references/model.md), with a short
+**card** per kind of code and per place, **additions** for the rare cases and **stack files** for what a
+technology adds.
 
 ## Where the texts live
 
@@ -20,7 +20,6 @@ Under `skills/simple-architecture/references/`:
   its list of files. One that adds to an addition lies as the addition does:
   `stack/<tech>/<condition>/<card>.md`. Read only when the project declares the stack — one in a folder named as
   a condition, only when that addition is read too.
-- Core rules not yet replaced by a card: `core/<rule>.md`.
 
 A core text names no technology — no library, framework or tool. A text that needs such a name to make sense is a
 stack file: the kind is "stateful logic" in the core and a "hook" only in a stack.
@@ -108,44 +107,12 @@ and the cases only that technology has. It is written by the addition template, 
 
 The stack's `README.md` lists every file of the stack, and says so when the stack is a UI stack.
 
-## Rule template
-
-For a core rule until its card replaces it. Fill in every section; a section with nothing to say gets "None." —
-it is not removed.
-
-````markdown
-## <Rule name>
-
-**Rule.** One or two sentences in the imperative: what the code must do or must not do.
-
-**Why.** The problem the rule prevents, in one short paragraph.
-
-**How to check.** Concrete steps the agent can follow on a diff or a file:
-
-- what to look for (imports, file locations, names);
-- what counts as a violation.
-
-**Good.**
-
-```
-<short generic example that follows the rule>
-```
-
-**Bad.**
-
-```
-<the same example, broken in the way the rule forbids>
-```
-
-**Stack notes.** Links to the stack files that add to it, or "None."
-````
-
 ## Writing a text
 
-- Plain, short English. One rule, one idea; split a rule that needs "and also".
+- Plain, short English. One case, one line of a table.
 - Examples are generic: names like `orders`, `user-profile`, `PriceLabel` — never a real project.
-- Good and Bad show the same case, so the difference is the rule itself.
-- "How to check" must be something the agent can actually do from code, not a matter of taste.
+- Good and Bad show the same case, so the difference is the case itself.
+- An answer in a **Cases.** table must be something the agent can actually check in code, not a matter of taste.
 
 ## Adding a case
 
@@ -163,8 +130,9 @@ A new case never adds a paragraph to a card. It goes to the first of these that 
 Every fix adds text, so the text is held short by two totals, a budget per file and a review.
 
 - **The totals.** The whole rule text — the skill, everything under its `references/` and the reviewer agent — is
-  at most 17,000 words. What is read on every run — the model and the cards — is at most 7,000. The repository's
-  `README.md` has a budget and is outside the totals.
+  at most 17,000 words. What is read on every run — the model and the cards — is at most 7,000;
+  `SKILL.md`, `core/README.md` and the reviewer agent, read with them, count in the whole text only. The
+  repository's `README.md` has a budget and is outside the totals.
 - **The budgets** are in [test/word-budgets.json](../test/word-budgets.json), the one place for them. `groups`
   splits the totals:
 
@@ -180,12 +148,10 @@ Every fix adds text, so the text is held short by two totals, a budget per file 
   | `config` — `references/config.md` | 750 |
   | `coreReadme` — `core/README.md` | 200 |
 
-  `files` gives each file of the new layout its budget; the budgets of a group's files fit the group. `old` holds
-  the files not yet rewritten, each with the budget it had: they are outside the totals, and a core file listed
-  there is checked as a rule, not as a card. The change that rewrites a file moves it to `files`, and the change
-  that removes one removes its line.
+  `files` gives each file its budget; the budgets of a group's files fit the group, so every file of the rule
+  text counts in a total. The change that adds a file adds its line, and the change that removes one removes it.
 - **The test.** `node --test` fails when a file is over its budget or has none, when the groups are over a total,
-  when the files of a group are over the group, when a card, an addition, a stack file or a rule breaks its
+  when the files of a group are over the group, when a card, an addition or a stack file breaks its
   template, when a stack file is not named as what it adds to, and when a core text says "hook". Words are counted
   as `LC_ALL=C wc -w` counts them.
 - **Raising a budget.** A change that takes a file over its budget shortens the file in the same change. A budget

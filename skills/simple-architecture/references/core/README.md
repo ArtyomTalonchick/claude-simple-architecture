@@ -1,7 +1,7 @@
 # The core
 
 The cards, read on every run after [the model](../model.md). A core text names no technology: one that needs a
-name is a stack rule, in [../stack/](../stack/). A case most changes do not have is an addition in
+name is a stack file, in [../stack/](../stack/). A case most changes do not have is an addition in
 [../additions/](../additions/), read by its condition; `SKILL.md` lists them.
 
 The kinds of code:
@@ -22,4 +22,5 @@ The places:
 - [The ui-kit](ui-kit.md) — generic UI, knowing nothing of the app.
 - [Lib](lib.md) — modules that hide an integration.
 
-A rule not yet a card: [The places of an app](app-folders.md) — the seven places beside the root level.
+The app's tasks, stores and types folders and the shared package have no card:
+[the model](../model.md) defines them.

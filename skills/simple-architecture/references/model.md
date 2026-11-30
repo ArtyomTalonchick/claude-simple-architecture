@@ -62,7 +62,8 @@ file, the constants file, child units.
 - **stores** — the stores those tasks reach;
 - **logic** — the functions and stateful logic with users in two or more units, or among the app's tasks and
   stores;
-- **types** — the types and schemas these folders share with each other or with the units.
+- **types** — the types, schemas and constants these folders share with each other or with the units; the tasks
+  folder holds no types file and no constants file.
 
 **The base** lies there too:
 

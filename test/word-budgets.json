@@ -16,6 +16,8 @@
   },
   "files": {
     "README.md": 650,
+    "agents/architecture-reviewer.md": 1500,
+    "skills/simple-architecture/SKILL.md": 800,
     "skills/simple-architecture/references/additions/closed-store-access/store.md": 1150,
     "skills/simple-architecture/references/additions/no-ui/store.md": 225,
     "skills/simple-architecture/references/additions/no-ui/task.md": 200,
@@ -49,10 +51,5 @@
     "skills/simple-architecture/references/stack/zustand/README.md": 110,
     "skills/simple-architecture/references/stack/zustand/closed-store-access/store.md": 500,
     "skills/simple-architecture/references/stack/zustand/store.md": 525
-  },
-  "old": {
-    "agents/architecture-reviewer.md": 2100,
-    "skills/simple-architecture/SKILL.md": 1000,
-    "skills/simple-architecture/references/core/app-folders.md": 800
   }
 }
