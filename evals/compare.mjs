@@ -6,6 +6,10 @@
 //     `claude plugin eval --json` or the kept form this script writes.
 //     Exit code: 0 no regression, 1 a regression, 2 not compared (usage, a file that is no result, two models).
 //
+//   node evals/compare.mjs --two-models <first>.json <second>.json
+//     The same comparison for two results that name two models: the control run before a release, on another
+//     model than the baseline's. A case that differs is then a difference of the models, not of the rules.
+//
 //   node evals/compare.mjs --keep --commit <sha> --out <kept>.json <suite>.json [<more runs>.json ...]
 //     Writes the kept form of a raw result: what a comparison needs and nothing of the machine it was run on.
 //     The raw result holds absolute paths and the whole text of every report. The files after the first add
@@ -179,11 +183,14 @@ function compareCase(name, first, second) {
 }
 
 // What changed from the first result to the second, both in the kept form. A case regressed when a smaller
-// share of its runs passed, and is fixed when a larger share did.
-export function compare(first, second) {
-  if (first.model && second.model && first.model !== second.model) {
+// share of its runs passed, and is fixed when a larger share did. Results of two models are compared only when
+// `twoModels` asks for it.
+export function compare(first, second, { twoModels = false } = {}) {
+  const differ = Boolean(first.model && second.model && first.model !== second.model);
+  if (differ && !twoModels) {
     throw new Error(
-      `the results are of two models, ${first.model} and ${second.model}: two results are compared only on one model`,
+      `the results are of two models, ${first.model} and ${second.model}: two results are compared only on one model, ` +
+        'or with --two-models',
     );
   }
   const runsOf = (result) => new Map(result.cases.map((c) => [c.name, c.runs]));
@@ -194,6 +201,7 @@ export function compare(first, second) {
     onlyFirst: [...a.keys()].filter((name) => !b.has(name)),
     onlySecond: [...b.keys()].filter((name) => !a.has(name)),
     modelUnknown: !first.model || !second.model,
+    models: differ ? [first.model, second.model] : null,
   };
 }
 
@@ -213,6 +221,9 @@ export function describe(result) {
 
 export function formatComparison(comparison) {
   const lines = [];
+  if (comparison.models) {
+    lines.push(`Two models: ${comparison.models[0]} → ${comparison.models[1]}. What differs is of the models, not of the rules.`);
+  }
   if (comparison.modelUnknown) {
     lines.push('Warning: a result does not record its model. The comparison holds only if both ran on one model.');
   }
@@ -254,14 +265,15 @@ function readResult(file) {
 
 const USAGE = [
   'Usage:',
-  '  node evals/compare.mjs <first>.json <second>.json',
+  '  node evals/compare.mjs [--two-models] <first>.json <second>.json',
   '  node evals/compare.mjs --keep --commit <sha> --out <kept>.json <suite>.json [<more runs>.json ...]',
 ].join('\n');
 
 function parseArgs(argv) {
-  const args = { files: [], keep: false, commit: null, out: null };
+  const args = { files: [], keep: false, twoModels: false, commit: null, out: null };
   for (let i = 0; i < argv.length; i += 1) {
     if (argv[i] === '--keep') args.keep = true;
+    else if (argv[i] === '--two-models') args.twoModels = true;
     else if (argv[i] === '--commit' || argv[i] === '--out') args[argv[i].slice(2)] = argv[(i += 1)] ?? null;
     else if (argv[i].startsWith('--')) throw new Error(`unknown option ${argv[i]}`);
     else args.files.push(argv[i]);
@@ -273,7 +285,7 @@ function main(argv) {
   try {
     const args = parseArgs(argv);
     if (args.keep) {
-      if (!args.commit || !args.out || args.files.length === 0) throw new Error(USAGE);
+      if (!args.commit || !args.out || args.files.length === 0 || args.twoModels) throw new Error(USAGE);
       const kept = keep(
         args.files.map((file) => {
           const raw = readResult(file);
@@ -296,7 +308,7 @@ function main(argv) {
     });
     console.log(`first:  ${args.files[0]} — ${describe(first)}`);
     console.log(`second: ${args.files[1]} — ${describe(second)}`);
-    const comparison = compare(first, second);
+    const comparison = compare(first, second, { twoModels: args.twoModels });
     console.log(formatComparison(comparison));
     return hasRegression(comparison) ? 1 : 0;
   } catch (error) {

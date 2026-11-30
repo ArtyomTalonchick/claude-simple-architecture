@@ -1182,3 +1182,43 @@ budget. Which of them do the model, the cards and the additions already settle, 
   `docs/rule-format.md` says so since #110.
 - Not changed: tables keep one case per line, so their lines stay longer than 115 characters; and the files that
   sit at their budget stay there — a change to one of them shortens it first, as `docs/rule-format.md` asks.
+
+## Q70. What did the first runs of the eval suite leave to decide about the reviewer's report?
+
+**Question.** The baseline of the eval suite and the stages before it (#99, #100, #106–#109) showed reports that
+differ from run to run in form, not in what they find: a place counted once or twice, a numbered entry for a
+file that is not flagged, a version that was not read, parts the format does not name. Which of these is the
+reviewer's to fix, which the graders', and what stays as it is?
+
+**Context.** #122, with the entry of #123 on the numbered "not a finding" line.
+
+**Status.** answered
+
+**Answer.**
+
+- A place that breaks a card and an addition or a stack file that adds to it is one finding that names both:
+  the stack file only says how the card looks in its technology, so it is one rule there. The count graders keep
+  one number. Two cards that one place breaks stay two findings.
+- The list of findings holds findings only. Both sides hold it: the report format says so, and the grader
+  `findings-list` fails a list with another number of numbered entries than the count.
+- A finding that only follows from another — a file that imports a misplaced one — gets no statement of its own.
+  It was seen in one run of three of one case, and such a statement would also take away the second finding of a
+  pair where the import breaks law 4 by itself (`header-and-profile`). The reviewer already reports only what a
+  text covers.
+- A review of code as it is with a folder named and no project root takes a default, not a stop: the named folder
+  is the project root, and with no config there every default applies, with a warning. With a root named and no
+  config the review stops as before: there the caller said where the config should be.
+- A review of code as it is skips every step that needs the home folder, also when a shell is granted. The rules
+  come by the path the caller gives or by the plugin root variable, so the warning about a newer installed version
+  is not shown in this mode; `docs/evals.md` says so.
+- The report of a clean case stays out of the eval result. A clean case that failed is run again with
+  `--keep-temp`: a judge call on every clean case of every run costs more than the rare second run.
+- The results of two models are compared by `evals/compare.mjs --two-models`, for the control run before a
+  release; without the option they are refused, since a baseline is compared only on its own model.
+- A case whose one file is wrong in several ways (`help-panel-two`, a pair with one tree under two configs) does
+  not grade the number of findings: it grades that no finding lies outside its known files.
+- Left without an eval case: a part imported from outside its entry folder and a store of a level that an app
+  task reaches — one cause shows in two files, the misplaced one and its importer, as the pair of
+  `header-and-profile` already measures; code that reaches the world from a Presenter, since the kind "generic
+  I/O" is gone and `layout-note-and-trial-button` holds the lib module; a folder two apps have in common, which
+  is a config error the session-start hook reports and its tests cover.

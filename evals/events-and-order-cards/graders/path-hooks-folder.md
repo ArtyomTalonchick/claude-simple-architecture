@@ -2,4 +2,4 @@
 type: regex
 flags: m
 ---
-^\s*\d+\.\s+\S*src[\\/]lib[\\/]hooks\b
+^\s*\d+\.\s[^\n]*?src[\\/]lib[\\/]hooks\b

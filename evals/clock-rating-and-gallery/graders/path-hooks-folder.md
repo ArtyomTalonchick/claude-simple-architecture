@@ -2,4 +2,4 @@
 type: regex
 flags: m
 ---
-^\s*\d+\.\s+\S*src[\\/]NetworkBadge[\\/]hooks\b
+^\s*\d+\.\s[^\n]*?src[\\/]NetworkBadge[\\/]hooks\b

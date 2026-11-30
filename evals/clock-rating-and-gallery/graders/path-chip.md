@@ -2,4 +2,4 @@
 type: regex
 flags: m
 ---
-^\s*\d+\.\s+\S*src[\\/]_components[\\/]Chip\b
+^\s*\d+\.\s[^\n]*?src[\\/]_components[\\/]Chip\b

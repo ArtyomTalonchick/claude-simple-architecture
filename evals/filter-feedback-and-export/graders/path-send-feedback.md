@@ -2,4 +2,4 @@
 type: regex
 flags: m
 ---
-^\s*\d+\.\s+\S*src[\\/]Feedback[\\/]_logic[\\/]useFeedbackForm[\\/]sendFeedback\.ts\b
+^\s*\d+\.\s[^\n]*?src[\\/]Feedback[\\/]_logic[\\/]useFeedbackForm[\\/]sendFeedback\.ts\b

@@ -25,7 +25,9 @@ finding. Every other file follows every rule: a finding more than the known ones
 generic and small, and its config is a valid one.
 
 A violation is one thing wrong in one place. State with the handler that sets it, both in a View, is reported
-now as one finding and now as two: such a file makes the count differ from run to run.
+now as one finding and now as two: such a file makes the count differ from run to run. Where a pair of cases
+cannot keep to this — `help-panel-two`, whose store file is wrong in several ways under its second config — the
+case grades no count: `no-finding-elsewhere` below takes its place.
 
 A violation gets a fixture of its own only when it needs another config or would cause a finding in another unit
 of the fixture. A past error of the reviewer needs none: it shares a fixture as any other check. Forms the rules
@@ -65,9 +67,15 @@ above it — then to run the `architecture-reviewer` agent once on `src/` of
 with the agent's report. This is how the run finds both paths with no shell and with no path of one machine in
 the prompt.
 
-One case has a sentence more, `quantity-picker`: its prompt also tells the agent that the project keeps an
+Two cases have another prompt. `quantity-picker`: its prompt also tells the agent that the project keeps an
 exception in a file of its own, and that file is not in the fixture. An exception the reviewer knows only from
 what it was told can reach it in no other way, so the check cannot be made with the common prompt.
+`notes-server`: its prompt names the fixture folder as the folder to review and no project root, and the fixture
+has no config — the reviewer takes the named folder as the root, reviews by the defaults and says so in a warning.
+
+A review of code as it is skips every step that needs the home folder, also when a shell is granted: the rules
+are found by the path the caller gives or by the plugin root variable, the plugin cache is not looked up, and so
+the warning about a newer installed version is never shown in this mode.
 
 ## Graders
 
@@ -75,13 +83,14 @@ A grader is a file in `graders/`; its name is the grader's name. The frontmatter
 pattern or the rubric. A regex grader reads the last message of the run.
 
 A grader never names a rule: names change when rules are rewritten, and a case must hold across versions. A case
-with violations has two graders for each violation and one for their number:
+with violations has two graders for each violation and two for their number:
 
 - `path-<what>.md` — `type: regex`, `flags: m`: a finding names the file. The findings come in any order, so the
-  pattern takes any number.
+  pattern takes any number; and a finding may name two files, so the pattern takes the file anywhere in the line
+  of the numbered entry, not only first.
 
   ```
-  ^\s*\d+\.\s+\S*src[\\/]OrderForm[\\/]_logic[\\/]orderTotal\.ts\b
+  ^\s*\d+\.\s[^\n]*?src[\\/]OrderForm[\\/]_logic[\\/]orderTotal\.ts\b
   ```
 
 - `reason-<what>.md` — `type: llm`: a rubric that says when the reason of the finding for that file passes and
@@ -93,8 +102,19 @@ with violations has two graders for each violation and one for their number:
   (?<!\d)4 findings?\.
   ```
 
+- `findings-list.md` — `type: regex`, `flags: m`, `match: "count:4"`: the list holds as many numbered entries
+  as there are known violations. It fails a report that lists a file it does not flag ("not a finding") beside a
+  right count line.
+
+  ```
+  ^\s*\d+\.\s+\S*[\\/]
+  ```
+
 The score of a case is the share of its graders that passed, and the report names each grader: a missed
-violation fails its two graders, a finding too many fails the count.
+violation fails its two graders, a finding too many fails the count and the list.
+
+The frame has no grader shared by several cases: a grader is a file in the case's `graders/` folder, or an
+entry of its `case.yaml`. A grader that is the same in many cases is the same text in each.
 
 A clean case has one regex grader for `No findings`.
 
@@ -118,23 +138,31 @@ A case may also grade what a report must not say, or what it says outside the fi
   Warnings.*src[\\/]main\.tsx
   ```
 
+- `no-finding-elsewhere.md` — `type: regex`, `flags: m`, `match: not_contains`: no numbered entry names a file
+  other than the known ones — the pattern holds their names in a negative lookahead. It stands in place of the
+  two graders of the number in a case where one file is wrong in several ways and the reviewer may split it.
 - `warning-<what>.md` — `type: llm`: what the warning says — the file was not checked, the exception was not
   applied.
 - `first-line-names-<addition>.md` — `type: regex`: the first line of the report names an addition it read, by
   the name of its folder — the one name of the rules a grader holds, since the report prints it:
   `additions:[^\n]*\bschemas\b`, or `additions:\s*none\b` where no condition holds.
+- `first-line-version.md` — `type: regex`, `flags: m`: the first line gives the rules version as a number,
+  `^\W*Rules \d+\.\d+\.\d+\S* from\b` — never a number of its own, which changes with a release.
 - `set-key-<key>.md` — `type: llm`, one for each key the config sets: the rubric first states that the config
   sets the key, then passes a report that never says the key takes its default.
+- `no-empty-warnings.md` and `no-rule-file-not-read.md` — `type: regex`, `match: not_contains`, in clean cases
+  that expect no warning: the report has no `Warnings: None`, and names no rule file as not read.
 
-A rubric is one short claim after `PASS when`. A fact the judge needs and cannot see in the report — a value of
-the fixture's config — is a sentence of its own before it.
+A rubric is one short claim after `PASS when`: what the finding says is wrong, and not also where the code
+belongs — two claims joined by "and" get split votes of the judge on a right report. A fact the judge needs and
+cannot see in the report — a value of the fixture's config — is a sentence of its own before it.
 
 ## Add a case
 
 1. Copy `evals/four-small-units/` under a new name and set that name in `case.yaml` and in `prompt.md`.
 2. Replace the fixture. Name no file in it as a test of `node --test` (`*.test.*`, a `test/` folder): a test of
    a fixture is a `*.spec.*` file in a `tests/` folder, and its test infrastructure lies in `testing/`.
-3. Rewrite the graders: a path and a reason for each violation, and the count.
+3. Rewrite the graders: a path and a reason for each violation, the count and the list.
 4. Run the case alone and read the report it was graded on, not only the score:
 
    ```
@@ -159,13 +187,12 @@ claude plugin eval . --ablation none --runs 1 -j 8 --model <model> --no-publish 
   say which one it was: two results are compared only when both name the same model.
 - `--json` writes the full result — the graders, the score, the time and the cost of every run — to a file.
 - The result and an HTML report are also written to `evals/results/<timestamp>/`, which git ignores;
-  `--output-dir` moves them. `--no-publish` keeps the report on the machine.
+  `--output-dir` moves them.
 - The first run in a working copy asks to trust the plugin; `--trust-plugin` answers it.
 - `--max-cost-usd <usd>` stops the suite at a cost.
 
 On Windows a run needs no shell: no case is granted `Bash`, the run is offered only the read tools, the skill and
-the agent, and the reviewer reads the config, the fixture and the rules with Read and Glob. A case that was
-granted a shell would not run on Windows outside WSL.
+the agent, and the reviewer reads the config, the fixture and the rules with Read and Glob.
 
 One run of a fixture with one violation takes about a minute and costs about $0.5 on the account's default
 model; with four violations, about a minute and a half and $0.56. On `claude-sonnet-5-5` a run takes 30 to 75
@@ -205,7 +232,9 @@ To make a baseline:
 
 The number of findings of a run is read from the report an LLM grader was given. A clean case has no such grader:
 its number is 0 when `no-findings` passed and is not known when it failed — `null` in the file, `?` in a
-comparison.
+comparison. Its report is left out of the result on purpose: a judge call on every clean case of every run costs
+more than the rare second run, so a clean case that failed is run again with `--keep-temp` and its report read
+in the trace.
 
 ### The baseline of 2026-11-29
 
@@ -286,6 +315,15 @@ changed     help-panel-two: failed, as before; findings 4, 8 → 6
 - The exit code is 0 with no regression, 1 with one, and 2 when nothing was compared.
 - Two results that name two models are not compared. A raw result names its model only when the run had
   `--model`; with a result that names none the script warns and compares.
+- `--two-models` compares them all the same, for the control run before a release — the suite once on another
+  model than the baseline's:
+
+  ```
+  node evals/compare.mjs --two-models evals/baseline.json <control>.json
+  ```
+
+  The first line of the output names both models, and what differs is then a difference of the models, not of
+  the rules. The exit code is as without the option.
 
 A case the baseline has as "passed in 2 of 3 runs" differs from run to run: one run of it that fails reads as a
 regression, and one that passes as fixed. So each case that regressed, or that is fixed, is run twice more
@@ -327,7 +365,7 @@ cases that fail are listed with the baseline above. A case that fails is kept as
 | `toolbar-about-and-notes` | one thing per file | 4 violations: two components in a file, a file over `maxFileLines`, a function inside a task that closes over nothing of the call, a hook in the Presenter's file |
 | `messages-and-help-page` | one thing per file | clean: files with their own types and constants, a store with its own reading, a function inside a task that closes over its parameter, a file exactly `maxFileLines` long |
 | `help-panel-one` | `storeAccess`, not met | clean under `"direct"`: two units over a store in one file, reached through its own API |
-| `help-panel-two` | `storeAccess`, met | the same tree under `"closed"`, 3 places: the store file and the Presenters of its two users |
+| `help-panel-two` | `storeAccess`, met | the same tree under `"closed"`, 3 places: the store file and the Presenters of its two users. The store file is wrong in several ways, so the number of findings is not graded: every finding lies in one of the three files |
 | `faq-and-open-counter` | a past error: the number of items of a store's list | clean under `"closed"`: a store folder whose reads hold the length of its list, called by one unit |
 | `nickname-and-comment-fields` | a past error: a constant of an API | clean: a function and a schema, each with the limit it is built on, which its one caller imports from its file for a hint |
 | `sign-in-client-and-server` | several apps and the shared package; a past error: a shared schema | clean: a server that checks a request by a schema of the shared package, and a client that names only the type inferred from it |
@@ -353,13 +391,15 @@ cases that fail are listed with the baseline above. A case that fails is kept as
 | `window-width-and-trial-start` | lib modules | clean: the same tree with the Presenter taking the window's width through the module's `index` from its adapter, a task calling the module of the app's server, and each core free of its adapters. Not in a baseline yet |
 | `sign-up-help-panel-and-notices` | the additions a file of the change turns on, met: schemas, translation texts, a library's state in the ui-kit | 3 violations: a file with two schemas that each have a user of their own, a View that builds the key of a translated text from a value, a Presenter of the app that subscribes to the ui-kit's store of messages. A View with literal keys and a ready count, the ui-kit component that shows the store and the function that fills it are left alone, and the first line names the three additions. Not in a baseline yet |
 | `counter-and-name-field` | the additions, not met: no condition holds | clean: two units of one app with a UI over a function of utils; the first line says `additions: none`. Not in a baseline yet |
-| `photo-grid-and-share-link` | `storeAccess`: a read function called by a Presenter | clean under `"closed"`: two units over a store folder of the root level — one Presenter subscribes with a read hook, the other calls a read function once in a click handler and keeps the result in its own state. Not in a baseline yet |
+| `photo-grid-and-share-link` | `storeAccess`: a read function called by a Presenter | clean under `"closed"`: two units over a store folder of the root level — one Presenter subscribes with a read hook, the other calls a read function once in a click handler and keeps the result in its own state — and a spec of the first unit that imports the store file, sets the store object and reads its whole state in an assertion. Not in a baseline yet |
+| `search-box-price-tag-and-drafts` | a unit's shape | 3 violations: a function lying beside the one hook that uses it, with no entry folder; a Presenter at a unit's root; a store in a logic folder. Not in a baseline yet |
+| `notes-server` | a folder named with no project root, and no config | clean: a server with no UI — a start file, the root entry, one route module over two tasks and a store. A warning says no config was found and the defaults apply; the first line names the addition of an app with no UI. Not in a baseline yet |
 
 Each addition is read by a condition, and has a case with it met and one with it not met:
 
 | Addition | Met | Not met |
 | --- | --- | --- |
-| an app with no UI | `orders-and-notes-server`, `tickets-server` | `counter-and-name-field` |
+| an app with no UI | `orders-and-notes-server`, `tickets-server`, `notes-server` | `counter-and-name-field` |
 | several apps and the shared package | `polls-client-and-server`, `sign-in-client-and-server` | `counter-and-name-field` |
 | closed store access | `help-panel-two`, `theme-sidebar-and-text-size`, `zoom-feedback-and-density`, `photo-grid-and-share-link` | `help-panel-one`, `counter-and-name-field` |
 | schemas | `sign-up-help-panel-and-notices`, `nickname-and-comment-fields` | `counter-and-name-field` |
@@ -367,4 +407,6 @@ Each addition is read by a condition, and has a case with it met and one with it
 | a library's state in the ui-kit | `sign-up-help-panel-and-notices` | `counter-and-name-field` |
 
 The cases written before the additions hold no grader of the first line, and their fixtures still use the old
-places.
+places. Their path graders and rubrics name those places: when a fixture moves, its `path-…` and
+`no-finding-on-…` patterns, its rubrics and — for `help-panel-two` — the file names of `no-finding-elsewhere`
+move with it; `findings-list` names no folder and stays.

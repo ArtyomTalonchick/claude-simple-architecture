@@ -2,4 +2,4 @@
 type: regex
 flags: m
 ---
-^\s*\d+\.\s+\S*src[\\/]stores[\\/]useCartStore\.ts\b
+^\s*\d+\.\s[^\n]*?src[\\/]stores[\\/]useCartStore\.ts\b

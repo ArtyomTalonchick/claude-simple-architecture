@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: notes-server
+description: A small server with no UI and no config file — a start file, the entry that builds the app, and one route module over two business actions and a store. The run names the folder to review and no project root.
+execution:
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep]
+context:
+  add_dirs: [fixture]

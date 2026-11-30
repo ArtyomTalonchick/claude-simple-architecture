@@ -2,4 +2,4 @@
 type: regex
 flags: m
 ---
-^\s*\d+\.\s+\S*src[\\/]CartSummary[\\/]constants\.ts\b
+^\s*\d+\.\s[^\n]*?src[\\/]CartSummary[\\/]constants\.ts\b

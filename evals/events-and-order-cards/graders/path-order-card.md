@@ -2,4 +2,4 @@
 type: regex
 flags: m
 ---
-^\s*\d+\.\s+\S*src[\\/]lib[\\/]ui-kit[\\/]OrderCard\b
+^\s*\d+\.\s[^\n]*?src[\\/]lib[\\/]ui-kit[\\/]OrderCard\b

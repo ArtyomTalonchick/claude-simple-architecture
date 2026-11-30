@@ -65,19 +65,19 @@ law instead: the reviewer's findings do. `folders.components`, `folders.tasks`, 
 - Eval cases for the reviewer on the kinds of code — View and Presenter, stateful logic and plain functions, tasks,
   stores, types and constants: for each kind a fixture with three or four known violations and a clean tree that
   must give no finding, and a clean case for a task that runs its own store change through a callback its caller
-  passed. `docs/evals.md` lists the cases with their result on the current rules; three of them fail on the
-  number of findings and are kept.
+  passed. `docs/evals.md` lists the cases; their results are in `evals/baseline.json`, where three of them fail
+  on the number of findings and are kept.
 - Eval cases for the reviewer on places and imports — levels, placement by users, entry folders, the app's
   folders, the pure zone, imports, one thing per file: 27 known violations in seven fixtures, each rule with three to
-  five of them, and three clean trees that must give no finding. `docs/evals.md` lists the cases with their result
-  on the current rules; all of them pass.
+  five of them, and three clean trees that must give no finding. `docs/evals.md` lists the cases; their results
+  are in `evals/baseline.json`, where all of them pass.
 - Eval cases for the reviewer on what depends on the config and on errors it made before: a pair with one tree
   under `"storeAccess": "direct"` and `"closed"`, the number of items of a closed store's list read by one caller,
   a constant a function or a schema is built on, a shared schema of which one app uses only the inferred type, the
   config values the report states, an exception known only from the prompt, two apps that set `lib` with roots in
   one parent folder, and an app with no UI with one violation and as a clean tree. Ten cases; `docs/evals.md`
-  lists them with their result on the current rules — one fails on the number of findings and is kept — and
-  describes the graders for what a report must not say and for its warnings.
+  lists them — their results are in `evals/baseline.json`, where one fails on the number of findings and is
+  kept — and describes the graders for what a report must not say and for its warnings.
 - The baseline of the eval suite, `evals/baseline.json`: one run of each of the 32 cases on the rules of 0.3.4,
   with the commit, the model, the time and the cost, and two more runs of each case that failed. 24 cases pass;
   `docs/evals.md` lists the eight that fail, each with its three runs and the reason — a gap in the rules, a weak
@@ -200,6 +200,27 @@ law instead: the reviewer's findings do. `folders.components`, `folders.tasks`, 
 
 ### Changed
 
+- **The reviewer's report is tightened by what the eval runs showed.** A place that breaks a card and an addition
+  or a stack file that adds to it is one finding that names both, not two. The list of findings holds findings
+  only — no numbered entry for a file that is not flagged — and the report has no part the format does not name:
+  no list of clean files, no notes. The rules version of the first line is read from `plugin.json`, and the
+  examples of the agent file show `<version>` in place of a number a run could copy. A rule file that should be
+  read and was not is a stop, not a review. **A review of code as it is with a folder named and no project root
+  takes that folder as the root; with no config there every default applies, and a warning says so** — with a
+  root named and no config the review stops, as before. The agent file is still inside its 1,500 words: the
+  additions are paid for by shorter wording, its `description` no longer lists what the rules consist of, and no
+  budget is raised.
+- The eval suite grades more of a report (`docs/evals.md`). A `path-…` grader takes the file anywhere in the
+  line of a finding, so a finding that names two files passes whichever comes first. A new grader,
+  `findings-list`, fails a list with more or fewer numbered entries than the known violations. `help-panel-two`,
+  whose store file is wrong in several ways at once, no longer grades the number of findings but that no finding
+  lies outside its three files. The rubrics hold one claim each. Three graders for what a report says outside its
+  findings — the version of the first line, no empty Warnings part, no rule file named as not read. Two new
+  cases, `search-box-price-tag-and-drafts` (a part beside its entry, a Presenter at a unit's root, a store in a
+  logic folder) and `notes-server` (no config and no project root named), and a spec that sets and reads the
+  object of a closed store in `photo-grid-and-share-link`; none is in the baseline yet.
+- `evals/compare.mjs --two-models` compares the results of two models, for the control run before a release;
+  without the option two models are refused as before.
 - **The reviewer, `SKILL.md` and `README.md` point at the model, and every file of the rule text is inside the
   totals.** `SKILL.md` lists what is read always — the model and the cards of the seven kinds and the five places
   — and what by condition: the six additions with their conditions and the stacks, with the files a stack's

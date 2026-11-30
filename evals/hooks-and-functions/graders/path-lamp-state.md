@@ -2,4 +2,4 @@
 type: regex
 flags: m
 ---
-^\s*\d+\.\s+\S*src[\\/]LampSwitch[\\/]_logic[\\/]lampState\.ts\b
+^\s*\d+\.\s[^\n]*?src[\\/]LampSwitch[\\/]_logic[\\/]lampState\.ts\b

@@ -2,4 +2,4 @@
 type: regex
 flags: m
 ---
-^\s*\d+\.\s+\S*src[\\/]HelpPanel[\\/]_logic[\\/]usePresenter\.ts\b
+^\s*\d+\.\s[^\n]*?src[\\/]HelpPanel[\\/]_logic[\\/]usePresenter\.ts\b

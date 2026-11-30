@@ -229,6 +229,20 @@ test('compare: two models are refused, and a model that is not recorded is a war
   assert.match(formatComparison(unknown), /^Warning: a result does not record its model/);
 });
 
+test('compare: with twoModels the results of two models are compared, and the comparison names both', () => {
+  const a = reduce(raw({ a: [passing()], b: [clean()] }));
+  const b = reduce(raw({ a: [failing()], b: [clean()] }, { model: 'model-b' }));
+  const comparison = compare(a, b, { twoModels: true });
+  assert.deepEqual(comparison.models, ['model-a', 'model-b']);
+  assert.equal(comparison.cases[0].change, 'regression');
+  const text = formatComparison(comparison);
+  assert.match(text, /^Two models: model-a → model-b. /);
+  assert.match(text, /^REGRESSION  a: passed → failed; findings 4 → 8; findings-count: passed → failed$/m);
+  const same = compare(a, reduce(raw({ a: [passing()], b: [clean()] })), { twoModels: true });
+  assert.equal(same.models, null);
+  assert.doesNotMatch(formatComparison(same), /Two models/);
+});
+
 test('the script: --keep writes the kept form, and a raw result is compared with it', () => {
   inTempDir((dir) => {
     const file = (name, value) => {
@@ -260,6 +274,12 @@ test('the script: --keep writes the kept form, and a raw result is compared with
     assert.equal(otherModel.status, 2);
     assert.match(otherModel.stderr, /two models/);
     assert.equal(otherModel.stdout.includes('cases in both'), false);
+
+    const twoModels = runScript(['--two-models', keptPath, file('other-same.json', raw({ a: [failing()], b: [clean()] }, { model: 'model-b' }))]);
+    assert.equal(twoModels.status, 0, twoModels.stderr);
+    assert.match(twoModels.stdout, /^Two models: model-a → model-b. /m);
+    assert.match(twoModels.stdout, /2 cases in both: 0 regressions/);
+    assert.equal(runScript(['--two-models', '--keep', '--commit', 'abc1234', '--out', keptPath, suite]).status, 2);
 
     assert.equal(runScript([keptPath]).status, 2);
     assert.equal(runScript([keptPath, join(dir, 'missing.json')]).status, 2);

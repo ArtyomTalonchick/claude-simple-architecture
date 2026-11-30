@@ -2,4 +2,4 @@
 type: regex
 flags: m
 ---
-^\s*\d+\.\s+\S*src[\\/]Toolbar[\\/]Toolbar\.tsx\b
+^\s*\d+\.\s[^\n]*?src[\\/]Toolbar[\\/]Toolbar\.tsx\b

@@ -2,4 +2,4 @@
 type: regex
 flags: m
 ---
-^\s*\d+\.\s+\S*src[\\/]types[\\/]order\.ts\b
+^\s*\d+\.\s[^\n]*?src[\\/]types[\\/]order\.ts\b

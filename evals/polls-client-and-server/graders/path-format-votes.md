@@ -2,4 +2,4 @@
 type: regex
 flags: m
 ---
-^\s*\d+\.\s+\S*src[\\/]shared[\\/]formatVotes\.ts\b
+^\s*\d+\.\s[^\n]*?src[\\/]shared[\\/]formatVotes\.ts\b
