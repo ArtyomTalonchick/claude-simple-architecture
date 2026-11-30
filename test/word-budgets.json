@@ -3,6 +3,7 @@
   "agents/architecture-reviewer.md": 2100,
   "skills/simple-architecture/SKILL.md": 1000,
   "skills/simple-architecture/references/config.md": 750,
+  "skills/simple-architecture/references/model.md": 1200,
   "skills/simple-architecture/references/core/README.md": 300,
   "skills/simple-architecture/references/core/app-folders.md": 800,
   "skills/simple-architecture/references/core/closed-store-access.md": 1250,
