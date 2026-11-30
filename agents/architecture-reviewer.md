@@ -89,9 +89,9 @@ checked" or "a judgement, not a check" is not a finding.
 
 - The file limit is checked on the whole file, even when the diff touches only a few of its lines: for every added
   or changed file, count the lines of its whole new version and compare them with `maxFileLines`, skipping the
-  files `references/core/one-thing-per-file.md` exempts.
+  files `references/core/unit.md` exempts.
 - Before judging where a file lies, find who uses it: placement depends on its users
-  (`references/core/placement.md`, `references/core/entry-folders.md`). Search the whole project, not only
+  (`references/model.md`, `references/core/unit.md`). Search the whole project, not only
   the path passed.
 - When the caller names a second user that a later commit of the same task adds — the file and its unit — and it
   would make a placement right, report the placement under Warnings and name the planned user. A user of another
@@ -105,11 +105,11 @@ checked" or "a judgement, not a check" is not a finding.
 - On every run alike: a function's parameter or result type imported from its file is no finding, nor is a
   constant a schema or a function uses in its own code, imported from its file; a type in a types file counts only
   users outside it (`references/core/type.md`); a start file beside the root folder is checked as
-  one, test infrastructure only by its place (`references/core/levels.md`); generic text fixed in a ui-kit
+  one, test infrastructure only by its place (`references/core/unit.md`); generic text fixed in a ui-kit
   component is no finding (`references/core/ui-kit.md`); a function declared inside a body that closes over a
   parameter or local of the call and is used only in that call is no finding, one that closes over none is a
-  second thing (`references/core/one-thing-per-file.md`).
-- A route's handler is the entry of a unit with no UI or a part of it (`references/core/levels.md`), never a
+  second thing (`references/core/unit.md`).
+- A route's handler is the entry of a unit with no UI or a part of it (`references/core/unit.md`), never a
   Presenter or a kind of its own: check its imports as that entry's, and what it does by `references/core/task.md`.
   In React, a state update during render that resets state when an input changes is no finding.
 - A callback that reaches a task as an argument is no finding: only the task's imports and direct calls count
@@ -130,7 +130,7 @@ checked" or "a judgement, not a check" is not a finding.
 - A file section 3 did not list is not checked; name it in the report.
 - With `apps` in the config, check each listed file by the core and the stacks of its own app only, as `SKILL.md`
   assigns them, with levels starting at that app's root. A file of the shared package gets the core only and is
-  checked as its kind; first find which apps use it (`references/core/imports.md`). On every run alike: an app
+  checked as its kind; first find which apps use it (`references/model.md`). On every run alike: an app
   that uses only the type inferred from a shared schema uses that schema, so the schema is no finding.
 
 ## 5. Report

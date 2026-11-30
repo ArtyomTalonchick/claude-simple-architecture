@@ -83,8 +83,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   store lies with the store's reads, stateful logic that runs a task takes it as an argument, and a business
   request is still a task's. Code with one user stays with that user. **The app's tasks folder now holds tasks and
   the parts of tasks only**: a plain function on the app's data that more than one task or unit uses is a
-  violation there and moves to the logic folder — "The places of an app", "Placement by users" and "Imports" say
-  so. Word budget of the card: 400, in the group of the cards of places; no other budget raised. Two eval cases,
+  violation there and moves to the logic folder — "The places of an app" says so. Word budget of the card: 400, in the group of the cards of places; no other budget raised. Two eval cases,
   `paid-orders-and-cart-total` and `order-summary-and-cart-bar`: such a function in the tasks folder and a logic
   file that imports a store are findings, the same function in the logic folder is none. They are not in the
   baseline yet.
@@ -101,14 +100,31 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   server holds functions only, one per request, called by tasks. Getting a value from outside the app or sending
   one out — the network, a storage, geolocation, an SDK — outside `lib` is a violation; acting on an element the
   UI itself owns (focus, scroll, selection) stays where it is. State that outlives a call is a detail of the
-  module, never a store. "Imports", "The places of an app", "One thing per file" and the card of a plain function
-  no longer name generic I/O or the check that only a task calls it. To update: move each request, storage
+  module, never a store. "The places of an app" and the card of a plain function no longer name generic I/O or the check that only a task calls it. To update: move each request, storage
   access and platform subscription into a module of `lib`, with its code in `core/` or `adapters/` behind an
   `index`. Word budget of the card: 650, in the group of the cards of places, which keeps 650 for the card of a
   unit; no other budget raised. Two eval cases, `layout-note-and-trial-button` and
   `window-width-and-trial-start`: an import past a module's `index` and a core that imports an adapter are
   findings, a Presenter that takes a value through an adapter is none. They are not in the baseline yet, and the
   older fixtures still call the server from their tasks directly.
+- **Breaking: the five laws of the model are stated once, and a unit has a card.** The core rules "Levels",
+  "Placement by users", "Entry folders", "One thing per file" and "Imports" are removed: where code lies is law 3
+  of `references/model.md` with the card of the place, and what may import what is its two tables of imports.
+  A new card, `references/core/unit.md`, names the parts of a unit's folder and holds the cases the laws do not
+  settle: what the logic folder and its tasks folder hold, entry folders and their parts, who imports a Presenter,
+  the root level, the start file and what it imports, the entry of a unit with no UI, tests and the test
+  infrastructure, a second thing in a file and the file limit. About 650 words in place of 5,500; word budget of
+  the card: 650, which fills the group of the cards of places; no budget raised. The model is unchanged. No longer
+  in the rule text until the additions read by condition bring them back: the cases of several apps and the
+  shared package beyond the model's paragraph, an error class of the base, a store entry folder that picks an
+  implementation, a server store that imports the client of its own database, one schema per file, and the
+  advice on integration tests and on when to import by a relative path. Shared behaviour of the UI is no longer "a component, never
+  shared logic": a function or stateful logic that two units use lies in the app's logic folder or in utils, by
+  law 3. **A constants file in the app's tasks folder is now a violation**, as a types file there is: a constant
+  the app's folders share is placed as a type, in the types folder. The skill, the reviewer, "The places of an
+  app", "Closed store access" and two stack files point at the card or at the model in place of the removed
+  files; the cards of utils and of the app's logic folder link to the card of lib. To update: move a constants
+  file of the app's tasks folder to the types folder.
 
 ### Changed
 
@@ -120,8 +136,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   in the folder that holds the root level's folder, never inside a level, and what each imports is stated once, as
   the table of places in `references/model.md`. The core rule "Pure zone" is replaced by the cards
   `references/core/utils.md` and `references/core/ui-kit.md` (word budgets 450 and 650, in the group of the cards
-  of places); "The app's folders" is now "The places of an app", and "Imports" points at the table in place of
-  its one line. The ui-kit imports utils only — a value from outside reaches a component as a prop — and its
+  of places); "The app's folders" is now "The places of an app". The ui-kit imports utils only — a value from outside reaches a component as a prop — and its
   theme and toasts lie in it. The rules of lib modules are in their own card, `references/core/lib.md`.
 - **Breaking: the config.** New keys `utils`, `uiKit`, `lib` and `logic`, next to `tasks`, `stores` and
   `types`, at the top level and in each app of `apps`: each a folder relative to the project root, beside the

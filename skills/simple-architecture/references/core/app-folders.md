@@ -17,9 +17,9 @@ kind of code below the levels says by its name what it holds and what it may imp
   app's folders, code that knows the app: `types/`, `logic/`, `stores/`, `tasks/`.
 - The places lie only beside the root level: in the folder that holds the root level's folder (`src/` for
   `src/App/`). A folder with a place's name inside a level (`App/lib/`) is no place: it is an ordinary folder at a
-  level root ([Levels](levels.md)). A project whose root level is the source folder itself moves its root unit
+  level root ([A unit](unit.md)). A project whose root level is the source folder itself moves its root unit
   into a folder of its own.
-- What each place imports is the table of places in [the model](../model.md), checked by [Imports](imports.md).
+- What each place imports is the table of places in [the model](../model.md).
 - An app with no UI has every place but the ui-kit; its client of an outside service is a lib module.
 - The logic folder: [The app's logic folder](logic.md).
 - The tasks folder holds tasks and the parts of tasks only: the tasks with users in two or more units — the units
@@ -37,9 +37,9 @@ kind of code below the levels says by its name what it holds and what it may imp
   folder. Types that stay with an API: [Type](type.md).
 - Folders inside the app's folders are optional and named by subject (`tasks/orders/`); a folder named by
   the kind of code (`helpers/`, `utils/`, `hooks/`, a nested `tasks/`) is a violation. Entry folders there follow
-  [Entry folders](entry-folders.md).
-- The app's tasks folder may hold a constants file, for the constants two or more of its files use, or its files
-  and the units.
+  [A unit](unit.md).
+- A constants file in the app's tasks folder is a violation, as a types file is: a constant these folders share
+  is placed as a type, in the types folder.
 
 **Good.**
 

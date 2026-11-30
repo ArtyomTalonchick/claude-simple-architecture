@@ -270,7 +270,7 @@ test('countWords counts as LC_ALL=C wc -w does', () => {
 
 test('countSentences counts sentence ends outside code spans', () => {
   assert.equal(countSentences('Put it here. Move it when its users change.'), 2);
-  assert.equal(countSentences('Keep `levels.md` and `a. b` apart, e.g. in `lib/`, i.e. the pure zone.'), 1);
+  assert.equal(countSentences('Keep `unit.md` and `a. b` apart, e.g. in `lib/`, i.e. the pure zone.'), 1);
   assert.equal(countSentences('A limit of 1.5 lines ([Tasks](tasks.md)). Really? Yes!'), 3);
   assert.equal(countSentences('No end mark'), 0);
 });

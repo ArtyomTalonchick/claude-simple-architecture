@@ -18,15 +18,11 @@ Cards:
 - [The ui-kit](ui-kit.md) — generic UI, knowing nothing of the app.
 - [Lib](lib.md) — modules that hide an integration.
 - [The app's logic folder](logic.md) — shared code knowing the app.
+- [A unit](unit.md) — the parts of a unit's folder, entry folders, the start file, tests, and the cases of one
+  thing per file.
 
 Rules:
 
-- [Levels](levels.md) — the one shape of the app root and of every unit folder.
-- [Placement by users](placement.md) — a child unit, store, type or constant at the lowest level that covers its
-  users.
 - [The places of an app](app-folders.md) — the seven places beside the root level, outside every level.
-- [Entry folders](entry-folders.md) — an entry with parts only it uses, in a folder named as it.
 - [Closed store access](closed-store-access.md) — with `storeAccess` set to `"closed"`, a store as a folder of
   plain data behind named reads and writes.
-- [One thing per file](one-thing-per-file.md) — one thing in a file, and the file size limit.
-- [Imports](imports.md) — the allowed targets of an import and its one direction.

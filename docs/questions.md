@@ -1071,3 +1071,31 @@ no store; a value the app's code must change is put into a store of the app by a
 in `core/` or `adapters/`, even one function, and an empty folder is not created. The kind "generic I/O" and
 "only a task calls it" (Q22 and the answers after it) no longer hold: who calls `lib` is decided by meaning.
 Written into the card of lib.
+
+## Q66. Where do the statements go that the five rules on places and imports carried?
+
+**Question.** "Levels", "Placement by users", "Entry folders", "One thing per file" and "Imports" held about 5,500
+words; the card of a unit has 650, and the laws are stated only in the model. What is kept, and where?
+
+**Context.** #112, with a note of the stage 3 review (#118): the table of kinds has no row for the start file and
+none for the entry of a unit with no UI, and they are not added to the model.
+
+**Status.** answered
+
+**Answer.** A statement that is a law stays in the model only: the shape of a unit, the one entry of a module
+folder, the lowest place that covers the users, the two tables of imports, one thing per file. The card of a unit
+keeps what a law does not settle, one line each: what the logic folder and its tasks folder hold, entry folders
+and their parts, who imports a Presenter, the root level, the start file, tests and the test infrastructure, a
+function declared inside a body (Q59), the files the limit skips. The two rows the model lacks are lines of the
+card: what the start file imports, and what the entry of a unit with no UI imports. Shared behaviour of the UI is
+no longer "a component, never shared logic": a function or stateful logic with users in two units lies in the
+app's logic folder, or in utils when it knows nothing of the app. A constants file in the app's tasks folder is a
+violation, as a types file there is: a constant is placed as a type, so one the app's folders share lies in the
+types folder. The model itself is unchanged.
+
+Not in the rule text until the additions (#102), their decisions holding meanwhile: several apps and the shared
+package — no level spans two apps, an import from another app, what the shared package may hold, code only one app
+uses, the type inferred from a shared schema (Q58); an app with no UI — a middleware as a task, an error class of
+the base a handler answers with, a store over its own database, a store entry folder that picks an implementation;
+schemas — one per file, placed as a type. Dropped as advice: a child unit needs no prefix of its parent's name, an
+integration test goes through the entry, which imports use a relative path.

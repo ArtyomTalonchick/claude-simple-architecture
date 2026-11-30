@@ -32,7 +32,7 @@ package; one such file is reviewed.
    every rule file in that folder. A stack rule file never overrides the core.
 
 A file of an app lies in its root level or in one of its places, or is its start file or test infrastructure
-beside the root folder ([Levels](references/core/levels.md)). With `apps` in the config, read the core and then
+beside the root folder ([A unit](references/core/unit.md)). With `apps` in the config, read the core and then
 only the stacks of the app that holds the code; code in the shared package gets the core only.
 
 ## The config
@@ -72,14 +72,14 @@ Every key is optional; a missing key takes its default. The full file with the d
   `logic`, `stores` and `tasks`. They are not `folders.logic`, `folders.tasks` and `folders.stores`. The keys
   `folders.lib` and `folders.uiKit` are gone, and `lib` no longer names the whole pure zone
   ([references/config.md](references/config.md)).
-- **`folders.logic`** — a level's logic folder ([Levels](references/core/levels.md)). Default `_logic`.
+- **`folders.logic`** — a level's logic folder ([A unit](references/core/unit.md)). Default `_logic`.
 - **`folders.tasks`** — the tasks folder inside the logic folder: the tasks only its unit calls. Default `_tasks`.
 - **`folders.stores`** — a level's stores folder. Default `_stores`.
 - **`folders.components`** — a level's folder for the child units that two or more of its units share. Default
   `_components`.
 - The same folder names are used on every level.
 - **`maxFileLines`** — the size in lines above which a file is a violation
-  ([One thing per file](references/core/one-thing-per-file.md)). Default `120`.
+  ([the model](references/model.md), law 5). Default `120`.
 - **`storeAccess`** — how the stores of the stores folders are reached. `"direct"`, the default: through the
   store's own API, the rules as they are without the key. `"closed"`: a store is a folder of plain data behind
   named reads and writes ([Closed store access](references/core/closed-store-access.md)); that rule and the stack
@@ -104,7 +104,7 @@ A repository with several apps — a client, a server and a package of code they
   apply to every app. Two apps never resolve one folder for the same place, so each `root` has a parent folder of
   its own ([references/config.md](references/config.md)).
 - **`shared`** — the shared package, relative to the project root: types and the runtime code two or more apps
-  use, imported by every app, importing no app ([Imports](references/core/imports.md)). Optional, no default, with or without `apps`.
+  use, imported by every app, importing no app ([the model](references/model.md)). Optional, no default, with or without `apps`.
 
 The rules name a folder by its role and its default, for example "the logic folder (default `_logic/`)"; in a
 project, use the configured name.

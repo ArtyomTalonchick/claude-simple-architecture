@@ -16,7 +16,7 @@ lives, what it may import.
 
 - Covered: every store of a level's stores folder and of the app's stores folder. Not covered, the same in both
   modes: a store of the ui-kit ([The ui-kit](ui-kit.md)), a server store whose API reads and writes its own
-  database, and a store with several implementations in a store entry folder ([Entry folders](entry-folders.md)).
+  database, and a store with several implementations in a store entry folder ([A unit](unit.md)).
 - Shape. A store is a folder in a stores folder, named as its store (`ordersStore/`), with four files:
   - the store file, named as the folder — the store object. Data only: an action or a method in it is a violation;
   - `reads` — everything that reads the store. One read is a getter `(state) => value`, pure and private to the
@@ -45,7 +45,7 @@ lives, what it may import.
     the data is where the name does not.
 - Access:
   - code outside the folder imports only from `index`: an import of the store file, of `reads` or of `writes` from
-    outside is a violation. A test may import the store file to set up and reset state ([Imports](imports.md));
+    outside is a violation. A test may import the store file to set up and reset state ([A unit](unit.md));
   - outside the folder, the store object's own API — reading its state, setting it, subscribing to it — is a
     violation;
   - a Presenter or other stateful logic calls read subscriptions and writes; a task or a plain function calls read
@@ -62,8 +62,8 @@ lives, what it may import.
     it is that unit's own logic, built from the store's reads;
   - a read function reads once, at the moment of the call; only a read subscription subscribes.
 - Exceptions to other rules, inside a store folder only: `reads` and `writes` each hold several functions, and a
-  read is a getter with its function and its subscription ([One thing per file](one-thing-per-file.md)); the folder
-  has many entries, all through `index`, and its store file is not its entry ([Entry folders](entry-folders.md)).
+  read is a getter with its function and its subscription ([the model](../model.md), law 5); the folder
+  has many entries, all through `index`, and its store file is not its entry ([the model](../model.md), law 2).
 
 **Good.**
 

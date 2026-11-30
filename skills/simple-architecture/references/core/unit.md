@@ -1,0 +1,77 @@
+## A unit
+
+**Place.** A unit's folder holds its entry, the logic folder (default `_logic/`) with its tasks folder
+(`_tasks/`), the stores folder (`_stores/`), the components folder (`_components/`), the types file, the constants
+file and child units, each optional.
+
+**Imports.** Every place below — the row of levels in [the model](../model.md); its law 4 decides the rest.
+
+**Cases.**
+
+| Case | Answer |
+|---|---|
+| The logic folder | the unit's own Presenter, stateful logic and plain functions; code another unit needs moves where law 3 says |
+| The tasks folder | the tasks only this unit calls, with the plain functions only they use; a function the Presenter or stateful logic also uses lies outside it |
+| A store, a types file or a constants file in the logic folder | a violation: a store lies in the stores folder, even with one user; the two files, at the unit's root |
+| Anything else at a unit's root — a logic file, `hooks/`, a folder named as a place (`lib/`) — or an empty folder of the shape | a violation |
+| An entry folder | its entry, the parts, their own entry folders and tests — no other folder. Required at any size, but in a tasks folder, where parts may lie flat; the Presenter has none |
+| An entry folder with only its entry | a violation: it is a file |
+| A part with a user outside its entry's folder | a violation: it moves to the nearest folder that covers its users |
+| A part of stateful logic or of a plain function that is a step of a business action | a [task](task.md), in the tasks folder: a task is a part only of a task |
+| The Presenter | imported only by its own View. A logic file imports no entry, its own unit's too, even for a type ([Type](type.md)) |
+| The entry of a unit with no UI, its route handlers included | imports child units, tasks, plain functions, types |
+| The root level | need not be named as its entry (`app/` with `createApp`) |
+| The start file (`main`) | lies beside the root level's folder, one per runtime. It imports the root entry, the child units of the root level it wraps the entry in, the tasks of the root unit's tasks folder it calls on start, the base, types |
+| A test | lies next to its code: no part of the shape, its imports and length not checked |
+| The test infrastructure — the runner's setup, shared fixtures | one folder beside the start file, checked only by its place; app code importing it is a violation |
+| A second thing in a file, exported or not | a violation. Not one: a store's own reads, and a function inside a body that closes over values of its call and has no other user |
+| A file over `maxFileLines` | a violation by the whole file; a file written by a tool is not checked |
+| A relative path or an alias | judged the same |
+
+**Good.**
+
+```
+src/
+  main                    runs App inside AppShell
+  test/                   the test infrastructure
+  App/
+    App
+    AppShell/             only main uses it — a child unit
+    OrdersPage/
+      OrdersPage
+      types
+      constants
+      _logic/
+        presenter
+        orderSearch/      an entry folder
+          orderSearch
+          toSearchView    a part: only orderSearch uses it
+        _tasks/
+          exportOrders
+          toCsvRow        only exportOrders uses it — flat is fine
+      _stores/
+        filtersStore
+      _components/
+        StatusBadge/
+      OrderTable/
+      OrderFilters/
+```
+
+**Bad.**
+
+```
+src/
+  App/
+    main                  it lies beside App/
+    OrdersPage/
+      presenter           at the unit's root — it belongs in _logic/
+      _logic/
+        constants         it lies at the unit's root
+        ordersStore       a store — it belongs in _stores/
+        orderSearch       its part lies beside it — an entry folder
+        toSearchView
+        filters/
+          filters         only its entry — a file
+        formatTotal       imported by OrderTable's presenter — a parent's logic folder
+      _components/        empty
+```
