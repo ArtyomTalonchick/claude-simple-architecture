@@ -55,6 +55,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   the owner's review it also says that the questions of the kinds are asked top-down and the first yes decides,
   what a closed store is, and that code of the shared package counts as the utils, types or lib of the app that
   imports it. Word budget: 1,250.
+- The format of a card and of an addition read by condition, in `docs/rule-format.md`: a card per kind of code or
+  per place — its question or definition, its row of an import table of the model, an optional table of cases, one
+  Good and one Bad — and an addition named as the card it adds to, in a folder named as its condition. A new case
+  goes to `docs/questions.md`, to a line of a card's table or to an addition, never to a new paragraph of a card.
+  `test/word-budgets.json` holds two totals — 17,000 words for the whole rule text, 7,000 for the model and the
+  cards — split into groups; `node --test` holds the groups within the totals, the files of the new layout within
+  their groups, and every card and addition to its template. The files not yet rewritten keep their budgets
+  outside the totals until their cards replace them. A budget is raised only inside the totals, and the reason is
+  written in this file.
 
 ## [0.3.4] — 2026-11-27
 

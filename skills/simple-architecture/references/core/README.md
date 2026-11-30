@@ -1,9 +1,10 @@
 # Core rules
 
 Rules that apply to every project, whatever its stack. A core rule names no technology; a rule that needs one goes
-to a stack folder in [../stack/](../stack/). Each rule has its own file, written by the template in
-`docs/rule-format.md` of this plugin's repository; its **Rule.** paragraph states it, and the line below only says
-what it is about.
+to a stack folder in [../stack/](../stack/). The rules are being rewritten as cards that come from
+[the model](../model.md): until its card replaces it, each rule has its own file, and its **Rule.** paragraph
+states it. The templates are in `docs/rule-format.md` of this plugin's repository; a line below only says what
+its file is about.
 
 - [View and Presenter](view-presenter.md) — a UI unit as a View with markup and styles only, and a Presenter with
   all its logic.
