@@ -1030,3 +1030,23 @@ Q38), the result only the calling unit shows (Q39). Worked out here, with no que
 The cases of an app with no UI, of schemas, of translation texts and of a library's state in the ui-kit are not in
 the cards: they wait for the additions (#102), and their decisions hold meanwhile (Q30, Q44, Q46–Q48, Q53, Q55,
 Q57). The advice of a project module of tasks, one per request, is gone: a lib module takes its place (#104).
+
+## Q64. May a task run a callback of the UI side its caller passed?
+
+**Question.** A screen transition should wrap only the store write of a task, not the request before it, so the UI
+side cannot wrap the whole call. The task takes a callback and runs its own store change through it:
+`selectGenre(genre, present)`. The rules stated only the other direction (Q34), and the reviewer reported this
+form on some runs and not on others.
+
+**Context.** #97, found in a project that follows the plugin.
+
+**Status.** answered
+
+**Answer.** Yes. The store change stays in the task, and the task imports nothing of the UI: what the callback
+does is its caller's, as it is when the UI side wraps the whole call. So only what a task imports and calls
+directly counts, and a callback that reaches it as an argument is not reported; a task that imports the screen
+transition itself is a violation as before. A plain function "that a task calls" became one "that a task
+imports", so that the card of a plain function does not cover such a callback. Written into the cards of a task
+and of a plain function, "Tasks in React" and the architecture-reviewer agent. No budget raised: the examples of
+the card were shortened, and the reviewer lost words that repeated its own text and a list of folders that its
+reading order names.

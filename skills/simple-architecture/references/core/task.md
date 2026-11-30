@@ -10,9 +10,9 @@ of the call and what follows.
 
 | Case | Answer |
 |---|---|
-| One store change that is a business action: clearing the cart | a task. A change of UI state — which screen is shown — is a [plain function](plain-function.md), however many stores it changes |
+| One store change that is a business action: clearing the cart | a task. A change of UI state (which screen is shown) is a [plain function](plain-function.md), however many stores it changes |
 | An import from the UI framework, navigation, a call of a plain function that acts on the screen | violations |
-| A callback its caller passed | the task may run its own store change through it: the change stays in the task, which imports nothing of the UI |
+| A callback its caller passed | allowed: only imports and direct calls count. The task runs its own store change through it: the change stays in the task, which imports nothing of the UI |
 | Who calls it | a handler in a Presenter or stateful logic, directly or through a plain function of the UI side; another task; the start file; an effect only on start or mount |
 | An effect or stateful logic that watches state, props or a store and calls a task when they change | a violation: the handler that changed the data calls it, through a debounce made once when delayed |
 | A caller that reads the app's data to decide whether to call | a violation: the condition is the task's. Not one: a flag computed to show, or what the event was about, passed as an argument |
@@ -25,11 +25,11 @@ of the call and what follows.
 ```
 tasks/
   shows/
-    selectGenre   (genre, present): shows = await load the shows
+    selectGenre   (genre, present): shows = await loadShows(genre)
                   show = () => store: genre, shows; present ? await present(show) : show()
 ShowsPage/
   _logic/
-    presenter     onGenreClick(genre): selectGenre(genre, show => inTransition(show))
+    presenter     onGenreClick(genre): selectGenre(genre, inTransition)
 ```
 
 **Bad.**
@@ -40,5 +40,5 @@ tasks/
     selectGenre   inTransition(() => store: genre, shows) — imports the screen transition
 ShowsPage/
   _logic/
-    presenter     onGenreClick(genre): genre = genre; an effect watching genre calls selectGenre
+    presenter     onGenreClick(genre): sets genre; an effect watching genre calls selectGenre
 ```

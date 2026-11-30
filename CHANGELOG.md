@@ -72,6 +72,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   the core. The decisions the cards no longer carry in their text stay in `docs/questions.md`. The cases of an app
   with no UI, of schemas, of translation texts and of a library's state in the ui-kit are not in the cards: they
   are left for the additions read by condition.
+- A callback that reaches a task as an argument is not reported: only what a task imports and calls directly
+  counts, so a task may run its own store change through a callback of the UI side, and a task that imports the
+  screen transition itself is a violation as before. Written into the card of a task, "Tasks in React" and the
+  `architecture-reviewer` agent; a plain function "that a task calls" is now one "that a task imports". No word
+  budget raised.
 
 ## [0.3.4] — 2026-11-27
 

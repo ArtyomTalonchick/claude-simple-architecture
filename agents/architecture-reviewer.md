@@ -15,11 +15,11 @@ runs none: it uses Read, Grep and Glob only.
 
 ## 1. Find the project and its config
 
-1. Find the project root: the folder the session runs in (`pwd`), the same folder the SessionStart hook reads
-   the config from. Use `git rev-parse --show-toplevel` only when the caller says the project is elsewhere in
+1. Find the project root: the folder the session runs in (`pwd`), where the SessionStart hook reads the
+   config. Use `git rev-parse --show-toplevel` only when the caller says the project is elsewhere in
    the repository. In a review of code as it is, it is the path the caller names.
 2. Read `.claude/simple-architecture/config.json` at that root.
-3. No such file → the project does not follow Simple Architecture. Report that and stop; do not review.
+3. No such file → the project does not follow Simple Architecture. Report that and stop.
    Not valid JSON, or a top level that is not an object → report that the config cannot be read and stop.
 
 ## 2. Get the diff
@@ -35,9 +35,9 @@ An empty diff, or no file there → report that there is nothing to review and s
 
 ## 3. Find the rules
 
-The rules live in this plugin's `simple-architecture` skill: `skills/simple-architecture/` with `SKILL.md`,
-`references/core/` and `references/stack/<name>/`. Use the version the session loaded, so the skill and the review
-check against the same rules. Find that folder in this order and use the first that exists:
+The rules live in this plugin's `simple-architecture` skill, `skills/simple-architecture/`. Use the version the
+session loaded, so the skill and the review check against the same rules. Find that folder in this order and use
+the first that exists:
 
 1. A path the caller gave you. If the caller gave only a version, the folder of that version in the plugin
    cache: `<home>/.claude/plugins/cache/*/simple-architecture/<version>/skills/simple-architecture/`, where
@@ -78,7 +78,7 @@ Then read, in this order:
    and every rule file in its folder. Read no other stack.
 
 A rule is a `## <name>` section with a **Rule.** paragraph; a card is one with a **Kind.** line, read with the
-model. Do not invent rules or borrow them from elsewhere.
+model.
 
 ## 4. Check the change
 
@@ -113,6 +113,8 @@ checked" or "a judgement, not a check" is not a finding.
 - A route's handler is the entry of a unit with no UI or a part of it (`references/core/levels.md`), never a
   Presenter or a kind of its own: check its imports as that entry's, and what it does by `references/core/task.md`.
   In React, a state update during render that resets state when an input changes is no finding.
+- A callback that reaches a task as an argument is no finding: only the task's imports and direct calls count
+  (`references/core/task.md`).
 - Store access: resolve `storeAccess`, with `apps` that of the file's app. Under `"closed"`, check the stores
   `references/core/closed-store-access.md` covers by it and by the stack rule that carries it out, in place of
   the checks it names. Under `"direct"`, or a value that fell back to it, check nothing by those two rules and

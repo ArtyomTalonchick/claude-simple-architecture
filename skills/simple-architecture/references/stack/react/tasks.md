@@ -17,6 +17,9 @@ place; an effect that fetches when its dependencies change hides that link and n
 - A task that uses the DOM — `document`, `focus()`, `setSelectionRange` — or calls a plain function that does, or
   that imports from `react-dom` (`flushSync`), directly or through other plain functions, is a violation.
 - `navigate`, `router.push` or a redirect in a task is a violation.
+- A callback the task takes as an argument is no violation: `selectGenre(genre, present)` runs its own `setState`
+  through `present`, and the Presenter passes the screen transition `withViewTransition`. A task that imports it
+  is one.
 - A `useEffect` with dependencies that calls a task — `useEffect(() => { loadShows(genre) }, [genre])` — is a
   violation, in a Presenter or any hook, whatever the dependencies are (state, props, a store value, params built
   with `useMemo`); so is a generic hook that fetches whenever its params change — `useRequest(fn, params)`,
@@ -68,7 +71,7 @@ export const nextPage = async () => {
 export const usePresenter = () => {
   useEffect(() => {
     loadShows();
-  }, []); // on mount only
+  }, []);
   const search = useMemo(() => debounce(searchShows, 300), []);
   const [query, setQuery] = useState('');
   const shows = useShowsStore((s) => s.shows);
