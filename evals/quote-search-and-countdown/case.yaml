@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: quote-search-and-countdown
+description: Four units over a lib folder with one violation each — a Presenter that calls generic I/O, a tasks folder in the lib folder, a hook with two concerns, a hook in a unit's tasks folder — under a clean entry.
+execution:
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep]
+context:
+  add_dirs: [fixture]

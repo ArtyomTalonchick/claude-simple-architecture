@@ -1,0 +1,5 @@
+{
+  "stack": ["react", "zustand"],
+  "root": "src/App",
+  "lib": "src/lib"
+}

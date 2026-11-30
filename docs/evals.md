@@ -18,7 +18,7 @@ evals/four-small-units/
   fixture/         a small project with its own .claude/simple-architecture/config.json
 ```
 
-A fixture holds several known violations — four or five, each one file and what is wrong with it — or a clean
+A fixture holds several known violations — up to five, each one file and what is wrong with it — or a clean
 tree that must give no finding. A run costs nearly the same with one violation as with four, so one fixture
 stands for several checks. Each violation lies in a unit of its own, so that no violation causes a second
 finding. Every other file follows every rule: a finding more than the known ones fails the case. The fixture is
@@ -27,9 +27,10 @@ generic and small, and its config is a valid one.
 A violation is one thing wrong in one place. State with the handler that sets it, both in a View, is reported
 now as one finding and now as two: such a file makes the count differ from run to run.
 
-A violation gets a fixture of its own when it needs another config, when it would cause a finding in another
-unit of the fixture, or when it is a past error of the reviewer that must be seen alone. A form the rules allow
-that the reviewer may take for a violation gets one too: a clean tree that holds it alone, as `topic-tabs`.
+A violation gets a fixture of its own only when it needs another config or would cause a finding in another unit
+of the fixture. A past error of the reviewer needs none: it shares a fixture as any other check. Forms the rules
+allow that the reviewer may take for a violation share a clean tree the same way, each in a unit of its own with
+a `no-finding-on-<what>` grader, so that a failed run says which form was reported.
 
 A check that depends on a config value is a pair of cases with the same `src/` under two configs, one with the
 value set and one without, as `help-panel-one` and `help-panel-two`. The two names do not say which is which.
@@ -128,7 +129,8 @@ the fixture's config — is a sentence of its own before it.
 ## Add a case
 
 1. Copy `evals/four-small-units/` under a new name and set that name in `case.yaml` and in `prompt.md`.
-2. Replace the fixture. Name no file in it as a test of `node --test` (`*.test.*`, a `test/` folder).
+2. Replace the fixture. Name no file in it as a test of `node --test` (`*.test.*`, a `test/` folder): a test of
+   a fixture is a `*.spec.*` file in a `tests/` folder, and its test infrastructure lies in `testing/`.
 3. Rewrite the graders: a path and a reason for each violation, and the count.
 4. Run the case alone and read the report it was graded on, not only the score:
 
@@ -164,8 +166,9 @@ granted a shell would not run on Windows outside WSL.
 
 One run of a fixture with one violation takes about a minute and costs about $0.5 on the account's default
 model; with four violations, about a minute and a half and $0.56. On `claude-sonnet-5-5` a run takes 30 to 75
-seconds and costs $0.15 to $0.31, and the whole suite of 32 cases, once each with `-j 8`, takes a little over
-three minutes and costs about $7.6. The LLM graders add less than a cent to a run.
+seconds and costs $0.15 to $0.34. The suite of the first 32 cases, once each with `-j 8`, took a little over
+three minutes and cost about $7.6; with all 43 it costs about $10.5. The LLM graders add less than a cent to a
+run.
 
 ## The baseline
 
@@ -207,8 +210,12 @@ Commit `c3b15c0`: the rules of 0.3.4 and the reviewer that reviews a folder as i
 `claude` 2.1.332. The suite, 32 runs with `-j 8`: 193 seconds, $7.57; 24 cases of 32 passed. The 16 more runs
 of the eight cases that failed: $3.99. The result gives the cost of the LLM graders apart: $0.10 for the 48 runs.
 
+Eleven cases were added on 2026-11-30 and run on the same rules and reviewer, in a working copy of commit
+`bf80f14`, one at a time: 11 runs, then 4 more runs of the two that failed — $4.20 in all. Nine of the eleven
+passed. The file names one commit, `c3b15c0`: neither `skills/` nor `agents/` changed between the two.
+
 Each case that failed in the suite's run, with its three runs and the reason — a gap in the rules, a weak case
-or a run-to-run difference. In every run but those of `topic-tabs`, whose reports are not known, every known
+or a run-to-run difference. In every run but those of `topic-tabs`, every known
 violation was found with the right reason, but for one vote of the judge named below.
 
 | Case | The three runs | Reason |
@@ -220,13 +227,16 @@ violation was found with the right reason, but for one vote of the judge named b
 | `events-and-order-cards` | failed, passed, passed: `6 findings` for four places, then `4` | a run-to-run difference |
 | `markup-units` | failed, passed, passed: `4 findings` each time, one under another file | a run-to-run difference |
 | `notes-and-sidebar` | failed, passed, passed: `4 findings` each time, one under another file | a run-to-run difference |
-| `topic-tabs` | failed, passed, failed: a clean tree, and no `No findings` line | a run-to-run difference; the reports are not known |
+| `topic-tabs` | failed, passed, failed: a clean tree, and no `No findings` line | a run-to-run difference, of a gap in the rules |
+| `quote-search-and-countdown` | failed, failed, failed: `5 findings` for four places | the same gap as the first |
+| `zoom-feedback-and-density` | failed, failed, failed: `5`, `4` and `4 findings` for three places | the same gap as the first |
 
 - The gap: the reviewer is told to give one finding per place and rule, and nothing says that a core rule and
   the stack rule that carries it out are one rule there. So a place that breaks both is listed now once, with
   both rules named, and now twice. In `type-and-constant-files` the types file of an options type was listed
   twice in all three runs; in `zustand-stores` two or three of the three places were; in `server-calls` three of
-  the four were, in one run of three.
+  the four were, in one run of three. The same holds for two core rules that one place breaks, as in
+  `quote-search-and-countdown`.
 - `help-panel-two`: under `"closed"` the store file is wrong in several ways at once — it is one file and not a
   folder, its object holds an action, and it is made with the hook form — against "one thing wrong in one place"
   above. One run listed it twice by those ways, one twice by the core rule and the stack rule, and one listed all
@@ -236,8 +246,17 @@ violation was found with the right reason, but for one vote of the judge named b
 - `markup-units`, `notes-and-sidebar`: one run named two files in one finding and put the other one first — the
   View that branches on the flag before the Presenter that returns it, a user of the type before the file of the
   app's types folder. The path grader takes only the first file of a finding. The reason passed.
-- `topic-tabs`: the report of a clean case is not in the result, so what the two runs said is not known. The
-  suite's run ended after one turn; the other two took four.
+- `topic-tabs`: the report of a clean case is not in the result. Three more runs with `--keep-temp`, outside the
+  baseline, gave one that failed: a finding on the task that runs its store change through the callback its
+  caller passed, which the report itself called a judgement call. The rules state only the other direction — the
+  UI side calls a task or takes its call as a callback — so the reviewer decides this form now one way and now
+  the other.
+- `quote-search-and-countdown`: in all three runs the Presenter that calls generic I/O was listed twice — once
+  for the call of generic I/O outside a task, once for the server call in a Presenter. Two core rules, the same
+  place.
+- `zoom-feedback-and-density`: in all three runs the task that calls a read hook was listed twice, by the rule on
+  closed stores and by the stack rule on tasks. One run also listed the Presenter that imports the type beside
+  the store file that exports it.
 - `type-and-constant-files` also failed `reason-sort-key` in one run, by two votes of the LLM judge to one, on a
   finding with the same reason as in the runs where it passed.
 
@@ -276,9 +295,9 @@ release, or after a rewrite whose result was accepted.
 ## The cases
 
 Each kind of code, and each rule on where code lies and what it imports, has known violations in a fixture and a
-clean tree; rules that hold together share a fixture. What depends on the config, and each error the reviewer
-made before, has a fixture of its own. The result of each case is in `evals/baseline.json`, and the cases that
-fail are listed with the baseline above. A case that fails is kept as it is: it shows what the reviewer does now.
+clean tree; rules that hold together share a fixture, and so do the errors the reviewer made before. What
+depends on the config has a fixture of its own. The result of each case is in `evals/baseline.json`, and the
+cases that fail are listed with the baseline above. A case that fails is kept as it is: it shows what the reviewer does now.
 
 | Case | What it checks | The fixture holds |
 | --- | --- | --- |
@@ -314,3 +333,14 @@ fail are listed with the baseline above. A case that fails is kept as it is: it 
 | `shop-and-admin-apps` | two apps that set `lib` with roots in one parent folder | clean apps, and a start file beside their roots that holds a second function: it is named under Warnings as not checked, with no finding on it |
 | `orders-and-notes-server` | an app with no UI | 1 violation: a route handler that joins two tasks by a condition on the data; a second route module with a middleware is clean |
 | `tickets-server` | an app with no UI | clean: a start file, the root entry, a route module with a middleware, a schema its handler checks the request by, two tasks, and an error class of the pure zone that a handler answers with |
+| `todo-list-stats-and-specs` | tests and the test infrastructure | clean: two units over a store of the root level with specs in tests folders, one spec longer than `maxFileLines`, a store one unit and its spec reach, a hook's entry folder with a part and its spec, and a `testing/` folder beside the start file with the runner's setup file and a fixture two specs share; `root`, `lib` and `maxFileLines` set in the config |
+| `contacts-calls-and-dial-pad` | tests and the test infrastructure | 3 violations: a Presenter that imports a fixture from the test infrastructure folder, an entry folder that holds only its entry and its tests, a store in the root stores folder whose users are one unit and that unit's spec |
+| `theme-sidebar-and-text-size` | `storeAccess`: the store folder | 5 violations under `"closed"`, one per store folder: a getter exported from the reads, the store object re-exported from the index, a write that calls the server, a read that computes a title for one unit, a read hook that writes its reading inline |
+| `zoom-feedback-and-density` | `storeAccess`: how a store is used | 3 violations under `"closed"`, over correct stores: a Presenter that imports a store's reads file past its index, a task that calls a read hook, a type declared in a store folder that a unit names |
+| `items-drawer-and-reports` | renamed folders: every key of `folders`, and `tasks`, `stores`, `types` | 3 violations under a config that renames every folder: a function file at a unit's root, a store in the root level's stores folder with one unit as its user, a task of the app's tasks folder with one unit as its user. No set key is named as taking its default |
+| `polls-client-and-server` | several apps and the shared package | 3 violations: a client task that imports a task of the server, a store in the shared package, a shared function only the client uses; a type and a function both apps use are left alone |
+| `gallery-notes-review-and-cart` | imports | 4 violations: a child's Presenter that imports a type from its parent's logic folder, a Presenter that imports a child's props type from the child's logic folder and not its entry, a logic file that imports a type from its own unit's Presenter, a store of the app's stores folder that imports a task |
+| `playlist-cart-feedback-and-search` | tasks | 4 violations: a Presenter's handler that checks the store's data before it calls a task, a business action of one store change in the logic folder outside its tasks folder, a hook in a tasks folder, a debounced value that an effect follows to call a task |
+| `quote-search-and-countdown` | pure zone, stateful logic and plain functions | 4 violations: a Presenter that calls generic I/O of the lib folder, a tasks folder in the lib folder, a hook that holds a field's text and the window's width, a hook in a unit's tasks folder |
+| `quotes-viewer-and-city-search` | past errors: a state reset during render, a wait for one resize, a debounce before a task | clean: a ui-kit carousel whose hook sets its index back during render when its list changes, a plain function that waits once for a resize and removes its listener, a Presenter that makes a debounce once and calls it from the handler before its task |
+| `pagination-toasts-tickets-and-report` | past errors: generic text in a ui-kit component, a store of the pure zone, a type built into another, a task's functions beside it | clean: a ui-kit pagination with the fixed labels "Previous page" and "Next page", a store in the lib folder that a plain function beside it fills and a ui-kit component's Presenter reads, a types file with a type built into another that one file outside names, a task lying flat in a unit's tasks folder with the two plain functions only it uses |

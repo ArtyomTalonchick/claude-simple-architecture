@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: polls-client-and-server
+description: Two apps and a shared package under `src/` — a client with a list of polls, a server with the routes of polls, and a shared type and function both use — with a client file that imports a function of the server, a store in the shared package and a shared function only the client uses.
+execution:
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep]
+context:
+  add_dirs: [fixture]

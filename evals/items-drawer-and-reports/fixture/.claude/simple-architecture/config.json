@@ -1,0 +1,14 @@
+{
+  "stack": ["react", "zustand"],
+  "tasks": "src/actions",
+  "stores": "src/state",
+  "types": "src/models",
+  "folders": {
+    "lib": "base",
+    "uiKit": "base/kit",
+    "components": "_parts",
+    "tasks": "_jobs",
+    "logic": "_code",
+    "stores": "_data"
+  }
+}

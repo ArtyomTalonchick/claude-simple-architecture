@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: todo-list-stats-and-specs
+description: Two units over a shared store, with specs in tests folders — one of them a long file — a store that one unit and its spec reach, a hook in a folder with its part and their spec, and a folder beside the start file with the runner's setup file and a fixture two specs share; it must give no finding.
+execution:
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep]
+context:
+  add_dirs: [fixture]

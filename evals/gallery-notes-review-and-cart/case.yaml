@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: gallery-notes-review-and-cart
+description: Three units and a store with one wrong import each — from the parent's logic folder, from inside a child, from the unit's own Presenter, from a business action — beside two clean units.
+execution:
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep]
+context:
+  add_dirs: [fixture]

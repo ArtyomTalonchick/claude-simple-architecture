@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: zoom-feedback-and-density
+description: Three units, each over a correct store kept as a folder of data, reads and writes, with `storeAccess` set to `closed`; each has one violation in how the store is used — an import of the reads file from outside the folder, a read hook called in a business action, a type of the store folder named by a unit.
+execution:
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep]
+context:
+  add_dirs: [fixture]

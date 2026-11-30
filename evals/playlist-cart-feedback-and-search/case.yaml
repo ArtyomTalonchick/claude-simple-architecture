@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: playlist-cart-feedback-and-search
+description: Four units over their business actions with one violation each — a handler that checks the store before the call, a store change in the logic folder, a hook among the action files, a delayed value an effect follows.
+execution:
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep]
+context:
+  add_dirs: [fixture]

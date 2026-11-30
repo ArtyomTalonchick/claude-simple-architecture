@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: quotes-viewer-and-city-search
+description: Three units — quotes shown through a ui-kit carousel that goes back to its first item when its list changes, a viewer that waits once for a resize, a city search that calls its server through a delay made once — it must give no finding.
+execution:
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep]
+context:
+  add_dirs: [fixture]

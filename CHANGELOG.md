@@ -43,6 +43,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   case by case — passed to failed, failed to passed, the number of findings, the graders that changed — ends
   with an exit code of 1 on a regression, and does not compare the results of two models; with `--keep` it writes
   the kept form of a result, with no path of the machine it was run on.
+- Eleven more cases in the reviewer's eval suite: tests and the test infrastructure, the inside of a closed
+  store's folder and how it is used, a config that renames every folder, several apps over a shared package,
+  imports, tasks, the pure zone, and two clean trees of forms the reviewer once took for violations. Their results
+  are in `evals/baseline.json`; `docs/evals.md` no longer asks for a fixture of its own for each past error.
 
 ## [0.3.4] — 2026-11-27
 

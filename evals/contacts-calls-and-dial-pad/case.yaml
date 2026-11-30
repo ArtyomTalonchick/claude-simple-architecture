@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: contacts-calls-and-dial-pad
+description: Three units with specs in tests folders and a folder of test fixtures beside the start file, with one violation each — a unit's logic that imports a test fixture, a hook's folder that holds only the hook and its spec, a store above its one unit.
+execution:
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep]
+context:
+  add_dirs: [fixture]
