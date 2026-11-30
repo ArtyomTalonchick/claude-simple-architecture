@@ -21,12 +21,10 @@ kind of code below the levels says by its name what it holds and what it may imp
   into a folder of its own.
 - What each place imports is the table of places in [the model](../model.md), checked by [Imports](imports.md).
 - An app with no UI has every place but the ui-kit; its client of an outside service is a lib module.
-- The logic folder holds the functions and stateful logic that know the app, with users in two or more units or
-  among the app's tasks and stores; a plain function the next line puts in the tasks folder is no finding there
-  either.
-- The tasks folder holds the tasks with users in two or more units — the units and the tasks of this folder that
-  call them — and the plain functions that work on the app's data (convert it, validate it, build a request) used
-  by its tasks or by two or more units.
+- The logic folder: [The app's logic folder](logic.md).
+- The tasks folder holds tasks and the parts of tasks only: the tasks with users in two or more units — the units
+  and the tasks of this folder that call them — and the plain functions a single task of it uses. A plain function
+  there with more users is a violation: it goes to the logic folder.
 - A task in a unit's tasks folder that another unit calls is a violation: it moves to the app's tasks folder, with
   the plain functions only it uses and the stores it reaches.
 - The stores folder holds the stores that a task of the app's tasks folder reads or changes.
@@ -54,12 +52,15 @@ src/
     http/
   types/
     order               named by stores/ordersStore and tasks/orders/cancelOrder
+  logic/
+    orders/
+      toOrderRequest    a plain function on the app's data: used by cancelOrder and by OrderForm's presenter
   stores/
     ordersStore         read and changed by tasks/orders/cancelOrder
   tasks/
     orders/             a folder by subject
       cancelOrder       called by OrderTable and by OrderDetails — two units
-      toOrderRequest    a plain function on the app's data: used by cancelOrder and by OrderForm's presenter
+      toRefund          a plain function only cancelOrder uses — a part of the task
   App/                  the root level
     App
     OrdersPage/
@@ -76,6 +77,7 @@ src/
   tasks/
     types               a types file in the tasks folder
     exportOrders        called only by OrdersPage — it belongs in OrdersPage/_logic/_tasks/
+    isOpenOrder         a plain function two units use — it belongs in logic/
     helpers/            a folder named by the kind of code
   App/
     lib/                a place inside the root level — the places lie only beside it

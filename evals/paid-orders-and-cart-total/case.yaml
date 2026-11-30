@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: paid-orders-and-cart-total
+description: Four units over shared business actions, two stores and their types, with two misplaced files — a check of an order that two units use, lying among the business actions, and a shared hook beside the business actions that subscribes to a store.
+execution:
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep]
+context:
+  add_dirs: [fixture]

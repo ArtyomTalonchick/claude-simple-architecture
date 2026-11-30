@@ -96,18 +96,19 @@ src/
       fetchJson         generic I/O
   types/
     order               imports nothing of the app
+  logic/
+    formatPrice         a plain function on the app's data
   stores/
     ordersStore         imports types/order
   tasks/
     cancelOrder         imports stores/ordersStore, types/order, tasks/notifyUser, lib/http/fetchJson
     notifyUser
-    formatPrice         a plain function on the app's data
   App/
     OrdersPage/
       OrdersPage        imports OrderTable (its child's View), _logic/presenter
       types
       _logic/
-        presenter       imports _logic/orderFilters, tasks/cancelOrder, tasks/formatPrice, the row type from
+        presenter       imports _logic/orderFilters, tasks/cancelOrder, logic/formatPrice, the row type from
                         OrderTable
         orderFilters    imports _stores/filtersStore, types, utils/debounce/debounce
         selectedCount   a plain function: imports stores/ordersStore and reads it
@@ -163,6 +164,8 @@ src/
       formatDate        imports types/order — utils importing a type of the app
   types/
     order               imports stores/ordersStore — the types folder importing a store
+  logic/
+    openOrders          imports stores/ordersStore — logic importing a store
   stores/
     ordersStore         imports tasks/notifyUser — a store importing a task
   tasks/
@@ -177,7 +180,7 @@ src/
             exportOrders  imports toCsvRow/formatCsvCell — a part of a nested entry folder, from outside it
       OrderTable/
         _logic/
-          presenter     imports OrdersPage/_logic/statusLabel — a parent's logic folder, however many use it
+          presenter     imports OrdersPage/_logic/statusLabel — a parent's logic folder
                         imports OrderFilters/_logic/presenter — another branch
                         imports OrdersPage/_components/StatusBadge — a Presenter importing a component
                         imports lib/http/fetchJson — generic I/O outside a task

@@ -77,6 +77,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   screen transition itself is a violation as before. Written into the card of a task, "Tasks in React" and the
   `architecture-reviewer` agent; a plain function "that a task calls" is now one "that a task imports". No word
   budget raised.
+- The app's logic folder (default `logic/`, config key `logic`) has a card, `references/core/logic.md`: it
+  holds the functions and stateful logic that know the app and have users in two or more units, or among the app's
+  tasks and stores. It imports `lib`, the types folder and `utils`, and no store and no task: a subscription to a
+  store lies with the store's reads, stateful logic that runs a task takes it as an argument, and a business
+  request is still a task's. Code with one user stays with that user. **The app's tasks folder now holds tasks and
+  the parts of tasks only**: a plain function on the app's data that more than one task or unit uses is a
+  violation there and moves to the logic folder — "The places of an app", "Placement by users" and "Imports" say
+  so. Word budget of the card: 400, in the group of the cards of places; no other budget raised. Two eval cases,
+  `paid-orders-and-cart-total` and `order-summary-and-cart-bar`: such a function in the tasks folder and a logic
+  file that imports a store are findings, the same function in the logic folder is none. They are not in the
+  baseline yet.
 
 ### Changed
 
@@ -90,8 +101,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `references/core/utils.md` and `references/core/ui-kit.md` (word budgets 450 and 650, in the group of the cards
   of places); "The app's folders" is now "The places of an app", and "Imports" points at the table in place of
   its one line. The ui-kit imports utils only — a value from outside reaches a component as a prop — and its
-  theme and toasts lie in it. The rules of the logic folder and of lib modules come with their own cards; until
-  then a plain function on the app's data in the app's tasks folder is no finding, and generic I/O lies in lib.
+  theme and toasts lie in it. The rules of lib modules come with their own card; until then generic I/O lies in
+  lib.
 - **Breaking: the config.** New keys `utils`, `uiKit`, `lib` and `logic`, next to `tasks`, `stores` and
   `types`, at the top level and in each app of `apps`: each a folder relative to the project root, beside the
   root level, by default named `utils`, `ui-kit`, `lib`, `logic`, `tasks`, `stores` and `types`. The default of

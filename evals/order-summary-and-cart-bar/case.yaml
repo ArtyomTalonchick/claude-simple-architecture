@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: order-summary-and-cart-bar
+description: Four units over shared business actions, two stores and their types, with a check of an order that two units use lying in the folder of shared code beside the business actions, and the cart's total read by a hook of its store; it must give no finding.
+execution:
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep]
+context:
+  add_dirs: [fixture]

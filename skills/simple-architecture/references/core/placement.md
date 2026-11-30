@@ -25,10 +25,10 @@ than needed looks shared, so every change to it needs a search for users that do
   that child's stores folder), a type or a constant in a level's types file or constants file whose only users sit
   in one child unit (it goes into that child), a unit in the components folder with only one user (it goes to that
   user's folder as its child unit).
-- A file of a logic folder used from outside its unit ([Imports](imports.md)) goes where its kind says: a task or a
-  plain function on the app's data used by two or more units — a middleware two route units share included — to
-  the app's tasks folder; code that knows nothing of
-  the app to utils ([Utils](utils.md)); a type or a constant to the types file or the constants file
+- A file of a logic folder used from outside its unit ([Imports](imports.md)) goes where its kind says: a task used
+  by two or more units — a middleware two route units share included — to the app's tasks folder; a plain function
+  or stateful logic that knows the app to the app's logic folder ([The app's logic folder](logic.md)); code that
+  knows nothing of the app to utils ([Utils](utils.md)); a type or a constant to the types file or the constants file
   of the lowest level that covers its users; behaviour of the UI to a component; a file whose only user is one child
   unit to that child's logic folder.
 - Behaviour of the UI that two units need — a plain function of the UI side included — is a component that holds it
@@ -37,13 +37,11 @@ than needed looks shared, so every change to it needs a search for users that do
   and in the logic folder outside the tasks folder when a Presenter, stateful logic or the entry of a unit with no UI
   uses it, with or without tasks — as a part of its one user when that user is an entry folder
   ([Entry folders](entry-folders.md)). One used only by tasks outside the tasks folder, or one used by a Presenter,
-  stateful logic or such an entry inside the tasks folder, is a violation. One that works on the app's data and is
-  used by tasks of the app's tasks folder or by two or more units lies in the app's tasks folder, and a Presenter
-  may import it.
+  stateful logic or such an entry inside the tasks folder, is a violation. One that knows the app and has users in
+  two or more units lies in the app's logic folder.
 - A schema is placed as a type ([the model](../model.md)). The places of the app
-  ([The places of an app](app-folders.md)) are not placed by this rule: their code stays there, however many
-  users it has. Nor is what two apps
-  use: [Imports](imports.md) says what the shared package holds.
+  ([The places of an app](app-folders.md)) are not placed by this rule, nor is what two apps use:
+  [Imports](imports.md) says what the shared package holds.
 
 **Good.**
 
@@ -75,7 +73,7 @@ OrdersPage/
     formatTotal         used only by OrderTable — it belongs in OrderTable/_logic/
     statusLabel         a plain function the presenter and OrderTable's presenter use — OrderTable imports from
                         its parent's logic folder: a StatusLabel component in _components/, or, if it only
-                        converts the app's data, a plain function in the app's tasks folder
+                        converts the app's data, a plain function in the app's logic folder
     toCsvRow            used only by tasks — it belongs in _tasks/
   _stores/
     selectionStore      used only by OrderTable — it belongs in OrderTable/_stores/
