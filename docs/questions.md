@@ -1050,3 +1050,24 @@ imports", so that the card of a plain function does not cover such a callback. W
 and of a plain function, "Tasks in React" and the architecture-reviewer agent. No budget raised: the examples of
 the card were shortened, and the reviewer lost words that repeated its own text and a list of folders that its
 reading order names.
+
+## Q65. Is a call to the world outside `lib` a violation, and where does a lib module keep its state?
+
+**Question.** With `lib` as the place of the modules that hide an integration, is a call of the platform's API in
+a Presenter or in a plain function a violation or only advice — a short handler that moves the focus is allowed
+inline. And where does a module keep state that outlives a call, such as the last value of a subscription: in its
+core, or as a store?
+
+**Context.** #104.
+
+**Status.** answered
+
+**Answer.** By the meaning of the call. Getting a value from outside the app or sending one out — the network, a
+storage, geolocation, a subscription to the window size, an SDK — outside `lib` is a violation. Acting on an
+element the UI itself owns — focus, scroll, selection, measuring its own element — is the UI's work and stays
+where it is. State that outlives a call is a detail of the module: it lies in its core or in an adapter that is
+stateful logic, is not seen from outside and is changed by the module only. It is not a store, and `lib` imports
+no store; a value the app's code must change is put into a store of the app by a task. A module's code always lies
+in `core/` or `adapters/`, even one function, and an empty folder is not created. The kind "generic I/O" and
+"only a task calls it" (Q22 and the answers after it) no longer hold: who calls `lib` is decided by meaning.
+Written into the card of lib.

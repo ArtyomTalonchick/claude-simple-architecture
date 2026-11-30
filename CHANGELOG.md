@@ -88,6 +88,27 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `paid-orders-and-cart-total` and `order-summary-and-cart-bar`: such a function in the tasks folder and a logic
   file that imports a store are findings, the same function in the logic folder is none. They are not in the
   baseline yet.
+- **Breaking: `lib` holds modules that hide an integration, and the kind "generic I/O" is gone.** A new card,
+  `references/core/lib.md`: a lib module hides the platform's API, the app's server, an outside service or an SDK
+  — the app needs the result, and how it is got does not matter to it. A module is a folder named by its subject
+  with `index` as its only entry, `core/` (general abilities: nothing of the UI framework or of the app's needs,
+  the raw answer) and `adapters/` (code fitted to a need the app has); adapters import the core, never the
+  reverse. Its code always lies in `core/` or `adapters/`, never beside `index`, and no empty folder is made. A
+  module imports `utils`, the shared package and other lib modules through their `index`, no store and no task;
+  its adapters may also import the app's types folder. Who calls it is decided by meaning, not by the I/O: an
+  action of the app is a task, and the task calls `lib`; a value from outside with no business meaning — the
+  window size — a Presenter or stateful logic takes directly, through an adapter. The module of the app's own
+  server holds functions only, one per request, called by tasks. Getting a value from outside the app or sending
+  one out — the network, a storage, geolocation, an SDK — outside `lib` is a violation; acting on an element the
+  UI itself owns (focus, scroll, selection) stays where it is. State that outlives a call is a detail of the
+  module, never a store. "Imports", "The places of an app", "One thing per file" and the card of a plain function
+  no longer name generic I/O or the check that only a task calls it. To update: move each request, storage
+  access and platform subscription into a module of `lib`, with its code in `core/` or `adapters/` behind an
+  `index`. Word budget of the card: 650, in the group of the cards of places, which keeps 650 for the card of a
+  unit; no other budget raised. Two eval cases, `layout-note-and-trial-button` and
+  `window-width-and-trial-start`: an import past a module's `index` and a core that imports an adapter are
+  findings, a Presenter that takes a value through an adapter is none. They are not in the baseline yet, and the
+  older fixtures still call the server from their tasks directly.
 
 ### Changed
 
@@ -101,8 +122,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `references/core/utils.md` and `references/core/ui-kit.md` (word budgets 450 and 650, in the group of the cards
   of places); "The app's folders" is now "The places of an app", and "Imports" points at the table in place of
   its one line. The ui-kit imports utils only — a value from outside reaches a component as a prop — and its
-  theme and toasts lie in it. The rules of lib modules come with their own card; until then generic I/O lies in
-  lib.
+  theme and toasts lie in it. The rules of lib modules are in their own card, `references/core/lib.md`.
 - **Breaking: the config.** New keys `utils`, `uiKit`, `lib` and `logic`, next to `tasks`, `stores` and
   `types`, at the top level and in each app of `apps`: each a folder relative to the project root, beside the
   root level, by default named `utils`, `ui-kit`, `lib`, `logic`, `tasks`, `stores` and `types`. The default of

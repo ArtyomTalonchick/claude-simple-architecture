@@ -4,7 +4,7 @@
 the shared folders and files of your level and of the levels above, the places of the app outside its levels, the
 shared package — and from an entry folder only its entry. Imports go one way: between the places, as the table of
 places in [the model](../model.md) says, and View → Presenter → stateful logic and the UI side's plain functions →
-tasks → plain functions, with stores and generic I/O open only to the kinds listed below.
+tasks → plain functions, with stores open only to the kinds listed below and lib called by meaning.
 
 **Why.** When imports follow the folders, the folders tell the truth: a unit can be changed inside without
 breaking anyone, moved or deleted with its folder, and every dependency is visible from where a file lies. A
@@ -28,14 +28,15 @@ sibling and branch are as in [Levels](levels.md).
     inside the place, and from another place only as the row of the importing place in the table of places
     names it. A type of utils or the ui-kit comes from the file that exports it;
   - the shared package (`shared` in the config), from any app: types, and the runtime code two or more apps use —
-    plain functions on its types, constants, schemas, and what would lie in utils or lib, generic I/O included. An
+    plain functions on its types, constants, schemas, and what would lie in utils or lib. An
     app that uses only the type inferred from a schema counts as its user;
   - packages from outside the project, from any kind of code.
 - A schema is imported as a type, by place and by kind, its file at a level's root as the types file
   ([the model](../model.md)).
 - An entry folder, a store entry folder included, at any depth and in any folder, is imported only through its
   entry ([Entry folders](entry-folders.md)); inside it, the entry imports its parts and the parts import each other.
-  A closed store's folder is imported only through its `index` ([Closed store access](closed-store-access.md)).
+  A closed store's folder and a lib module are imported only through their `index`
+  ([Closed store access](closed-store-access.md), [Lib](lib.md)).
 - A violation:
   - an import from another unit's logic folder — a parent's, an ancestor's, a sibling's, a child's — of any file in
     it, found by the path alone, whoever else uses the file; where the code goes is set by
@@ -55,11 +56,11 @@ sibling and branch are as in [Levels](levels.md).
 - By kind, among the allowed targets, an import outside this list is a violation. Code of the base — utils, the
   ui-kit and lib — counts as its kind: a function of utils as a plain function, its stateful logic as stateful
   logic, a ui-kit component as a component, its state as a store ([Utils](utils.md), [The ui-kit](ui-kit.md)).
-  Generic I/O — a request or a storage access with only what its caller passes in, no endpoint, key or data shape
-  of the app — lies in lib. Code of the shared package is checked as its kind too
+  Lib is called by meaning ([Lib](lib.md)): a task calls it for an action of the app, and a Presenter or stateful
+  logic takes from it a value from outside with no business meaning. Code of the shared package is checked as its kind too
   ([One thing per file](one-thing-per-file.md), [Entry folders](entry-folders.md)) and counts here as the utils,
-  types or lib of the app that imports it, so only a task calls its generic I/O. An error class of the base — such
-  as the error generic I/O throws — is imported to throw it, or to tell the error apart by its class and answer
+  types or lib of the app that imports it. An error class of the base — such
+  as the error a lib module throws — is imported to throw it, or to tell the error apart by its class and answer
   with it:
   - the file the app starts from → the root entry, the child units of the root level it wraps the entry in, the
     tasks of the root unit's tasks folder it calls on start ([Levels](levels.md)), the base, types, constants;
@@ -68,7 +69,7 @@ sibling and branch are as in [Levels](levels.md).
     classes of the base, types, constants;
   - Presenter → stateful logic, tasks, stores, plain functions, error classes of the base, types, constants;
   - stateful logic → as a Presenter;
-  - task → tasks, stores, plain functions, generic I/O, error classes of the base, types, constants — never
+  - task → tasks, stores, plain functions, lib, error classes of the base, types, constants — never
     the UI framework, or a plain function that acts on the screen or imports from the UI framework
     ([Task](task.md));
   - plain function → plain functions, stores, types, constants, and the functions, error classes, types and
@@ -76,9 +77,7 @@ sibling and branch are as in [Levels](levels.md).
     that is not stateful logic ([Plain function](plain-function.md));
   - store → plain functions that reach no store, directly or through other plain functions, types, constants, and
     the functions, types and constants of utils. The entry of a store entry folder imports its parts; on a
-    server, a store may import the client of its own database;
-  - generic I/O → generic I/O, and the functions, error classes, types and constants of utils. No kind but a task
-    and generic I/O imports it.
+    server, a store may import the client of its own database.
 - A type-only import is allowed for every kind from any allowed target, a child's View included: a Presenter may
   import the props type its child passes on, or a type that is part of it.
 - A test's imports are never a violation: it may import the code it tests, even one folder up from a tests folder,
@@ -92,8 +91,7 @@ sibling and branch are as in [Levels](levels.md).
 ```
 src/
   lib/
-    http/
-      fetchJson         generic I/O
+    api/                a lib module: index, core/, adapters/
   types/
     order               imports nothing of the app
   logic/
@@ -101,7 +99,7 @@ src/
   stores/
     ordersStore         imports types/order
   tasks/
-    cancelOrder         imports stores/ordersStore, types/order, tasks/notifyUser, lib/http/fetchJson
+    cancelOrder         imports stores/ordersStore, types/order, tasks/notifyUser, lib/api
     notifyUser
   App/
     OrdersPage/
@@ -141,7 +139,7 @@ client/src/             app "client"
     _logic/
       presenter         imports shared/src/order (the Order type)
       _tasks/
-        signIn          imports shared/src/isValidPassword and shared/src/http/fetchJson
+        signIn          imports shared/src/isValidPassword and shared/src/http
 server/src/             app "server"
   orders/
     orders              the entry: imports _logic/_tasks/createOrder, and utils/errors/NotFoundError to answer
@@ -151,8 +149,7 @@ shared/src/             the shared package
   isValidPassword       a plain function with PASSWORD_MIN_LENGTH, which it checks by and a form names in its
                         hint — both apps check by it
   signInSchema          server checks a request by it; client names only SignInBody, inferred from it
-  http/
-    fetchJson           generic I/O
+  http/                 a lib module: index, core/fetchJson
 ```
 
 **Bad.**
@@ -183,7 +180,7 @@ src/
           presenter     imports OrdersPage/_logic/statusLabel — a parent's logic folder
                         imports OrderFilters/_logic/presenter — another branch
                         imports OrdersPage/_components/StatusBadge — a Presenter importing a component
-                        imports lib/http/fetchJson — generic I/O outside a task
+                        imports lib/api/core/request — a lib module past its index
           rowLabel      imports the row type from OrderTable — its own entry
       OrderFilters/
         _stores/

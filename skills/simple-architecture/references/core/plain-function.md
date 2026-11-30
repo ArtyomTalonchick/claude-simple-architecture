@@ -10,7 +10,7 @@ function in [the model](../model.md).
 
 | Case | Answer |
 |---|---|
-| One that reaches the server, or reads or writes a storage directly | a violation: a [task](task.md) |
+| One that reaches the server, or reads or writes a storage directly | a violation: the call lies in [lib](lib.md) |
 | One that a task imports, directly or through other plain functions | has nothing of the UI: it does not read or change the focus, the selection or the elements on the screen, starts no screen transition, imports nothing from the UI framework and calls no task |
 | One that only the UI side uses: a Presenter, stateful logic, other such plain functions | may act on the screen, use the UI framework's API that is not stateful logic, and call a task as a Presenter does: await it and decide what the screen shows |
 | A screen swap inside a screen transition that needs a task's change | calls the task, or takes its call as a callback; redoing the task's store changes itself is a violation |
@@ -34,7 +34,7 @@ SearchPage/
 ```
 SearchPage/
   _logic/
-    getClientId     reads and writes the platform's storage — I/O: a task
+    getClientId     reads and writes the platform's storage — I/O: it goes to lib
     goHome          empties the search store itself inside the transition — redoes the task clearSearch
     _tasks/
       focusFirstError   called by placeOrder, moves the focus — a task acting on the screen through it

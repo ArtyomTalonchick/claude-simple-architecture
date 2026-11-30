@@ -17,6 +17,7 @@
   "files": {
     "README.md": 650,
     "skills/simple-architecture/references/config.md": 750,
+    "skills/simple-architecture/references/core/lib.md": 650,
     "skills/simple-architecture/references/core/logic.md": 400,
     "skills/simple-architecture/references/core/plain-function.md": 400,
     "skills/simple-architecture/references/core/presenter.md": 400,

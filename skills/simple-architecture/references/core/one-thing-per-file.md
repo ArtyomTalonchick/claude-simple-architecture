@@ -1,7 +1,7 @@
 ## One thing per file
 
-**Rule.** A file holds one thing — one View, Presenter, piece of stateful logic, task, plain function, piece of
-generic I/O, store or schema — with its own types and constants. A file is no longer than the configured limit
+**Rule.** A file holds one thing — one View, Presenter, piece of stateful logic, task, plain function,
+store or schema — with its own types and constants. A file is no longer than the configured limit
 (`maxFileLines`, default 120).
 
 **Why.** A file that holds one thing is found by its name, read in one go and changed without touching anything

@@ -2,8 +2,8 @@
 
 Texts that apply to every project, whatever its stack. A core text names no technology; one that needs a name goes
 to a stack folder in [../stack/](../stack/). They come from [the model](../model.md): a card states one kind of
-code in its **Kind.** line or one place in its **Place.** line, and a rule not yet rewritten as a card states itself in its **Rule.** paragraph. The
-templates are in `docs/rule-format.md` of this plugin's repository.
+code in its **Kind.** line or one place in its **Place.** line, a rule not yet a card in its **Rule.** paragraph. The
+templates: `docs/rule-format.md` of this plugin's repository.
 
 Cards:
 
@@ -16,6 +16,7 @@ Cards:
 - [Type](type.md) — a type or a constant, placed by the files that name it.
 - [Utils](utils.md) — code that knows neither the app nor the world outside.
 - [The ui-kit](ui-kit.md) — generic UI, knowing nothing of the app.
+- [Lib](lib.md) — modules that hide an integration.
 - [The app's logic folder](logic.md) — shared code knowing the app.
 
 Rules:

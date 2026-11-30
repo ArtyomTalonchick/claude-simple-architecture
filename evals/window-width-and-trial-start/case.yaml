@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: window-width-and-trial-start
+description: Two units over two modules that hide an integration — the window's width, which a Presenter takes through the module's index from its hook, and the app's server, which a business action calls; each module keeps its general code apart from the code fitted to the app. It must give no finding.
+execution:
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep]
+context:
+  add_dirs: [fixture]

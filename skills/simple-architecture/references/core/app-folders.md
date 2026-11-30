@@ -13,7 +13,7 @@ kind of code below the levels says by its name what it holds and what it may imp
 
 - The places, each set per app by a config key (see `SKILL.md`), by default a folder named as the key:
   `utils/` ([Utils](utils.md)); `ui-kit/`, key `uiKit` ([The ui-kit](ui-kit.md)); `lib/` — the modules that hide
-  an integration with the world outside, one folder per subject (`lib/http/`), generic I/O among them; and the
+  an integration with the world outside ([Lib](lib.md)); and the
   app's folders, code that knows the app: `types/`, `logic/`, `stores/`, `tasks/`.
 - The places lie only beside the root level: in the folder that holds the root level's folder (`src/` for
   `src/App/`). A folder with a place's name inside a level (`App/lib/`) is no place: it is an ordinary folder at a
@@ -35,7 +35,7 @@ kind of code below the levels says by its name what it holds and what it may imp
   folders, and the schemas with such users. A violation: a type there with one user (it belongs in
   that file) or with users in units only (it belongs in a level's types file); a types file in the app's tasks
   folder. Types that stay with an API: [Type](type.md).
-- Folders inside the app's folders and lib are optional and named by subject (`tasks/orders/`); a folder named by
+- Folders inside the app's folders are optional and named by subject (`tasks/orders/`); a folder named by
   the kind of code (`helpers/`, `utils/`, `hooks/`, a nested `tasks/`) is a violation. Entry folders there follow
   [Entry folders](entry-folders.md).
 - The app's tasks folder may hold a constants file, for the constants two or more of its files use, or its files
@@ -49,7 +49,7 @@ src/
   utils/
   ui-kit/
   lib/
-    http/
+    http/               a lib module
   types/
     order               named by stores/ordersStore and tasks/orders/cancelOrder
   logic/

@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: layout-note-and-trial-button
+description: Two units over two modules that hide an integration — the window's width and the app's server — with two wrong imports — a Presenter that imports a file of a module past its index, and the general code of a module that imports the code fitted to the app.
+execution:
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep]
+context:
+  add_dirs: [fixture]
