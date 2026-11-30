@@ -5,13 +5,11 @@ heading is skipped. Content may be in any language.
 
 ## Pick
 <!-- next-task, before taking a task: what to skip, locks, size limits -->
-- An issue whose title starts with `Review:` ends a stage of the milestone and is closed by the owner by hand:
-  never take it and never close it. A task that lies below an open `Review:` issue in the milestone's order is
-  not taken either: say which review is waiting and stop — `loop` ends there, and nothing is released.
 
 ## Plan
 <!-- next-task, after reading the issue: where to look, notes to read -->
-- Always show the plan and wait for «ok» before writing code, even when there are no open questions.
+- Always show the plan and wait for «ok» before writing code, even when there are no open questions — except
+  under `auto`, which has no plan gate.
 
 ## Implement
 <!-- next-task, before coding: project rules, schema or migration conventions -->
