@@ -40,7 +40,7 @@ than needed looks shared, so every change to it needs a search for users that do
   stateful logic or such an entry inside the tasks folder, is a violation. One that works on the app's data and is
   used by tasks of the app's tasks folder or by two or more units lies in the app's tasks folder, and a Presenter
   may import it.
-- A schema is placed as a type ([Types and constants](types-and-constants.md)). The pure zone and the app's three
+- A schema is placed as a type ([the model](../model.md)). The pure zone and the app's three
   folders are not placed by this rule: their code stays there, however many users it has. Nor is what two apps
   use: [Imports](imports.md) says what the shared package holds.
 

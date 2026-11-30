@@ -23,7 +23,7 @@ and the others the core rule leaves out follow that rule in both modes.
 - A read hook is called only from a Presenter or another hook; a read function and a write call no hook, so a task
   or a plain function calls them, and using them does not make a function a task.
 - A value of a read hook watched by a `useEffect` that calls a task is a violation
-  ([Tasks](../../core/tasks.md)).
+  ([Task](../../core/task.md)).
 - A task may write the status of its call through a write when units that did not call it show it. The store may
   keep the `AbortController` of the ongoing call next to that status: only tasks read it, through its read
   function, call `abort()` and write it, through a write. A Presenter, stateful logic or a View that calls its read

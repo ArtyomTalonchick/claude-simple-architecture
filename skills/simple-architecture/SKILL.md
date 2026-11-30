@@ -26,10 +26,10 @@ package; one such file is reviewed.
 
 ## Order of reading
 
-1. The core: [references/core/](references/core/README.md) and every rule file in it.
+1. [The model](references/model.md), then the core: [references/core/](references/core/README.md) and every file
+   in it.
 2. The stacks the project declares, in the order it lists them: for each, `references/stack/<name>/README.md` and
-   every rule file in that folder. A stack rule file is named as the core rule it carries out and never overrides
-   it.
+   every rule file in that folder. A stack rule file never overrides the core.
 
 A file of an app lies in its root, its pure zone set by `lib`, its tasks folder, its stores folder or its types
 folder, or, when it sets `lib`, is its start file or test infrastructure beside the root folder
@@ -114,9 +114,10 @@ above, and handle a wrong value — or a file that cannot be read — by [refere
 
 ## Reference files
 
-- [references/core/](references/core/README.md) — core rules.
+- [references/model.md](references/model.md) — the model.
+- [references/core/](references/core/README.md) — cards and core rules.
 - [references/config.md](references/config.md) — what happens to a wrong value in the config.
 - [references/stack/react/](references/stack/react/README.md) — React.
 - [references/stack/zustand/](references/stack/zustand/README.md) — Zustand.
 
-Every rule follows the template in `docs/rule-format.md` of this plugin's repository.
+Every text follows its template in `docs/rule-format.md` of this plugin's repository.

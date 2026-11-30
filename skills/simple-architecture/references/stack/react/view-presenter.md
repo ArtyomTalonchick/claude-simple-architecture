@@ -28,7 +28,7 @@ View's concern.
 - A flag `usePresenter.ts` computes only as the presence of a value it also returns (`hasImage: image !== null`
   next to `imageSrc`) is a violation: `{imageSrc ? <img src={imageSrc} /> : <Placeholder />}` is the same case as
   `{pagination && <Pagination {...pagination} />}`. A flag stays where showing and presence differ, as for a
-  `count` of `0`, which `&&` would render ([View and Presenter](../../core/view-presenter.md)).
+  `count` of `0`, which `&&` would render ([Presenter](../../core/presenter.md)).
 - A violation in JSX: `.filter`, `.sort`, `.reduce`, `.find` on data; `.toFixed`, `toLocaleString` or a template
   string built from data; a comparison on raw data or a ready key (`a > b`, `status === 'paid'`,
   `content === 'empty'`); an arrow with more than one call or with a condition; `??`, `||` or `?:` that picks a
@@ -39,7 +39,7 @@ View's concern.
   included.
 - A `usePresenter.ts` that calls no hook and only returns its props or their fields (`name: show.name`) is a
   violation. One that returns a store's object (`() => ({ toaster })`) is not
-  ([View and Presenter](../../core/view-presenter.md)).
+  ([Pure zone](../../core/pure-zone.md)).
 - The props type is declared in `usePresenter.ts` and re-exported from the component file
   (`export type { ButtonProps, ButtonVariant } from './_logic/usePresenter'`, with the types that are part of it;
   one a logic file declares, from that file); a component without a Presenter declares it in its own file. One that
@@ -160,4 +160,4 @@ const { t, i18n } = useTranslation();
 return <Text>{t(`status.${cart.status}`)} {t('cart.items', { count: cart.items.length })} {i18n.language}</Text>;
 ```
 
-**Stack notes.** Carries out the core rule [View and Presenter](../../core/view-presenter.md).
+**Stack notes.** Carries out the cards [View](../../core/view.md) and [Presenter](../../core/presenter.md).

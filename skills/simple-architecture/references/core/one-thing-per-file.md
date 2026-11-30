@@ -15,9 +15,9 @@ thing; a limit that is only a signal gets waved away, so it is a rule.
   a function at file level it is split into — is a violation, whether the second is exported or not: it gets its
   own file, placed by [Placement by users](placement.md).
 - Not a second thing: a type or a constant used only in this file or part of its thing's API
-  ([Types and constants](types-and-constants.md)), the props type of a View or a Presenter and the types that are
+  ([Type](type.md)), the props type of a View or a Presenter and the types that are
   part of it, a View passing them on, a store's own readings in the store file
-  ([Stateful logic and plain functions](stateful-logic-and-functions.md)), and the reads and writes of a closed
+  ([Store](store.md)), and the reads and writes of a closed
   store ([Closed store access](closed-store-access.md)).
 - A function declared inside the body of a thing — a task, a Presenter, stateful logic, a plain function — that
   closes over the values of one call, its parameters or locals, and has no user outside that call is part of the

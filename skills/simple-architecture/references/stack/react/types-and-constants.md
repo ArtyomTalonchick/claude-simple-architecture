@@ -40,4 +40,4 @@ export const openOrder = (id: string, options: OpenOrderOptions) => { /* … */ 
 type OpenOptions = Parameters<typeof openOrder>[1];
 ```
 
-**Stack notes.** Carries out the core rule [Types and constants](../../core/types-and-constants.md).
+**Stack notes.** Carries out the card [Type](../../core/type.md).

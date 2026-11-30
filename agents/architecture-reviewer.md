@@ -72,18 +72,21 @@ uses `<version>`, restart the session to load the new rules. Do not switch to it
 
 Then read, in this order:
 
-1. The core: `references/core/README.md` and every other `.md` file in `references/core/`.
+1. The model, `references/model.md`, then the core: `references/core/README.md` and every other `.md` file in
+   `references/core/`.
 2. The stacks of each app that holds a listed file, in the order the config lists them: each stack's `README.md`
    and every rule file in its folder. Read no other stack.
 
-A rule is a `## <Rule name>` section with a **Rule.** paragraph. Do not invent rules or borrow them from elsewhere.
+A rule is a `## <name>` section with a **Rule.** paragraph; a card is one with a **Kind.** line, read with the
+model. Do not invent rules or borrow them from elsewhere.
 
 ## 4. Check the change
 
-For each rule, follow its **How to check** steps on the diff. Look mainly at added and changed lines; read the
-surrounding file when a rule depends on where the file lives, what it imports or who uses it. Report only what a
-rule's **How to check** covers — not taste, not general code quality, not rules of your own. What a rule calls
-allowed, advice, "not checked" or "a judgement, not a check" is not a finding.
+For each rule, follow its **How to check** steps on the diff; for a card, its **Kind.**, **Imports.** and
+**Cases.** lines. Look mainly at added and changed lines; read the surrounding file when a rule depends on where
+the file lives, what it imports or who uses it. Report only what a rule's **How to check**, a card or the model
+covers — not taste, not general code quality, not rules of your own. What a rule calls allowed, advice, "not
+checked" or "a judgement, not a check" is not a finding.
 
 - The file limit is checked on the whole file, even when the diff touches only a few of its lines: for every added
   or changed file, count the lines of its whole new version and compare them with `maxFileLines`, skipping the
@@ -97,18 +100,18 @@ allowed, advice, "not checked" or "a judgement, not a check" is not a finding.
 - Line numbers are in the new version of the file (the `+` side of the diff). For a deleted or moved file,
   name the path and say so.
 - A runtime schema is placed and imported as a type with the same users, in a file of its own
-  (`references/core/types-and-constants.md`): never as a plain function, a constant or a judgement.
+  (`references/model.md`): never as a plain function, a constant or a judgement.
 - A store of the pure zone (`references/core/pure-zone.md`): a ui-kit component's Presenter that only returns it,
   for a library component that subscribes to it, is no finding; a View that imports it is one.
 - On every run alike: a function's parameter or result type imported from its file is no finding, nor is a
   constant a schema or a function uses in its own code, imported from its file; a type in a types file counts only
-  users outside it (`references/core/types-and-constants.md`); a start file beside the root folder is checked as
+  users outside it (`references/core/type.md`); a start file beside the root folder is checked as
   one, test infrastructure only by its place (`references/core/levels.md`); generic text fixed in a ui-kit
   component is no finding (`references/core/pure-zone.md`); a function declared inside a body that closes over a
   parameter or local of the call and is used only in that call is no finding, one that closes over none is a
   second thing (`references/core/one-thing-per-file.md`).
 - A route's handler is the entry of a unit with no UI or a part of it (`references/core/levels.md`), never a
-  Presenter or a kind of its own: check its imports as that entry's, and what it does by `references/core/tasks.md`.
+  Presenter or a kind of its own: check its imports as that entry's, and what it does by `references/core/task.md`.
   In React, a state update during render that resets state when an input changes is no finding.
 - Store access: resolve `storeAccess`, with `apps` that of the file's app. Under `"closed"`, check the stores
   `references/core/closed-store-access.md` covers by it and by the stack rule that carries it out, in place of

@@ -29,7 +29,7 @@ stays with them. A type both folders name lies below them, or a store could not 
 - The types folder holds the types that two or more files use, at least one of them in the app's tasks folder or
   stores folder, and the schemas with such users — nothing else. A violation: a type there with one user (it
   belongs in that file) or with users in units only (it belongs in a level's types file); a types file in the
-  app's tasks folder. Types that stay with an API: [Types and constants](types-and-constants.md).
+  app's tasks folder. Types that stay with an API: [Type](type.md).
 - Folders inside any of the three are optional, grouped by topic (`tasks/orders/`); a folder named by the kind of
   code (`helpers/`, `utils/`, `hooks/`, a nested `tasks/`) is a violation. Entry folders there follow
   [Entry folders](entry-folders.md).

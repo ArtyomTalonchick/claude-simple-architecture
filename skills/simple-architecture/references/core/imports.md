@@ -20,7 +20,7 @@ sibling and branch are as in [Levels](levels.md).
 
 - Allowed targets:
   - an own child unit, through its entry — in an app with a UI, its View, which also passes on its props type and
-    the types that are part of it ([View and Presenter](view-presenter.md));
+    the types that are part of it ([Type](type.md));
   - the own unit's logic folder, from the unit's entry, a start file and the files of that folder only; the
     Presenter and a route's handler only from their own entry;
   - the types file, the constants file, the stores and the components-folder units (through their entry) of the
@@ -33,7 +33,7 @@ sibling and branch are as in [Levels](levels.md).
     app that uses only the type inferred from a schema counts as its user;
   - packages from outside the project, from any kind of code.
 - A schema is imported as a type, by place and by kind, its file at a level's root as the types file
-  ([Types and constants](types-and-constants.md)).
+  ([the model](../model.md)).
 - An entry folder, a store entry folder included, at any depth and in any folder, is imported only through its
   entry ([Entry folders](entry-folders.md)); inside it, the entry imports its parts and the parts import each other.
   A closed store's folder is imported only through its `index` ([Closed store access](closed-store-access.md)).
@@ -45,7 +45,7 @@ sibling and branch are as in [Levels](levels.md).
     file or its own children: they are open to the level and the levels below it, never to the levels above;
   - an import from another branch — anything under a level that is not the own level or one above it;
   - an import of a parent's or an ancestor's entry; what comes through props is set by
-    [View and Presenter](view-presenter.md);
+    [Presenter](presenter.md);
   - in a logic folder, an import of the own unit's entry, of a type too: the file that needs a type declares it;
   - in the app's folders, an import from anywhere but the pure zone and the shared package, and besides them: in
     the tasks folder, any of the three folders; in the stores folder, the types folder; in the types folder, that
@@ -70,10 +70,10 @@ sibling and branch are as in [Levels](levels.md).
   - stateful logic → as a Presenter;
   - task → tasks, stores, plain functions, generic I/O, error classes of the pure zone, types, constants — never
     the UI framework, or a plain function that acts on the screen or imports from the UI framework
-    ([Tasks](tasks.md));
+    ([Task](task.md));
   - plain function → plain functions, stores, types, constants, and pure functions, error classes, types and
     constants of the pure zone; one that only the UI side uses may also import tasks and the UI framework's API
-    that is not stateful logic ([Stateful logic and plain functions](stateful-logic-and-functions.md));
+    that is not stateful logic ([Plain function](plain-function.md));
   - store → plain functions that reach no store, directly or through other plain functions, types, constants, and
     pure functions, types and constants of the pure zone. The entry of a store entry folder imports its parts; on a
     server, a store may import the client of its own database;

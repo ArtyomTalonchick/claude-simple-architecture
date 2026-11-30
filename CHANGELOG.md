@@ -64,6 +64,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   their groups, and every card and addition to its template. The files not yet rewritten keep their budgets
   outside the totals until their cards replace them. A budget is raised only inside the totals, and the reason is
   written in this file.
+- The core rules "View and Presenter", "Stateful logic and plain functions", "Tasks" and "Types and constants" are
+  replaced by seven cards — View, Presenter, stateful logic, task, plain function, store, type — in
+  `references/core/`: each with the model's question, its row of imports, a table of cases, one Good and one Bad,
+  about 2,600 words in place of 6,600. A task may run its own store change through a callback its caller passed:
+  the change stays in the task, which imports nothing of the UI. The reviewer and the skill read the model before
+  the core. The decisions the cards no longer carry in their text stay in `docs/questions.md`. The cases of an app
+  with no UI, of schemas, of translation texts and of a library's state in the ui-kit are not in the cards: they
+  are left for the additions read by condition.
 
 ## [0.3.4] — 2026-11-27
 

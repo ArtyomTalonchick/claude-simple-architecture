@@ -28,7 +28,7 @@ subscribe: `getState()` / `setState()` give the current value and a way to chang
   no middleware such as thunks. Using them does not make a function a task: its kind is decided by meaning.
 - In a Presenter or other stateful logic, a store hook with a selector, and an action taken from it and called once
   in a handler, are allowed. A selected value watched by a `useEffect` that calls a task is a violation
-  ([Tasks](../../core/tasks.md)).
+  ([Task](../../core/task.md)).
 - A task may write the status of its call to the store with `setState` when units that did not call it show it.
 - The store may keep the `AbortController` of the ongoing call next to its status. Only tasks read it and call
   `abort()`, through `getState()`; a Presenter, stateful logic or a View that selects it or aborts it is a violation.
@@ -108,5 +108,4 @@ export const usePresenter = () => {
 export const refreshOrders = async () => useOrdersStore.getState().setOrders(await api.getOrders());
 ```
 
-**Stack notes.** Carries out the core rules
-[Stateful logic and plain functions](../../core/stateful-logic-and-functions.md) and [Tasks](../../core/tasks.md).
+**Stack notes.** Carries out the cards [Store](../../core/store.md) and [Task](../../core/task.md).

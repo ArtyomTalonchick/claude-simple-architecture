@@ -1002,3 +1002,31 @@ applied and is named under Warnings. The plugin sets no fixed path for a project
 project's own rule files. An exception the caller gives is applied as given — the caller answers for it. Written
 into the architecture-reviewer agent. Three lines that repeated the agent's own text were cut first; word budget
 raised: `agents/architecture-reviewer.md` 1850→1950 — the rest is new text with nothing left that repeats.
+
+## Q63. Where do the statements go that the cards of the kinds do not carry?
+
+**Question.** Seven cards of 400 words replace four rules of 6,600: "View and Presenter", "Stateful logic and plain
+functions", "Tasks" and "Types and constants". A card has no **Why.** and no list of checks, so most of their text
+cannot move as it is. What happens to a statement a card has no line for?
+
+**Context.** #111, part of the rewrite of the rules as a model (#101); "Adding a case" in `rule-format.md`.
+
+**Status.** answered
+
+**Answer.** It goes to the first place that fits. What the model already says — who may call whom, where code
+lies, a schema as a variant of a type — is said there only. A case met in any project is a line of a **Cases.**
+table. A decision that only had to be worked out stays in this log and holds: a View that only chooses between
+screens and a Presenter that returns a child's props (Q9, Q11), a task as a part of another task (Q32), a store
+with several implementations (Q29, Q30), a failure thrown, returned or written to a store without a rethrow (Q35,
+Q38), the result only the calling unit shows (Q39). Worked out here, with no question of their own before:
+
+- A delay that follows a value until it settles and then calls a task is the watching of state the card of a
+  task forbids, as a "request follows its params" piece is.
+- Advice, not checked: a value the event does not choose, such as the current page, the task reads itself; where
+  changes may run in parallel, a rollback undoes the task's own change, not a snapshot of the whole state.
+- A part of a props type that several logic files need lies in the types file, as any type two files use; the
+  app's types folder counts as one types file when the users of its types are counted (Q52).
+
+The cases of an app with no UI, of schemas, of translation texts and of a library's state in the ui-kit are not in
+the cards: they wait for the additions (#102), and their decisions hold meanwhile (Q30, Q44, Q46–Q48, Q53, Q55,
+Q57). The advice of a project module of tasks, one per request, is gone: a lib module takes its place (#104).

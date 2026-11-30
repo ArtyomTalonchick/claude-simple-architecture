@@ -33,7 +33,7 @@ lives, what it may import.
     store object in them is a violation;
   - no type leaves the folder. The types of the data the store keeps are declared in the types file of the level
     for a store of a level, in the app's types folder for a store of the app's stores folder, and the store imports
-    them from there, a schema and its inferred type the same way ([Types and constants](types-and-constants.md));
+    them from there, a schema and its inferred type the same way ([the model](../model.md));
     one declared in the store folder and used outside it is a violation. How the folder's own types — the shape of
     its state — are declared and shared between its files is not judged;
   - the names `reads`, `writes` and `index` are a default: not judged, only that every store of the project uses
@@ -53,7 +53,7 @@ lives, what it may import.
     is a violation.
 - A write:
   - changes the data of its own store and nothing else: I/O, another store or a task in it is a violation. It is a
-    plain function, never a task; what makes a business action a task does not change ([Tasks](tasks.md));
+    plain function, never a task; what makes a business action a task does not change ([Task](task.md));
   - may compute over the store's data — keep a list ordered, replace or remove an item by id. That logic lives in
     the write, not in the store object;
   - ends with `InStore`, so a task and the write it calls share a verb: `addOrder` calls `addOrderInStore`.

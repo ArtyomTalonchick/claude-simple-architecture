@@ -11,7 +11,7 @@ code that does not need them, and a plain function that calls a hook breaks at r
 **How to check.**
 
 - A function named `use…` that calls no hook and is not created by a hook library is a violation: rename it, and
-  decide its kind by meaning ([Stateful logic and plain functions](../../core/stateful-logic-and-functions.md)) — a
+  decide its kind by meaning ([Stateful logic](../../core/stateful-logic.md)) — a
   business action or a function that reaches the server is a task ([Tasks in React](tasks.md)); anything else is a
   plain function, even when it reaches a store.
 - A function whose name does not start with `use` and that calls a hook is a violation.
@@ -32,7 +32,7 @@ code that does not need them, and a plain function that calls a hook breaks at r
   `setShownQuery(query)` and `setPage(1)` — is allowed stateful logic, not a violation. Advice, not checked: a value
   kept together with the input it was chosen for — `{ query, page }`, page 1 when its query is not the current
   one — needs no reset. An update during render that follows a value to call a task is a violation of
-  [Tasks](../../core/tasks.md).
+  [Task](../../core/task.md).
 - With `storeAccess` set to `"closed"` ([Closed store access](../../core/closed-store-access.md)), a read
   subscription is a hook, named `use…` (`useOrderById`) and called as any hook; the store object, a read function
   and a write call no hook and are not named `use…`.
@@ -114,5 +114,5 @@ export const useOrders = (status: Status) => {
 };
 ```
 
-**Stack notes.** Carries out the core rule
-[Stateful logic and plain functions](../../core/stateful-logic-and-functions.md).
+**Stack notes.** Carries out the cards [Stateful logic](../../core/stateful-logic.md) and
+[Plain function](../../core/plain-function.md).
