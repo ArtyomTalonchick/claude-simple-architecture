@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: sign-up-help-panel-and-notices
+description: Five units over a ui-kit with a queue of messages — a form checked by two schemas, a panel and a greeting with translated texts, a count of the messages — with one violation in the schema file, one in the panel and one in the count.
+execution:
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep]
+context:
+  add_dirs: [fixture]

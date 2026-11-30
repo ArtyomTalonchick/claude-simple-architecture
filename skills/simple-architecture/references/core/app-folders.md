@@ -20,7 +20,6 @@ kind of code below the levels says by its name what it holds and what it may imp
   level root ([A unit](unit.md)). A project whose root level is the source folder itself moves its root unit
   into a folder of its own.
 - What each place imports is the table of places in [the model](../model.md).
-- An app with no UI has every place but the ui-kit; its client of an outside service is a lib module.
 - The logic folder: [The app's logic folder](logic.md).
 - The tasks folder holds tasks and the parts of tasks only: the tasks with users in two or more units — the units
   and the tasks of this folder that call them — and the plain functions a single task of it uses. A plain function

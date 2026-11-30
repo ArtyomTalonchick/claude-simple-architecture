@@ -9,9 +9,9 @@ and a read function and a write use `getState()` and `setState()`. Outside the s
 to it by calling it, and its name carries no `use`. The read hook and the read function share one getter, so the
 reading is written once.
 
-**How to check.** Under `"direct"` nothing below is checked. Under `"closed"` it holds for the stores the core rule
+**How to check.** Under `"direct"` nothing below is checked. Under `"closed"` it holds for the stores the addition
 covers and takes the place of [A Zustand store](stateful-logic-and-functions.md) for them; a store of the ui-kit
-and the others the core rule leaves out follow that rule in both modes.
+and the others the addition leaves out follow that rule in both modes.
 
 - The store file holds `createStore<State>()(() => ({ … }))` with the state only. A store made with `create`, a
   `use…` name on it, or an action in its state is a violation.
@@ -90,4 +90,4 @@ export const cancelOrder = async (id: string) => {
 export const usePresenter = () => ({ orders: useStore(ordersStore, (s) => s.orders) });
 ```
 
-**Stack notes.** Carries out the core rule [Closed store access](../../core/closed-store-access.md).
+**Stack notes.** Carries out the addition [Closed store access](../../additions/closed-store-access/store.md).

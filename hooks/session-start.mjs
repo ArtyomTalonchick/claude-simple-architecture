@@ -199,7 +199,7 @@ function oldLib(raw, label, places, project, errors) {
 const STORE_ACCESS = {
   direct: "direct - a store is reached through the store's own API",
   closed:
-    'closed - a store of a stores folder is a folder of plain data behind named reads and writes, reached only through them (core rule "Closed store access")',
+    'closed - a store of a stores folder is a folder of plain data behind named reads and writes, reached only through them (the addition "closed-store-access" of the rules)',
 };
 function storeAccess(raw, label, problems) {
   if (!('storeAccess' in raw)) return 'direct';
@@ -398,7 +398,7 @@ function main() {
     lines.push(`Config problems (each value named here is not used: a key falls back to its default, an app is skipped): ${problems.join('; ')}. Tell the user.`);
   }
   lines.push(
-    'Before writing, changing, moving or reviewing code structure, read the simple-architecture skill: the core first, then only the declared stacks' +
+    'Before writing, changing, moving or reviewing code structure, read the simple-architecture skill: the core first, then the additions whose condition holds and only the declared stacks' +
       (config.apps ? ' of the app whose root level, or places, hold the code.' : '.') +
       ' Use the folder names above wherever the rules name a default.'
   );

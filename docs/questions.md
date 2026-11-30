@@ -1099,3 +1099,25 @@ uses, the type inferred from a shared schema (Q58); an app with no UI — a midd
 the base a handler answers with, a store over its own database, a store entry folder that picks an implementation;
 schemas — one per file, placed as a type. Dropped as advice: a child unit needs no prefix of its parent's name, an
 integration test goes through the entry, which imports use a relative path.
+
+## Q67. Which cases are additions, and what is the condition of each?
+
+**Question.** A stack is read only when a project declares it, and the rest was read on every review. Which cases
+leave the cards, and by what can the reviewer tell, before it reads the rules, that a change has one?
+
+**Context.** #102, part of the rewrite of the rules as a model (#101); the cases Q63 and Q66 left for it.
+
+**Status.** answered
+
+**Answer.** Six additions, each a folder named as its condition with a file per card it adds to. Three are read
+by the config: an app with no UI — the app's `stack` names no UI stack, which a stack's README says of itself, so
+no config key was added; several apps and the shared package — `apps` or `shared`; closed store access —
+`storeAccess` is `"closed"`. Three are read by a file of the change: a schema; a file that reads a text from
+translation resources by a key; a file of the ui-kit that keeps data longer than one call, or a file that imports
+one. An app with a UI that declares no UI stack gets the addition of an app with no UI too: it only adds cases
+for a unit with no View, so nothing is judged wrongly. The model keeps its own lines on these cases — the entry
+of a unit with no UI, a schema as a variant of a type, the shared package — and no addition overrides them. The
+core rule "Closed store access" became an addition with the same checks; its exceptions to "one thing per file"
+and "one entry" are now what the model and the card of a unit already say of a closed store and of a store's own
+reads. "The places of an app" is not an addition and no card yet: it stays a rule under `old`. The reviewer
+decides every condition before it reads an addition and names the ones it read in the first line of its report.

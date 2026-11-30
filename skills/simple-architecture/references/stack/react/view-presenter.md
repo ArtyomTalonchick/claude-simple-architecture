@@ -39,7 +39,7 @@ View's concern.
   included.
 - A `usePresenter.ts` that calls no hook and only returns its props or their fields (`name: show.name`) is a
   violation. One that returns a store's object (`() => ({ toaster })`) is not
-  ([The ui-kit](../../core/ui-kit.md)).
+  ([a library's state](../../additions/ui-kit-state/ui-kit.md)).
 - The props type is declared in `usePresenter.ts` and re-exported from the component file
   (`export type { ButtonProps, ButtonVariant } from './_logic/usePresenter'`, with the types that are part of it;
   one a logic file declares, from that file); a component without a Presenter declares it in its own file. One that

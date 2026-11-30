@@ -224,7 +224,7 @@ test('several apps and a shared package: each app with its own root, stack and p
     out,
     /Shared package: shared\/src\/ - types and the runtime code two or more apps use; every app may import it, and it imports no app\./
   );
-  assert.match(out, /only the declared stacks of the app whose root level, or places, hold the code\./);
+  assert.match(out, /then the additions whose condition holds and only the declared stacks of the app whose root level, or places, hold the code\./);
   assert.doesNotMatch(out, /Root level: src|problems|Unknown|Config error/);
 });
 
@@ -373,7 +373,7 @@ test('a place inside the root level is not a place: the old default pure zone ge
 test('storeAccess: "direct" by default and when set, "closed" when set, at the top level and per app', () => {
   const direct = "Store access: direct - a store is reached through the store's own API.";
   const closed =
-    'Store access: closed - a store of a stores folder is a folder of plain data behind named reads and writes, reached only through them (core rule "Closed store access").';
+    'Store access: closed - a store of a stores folder is a folder of plain data behind named reads and writes, reached only through them (the addition "closed-store-access" of the rules).';
 
   for (const config of [{}, { storeAccess: 'direct' }]) {
     const out = runHook(JSON.stringify(config));

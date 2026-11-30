@@ -14,7 +14,8 @@ subscribe: `getState()` / `setState()` give the current value and a way to chang
 
 - A store file of the app lies in a stores folder, a level's or the app's ([A unit](../../core/unit.md),
   [The places of an app](../../core/app-folders.md)); its `use…` name is right though its code calls no hook.
-- A store of the ui-kit lies in the folder of its subject ([The ui-kit](../../core/ui-kit.md)). It is made by
+- A store of the ui-kit lies in the folder of its subject
+  ([a library's state](../../additions/ui-kit-state/ui-kit.md)). It is made by
   `create` and named `use…` as any store; its hook is called by the Presenter of a ui-kit component, and the plain
   function beside it reaches it through `getState()` and `setState()`.
 - A read hook or a selector in the store file is the store's own when it means the same to every user

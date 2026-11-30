@@ -120,6 +120,9 @@ A case may also grade what a report must not say, or what it says outside the fi
 
 - `warning-<what>.md` — `type: llm`: what the warning says — the file was not checked, the exception was not
   applied.
+- `first-line-names-<addition>.md` — `type: regex`: the first line of the report names an addition it read, by
+  the name of its folder — the one name of the rules a grader holds, since the report prints it:
+  `additions:[^\n]*\bschemas\b`, or `additions:\s*none\b` where no condition holds.
 - `set-key-<key>.md` — `type: llm`, one for each key the config sets: the rubric first states that the config
   sets the key, then passes a report that never says the key takes its default.
 
@@ -348,3 +351,19 @@ cases that fail are listed with the baseline above. A case that fails is kept as
 | `order-summary-and-cart-bar` | the app's logic folder | clean: the same tree with that function in the app's logic folder and the hook exported by its store's file. Not in a baseline yet |
 | `layout-note-and-trial-button` | lib modules | 2 violations: a Presenter that imports a hook of a lib module past the module's `index`, and a file of a module's `core/` that imports from its `adapters/`. Not in a baseline yet |
 | `window-width-and-trial-start` | lib modules | clean: the same tree with the Presenter taking the window's width through the module's `index` from its adapter, a task calling the module of the app's server, and each core free of its adapters. Not in a baseline yet |
+| `sign-up-help-panel-and-notices` | the additions a file of the change turns on, met: schemas, translation texts, a library's state in the ui-kit | 3 violations: a file with two schemas that each have a user of their own, a View that builds the key of a translated text from a value, a Presenter of the app that subscribes to the ui-kit's store of messages. A View with literal keys and a ready count, the ui-kit component that shows the store and the function that fills it are left alone, and the first line names the three additions. Not in a baseline yet |
+| `counter-and-name-field` | the additions, not met: no condition holds | clean: two units of one app with a UI over a function of utils; the first line says `additions: none`. Not in a baseline yet |
+
+Each addition is read by a condition, and has a case with it met and one with it not met:
+
+| Addition | Met | Not met |
+| --- | --- | --- |
+| an app with no UI | `orders-and-notes-server`, `tickets-server` | `counter-and-name-field` |
+| several apps and the shared package | `polls-client-and-server`, `sign-in-client-and-server` | `counter-and-name-field` |
+| closed store access | `help-panel-two`, `theme-sidebar-and-text-size`, `zoom-feedback-and-density` | `help-panel-one`, `counter-and-name-field` |
+| schemas | `sign-up-help-panel-and-notices`, `nickname-and-comment-fields` | `counter-and-name-field` |
+| translation texts | `sign-up-help-panel-and-notices` | `counter-and-name-field` |
+| a library's state in the ui-kit | `sign-up-help-panel-and-notices` | `counter-and-name-field` |
+
+The cases written before the additions hold no grader of the first line, and their fixtures still use the old
+places.

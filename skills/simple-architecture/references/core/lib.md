@@ -17,7 +17,7 @@ level.
 | `adapters/` | code fitted to a need the app has, not ahead of one: stateful logic (loading, the error, a subscription), a function that joins core steps, a conversion of the raw answer to the app's shape |
 | An import between the two | adapters import the core; a core that imports an adapter is a violation |
 | A file beside `index` | a violation: a module's code lies in `core/` or `adapters/`, even one function. No empty folder is made: a module with no adapters is `index` and `core/` |
-| What a module imports | utils, the shared package and other lib modules through their `index`; its adapters also the app's types folder, its core never |
+| What a module imports | utils and other lib modules through their `index`; its adapters also the app's types folder, its core never |
 | Who calls it | the meaning decides, not the I/O: an action of the app is a [task](task.md), and the task calls lib; a value from outside with no business meaning — the window size, the current address, a feature flag — a Presenter or stateful logic takes directly, through an adapter |
 | The module of the app's own server | functions only, one per request, called by tasks. A step that reads a store or calls a task — refreshing a session on a refused request — stays with the tasks and passes the token in |
 | Getting a value from outside the app or sending one out — the network, a storage, geolocation, a subscription to the window size, an SDK — outside lib | a violation |

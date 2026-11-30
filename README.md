@@ -47,7 +47,8 @@ Examples in the rules are generic: they name no real project. The rules live in 
 skills/simple-architecture/
   SKILL.md              when the rules apply, the order of reading and the config keys
   references/config.md  what happens to a wrong value in the config
-  references/core/      core rules, one file per rule, listed in its README.md
+  references/core/      the cards, listed in its README.md
+  references/additions/ one folder per condition
   references/stack/     one folder per stack: react/, zustand/ — one file per rule, named as the core
                         rule it carries out
 ```

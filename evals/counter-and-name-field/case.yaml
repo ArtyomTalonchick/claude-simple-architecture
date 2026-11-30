@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: counter-and-name-field
+description: Two small units of one app with a UI, over one function that knows nothing of the app — no store, no data shape checked at run time, no translated text.
+execution:
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep]
+context:
+  add_dirs: [fixture]

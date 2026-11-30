@@ -73,16 +73,26 @@ Then read, in this order:
 
 1. The model, `references/model.md`, then the core: `references/core/README.md` and every other `.md` file in
    `references/core/`.
-2. The stacks of each app that holds a listed file, in the order the config lists them: each stack's `README.md`
+2. The additions whose condition holds, each a folder of `references/additions/` read whole. Decide every
+   condition before reading any:
+   - `no-ui/` — the `stack` of an app that holds a listed file names no UI stack;
+   - `several-apps/` — the config has `apps` or `shared`;
+   - `closed-store-access/` — `storeAccess` of such an app resolves to `"closed"`;
+   - `schemas/` — a listed file holds a schema, a data shape written as a value that checks data;
+   - `translation-texts/` — a listed file reads a text from translation resources by a key;
+   - `ui-kit-state/` — a listed file of the ui-kit keeps data longer than one call, or a listed file imports one.
+
+   Read no other addition.
+3. The stacks of each app that holds a listed file, in the order the config lists them: each stack's `README.md`
    and every rule file in its folder. Read no other stack.
 
 A rule is a `## <name>` section with a **Rule.** paragraph; a card is one with a **Kind.** or **Place.** line,
-read with the model.
+read with the model; an addition is one with a **When.** line, read with the card its file is named as.
 
 ## 4. Check the change
 
 For each rule, follow its **How to check** steps on the diff; for a card, its **Kind.** or **Place.**,
-**Imports.** and **Cases.** lines. Look mainly at added and changed lines; read the surrounding file when a rule depends on where
+**Imports.** and **Cases.** lines; for an addition, its **Adds.** and **Cases.**, on the files its **When.** covers. Look mainly at added and changed lines; read the surrounding file when a rule depends on where
 the file lives, what it imports or who uses it. Report only what a rule's **How to check**, a card or the model
 covers — not taste, not general code quality, not rules of your own. What a rule calls allowed, advice, "not
 checked" or "a judgement, not a check" is not a finding.
@@ -98,26 +108,19 @@ checked" or "a judgement, not a check" is not a finding.
   task does not count.
 - Line numbers are in the new version of the file (the `+` side of the diff). For a deleted or moved file,
   name the path and say so.
-- A runtime schema is placed and imported as a type with the same users, in a file of its own
-  (`references/model.md`): never as a plain function, a constant or a judgement.
-- A store of the ui-kit (`references/core/ui-kit.md`): a ui-kit component's Presenter that only returns it,
-  for a library component that subscribes to it, is no finding; a View that imports it is one.
 - On every run alike: a function's parameter or result type imported from its file is no finding, nor is a
-  constant a schema or a function uses in its own code, imported from its file; a type in a types file counts only
+  constant a function uses in its own code, imported from its file; a type in a types file counts only
   users outside it (`references/core/type.md`); a start file beside the root folder is checked as
   one, test infrastructure only by its place (`references/core/unit.md`); generic text fixed in a ui-kit
   component is no finding (`references/core/ui-kit.md`); a function declared inside a body that closes over a
   parameter or local of the call and is used only in that call is no finding, one that closes over none is a
   second thing (`references/core/unit.md`).
-- A route's handler is the entry of a unit with no UI or a part of it (`references/core/unit.md`), never a
-  Presenter or a kind of its own: check its imports as that entry's, and what it does by `references/core/task.md`.
-  In React, a state update during render that resets state when an input changes is no finding.
+- In React, a state update during render that resets state when an input changes is no finding.
 - A callback that reaches a task as an argument is no finding: only the task's imports and direct calls count
   (`references/core/task.md`).
 - Store access: resolve `storeAccess`, with `apps` that of the file's app. Under `"closed"`, check the stores
-  `references/core/closed-store-access.md` covers by it and by the stack rule that carries it out, in place of
-  the checks it names. Under `"direct"`, or a value that fell back to it, check nothing by those two rules and
-  report nothing of them: a store in one file, reached through its own API, is no finding.
+  the addition covers by it and by the stack rule that carries it out. Under `"direct"`, or a value that fell
+  back to it, report nothing of the two: a store in one file, reached through its own API, is no finding.
 - A written exception the project or the caller gives is not a finding for what it names; one that names a kind of
   code — schemas — covers every file of that kind. One the caller gives is applied as given. A project's
   exceptions lie in its own rule files, at no fixed path: one you know only from your context, read in the file
@@ -128,16 +131,15 @@ checked" or "a judgement, not a check" is not a finding.
 - A rule may name a check as a **warning** — a signal to look at, not a violation. Report it under Warnings,
   never as a finding.
 - A file section 3 did not list is not checked; name it in the report.
-- With `apps` in the config, check each listed file by the core and the stacks of its own app only, as `SKILL.md`
-  assigns them, with levels starting at that app's root. A file of the shared package gets the core only and is
-  checked as its kind; first find which apps use it (`references/model.md`). On every run alike: an app
-  that uses only the type inferred from a shared schema uses that schema, so the schema is no finding.
+- With `apps` in the config, check each listed file by the core and by the additions and stacks of its own app
+  only, as `SKILL.md` assigns them, with levels starting at that app's root. A file of the shared package gets no stack.
 
 ## 5. Report
 
-Start with one line on what was reviewed: the rules version and the rules folder used, the source, and the
-stack read — for example `Rules 0.1.1 from <rules folder>; diff: git diff HEAD; stack: react.`, or with apps
-`…; apps: client (react, zustand), server (core only).` A review of code as it is names the path instead:
+Start with one line on what was reviewed: the rules version and the rules folder used, the source, the
+stack and the additions read — for example `Rules 0.1.1 from <rules folder>; diff: git diff HEAD; stack: react;
+additions: schemas.`, or with apps `…; apps: client (react, zustand), server (core only); additions:
+several-apps, no-ui.`, and `additions: none` when none was read. A review of code as it is names the path instead:
 `source: src/orders/, as it is`. Name `storeAccess` when it is `"closed"`, any stack name that has no stack
 folder and any config value whose key is absent, with its default.
 

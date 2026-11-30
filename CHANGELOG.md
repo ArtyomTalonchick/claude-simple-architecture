@@ -112,19 +112,37 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   of `references/model.md` with the card of the place, and what may import what is its two tables of imports.
   A new card, `references/core/unit.md`, names the parts of a unit's folder and holds the cases the laws do not
   settle: what the logic folder and its tasks folder hold, entry folders and their parts, who imports a Presenter,
-  the root level, the start file and what it imports, the entry of a unit with no UI, tests and the test
+  the root level, the start file and what it imports, tests and the test
   infrastructure, a second thing in a file and the file limit. About 650 words in place of 5,500; word budget of
-  the card: 650, which fills the group of the cards of places; no budget raised. The model is unchanged. No longer
-  in the rule text until the additions read by condition bring them back: the cases of several apps and the
-  shared package beyond the model's paragraph, an error class of the base, a store entry folder that picks an
-  implementation, a server store that imports the client of its own database, one schema per file, and the
-  advice on integration tests and on when to import by a relative path. Shared behaviour of the UI is no longer "a component, never
+  the card: 650, which fills the group of the cards of places; no budget raised. The model is unchanged. Moved to
+  the additions read by condition: the cases of several apps and the shared package beyond the model's
+  paragraph, the entry of a unit with no UI, an error class of the base, a store entry folder that picks an
+  implementation, a server store that imports the client of its own database, one schema per file. No longer in
+  the rule text: the advice on integration tests and on when to import by a relative path. Shared behaviour of the UI is no longer "a component, never
   shared logic": a function or stateful logic that two units use lies in the app's logic folder or in utils, by
   law 3. **A constants file in the app's tasks folder is now a violation**, as a types file there is: a constant
   the app's folders share is placed as a type, in the types folder. The skill, the reviewer, "The places of an
   app", "Closed store access" and two stack files point at the card or at the model in place of the removed
   files; the cards of utils and of the app's logic folder link to the card of lib. To update: move a constants
   file of the app's tasks folder to the types folder.
+- **The rules of rare cases are read by condition, as stacks are.** Six additions in
+  `references/additions/`, each a folder named as its condition with a file named as the card it adds to:
+  `no-ui/` (the app's `stack` names no UI stack: the entry of a unit and a route's handler, a middleware as a
+  task, a store over its own database or with several implementations, a start file per runtime),
+  `several-apps/` (the config has `apps` or `shared`: what the shared package holds, an import from another
+  app), `closed-store-access/` (`storeAccess` is `"closed"`), `schemas/` (the change holds a schema),
+  `translation-texts/` (the change reads a text from translation resources by a key) and `ui-kit-state/` (the
+  change holds a ui-kit file that keeps data longer than one call). An addition never overrides the model. The
+  core rule "Closed store access" is now the addition `closed-store-access/store.md`, with the same checks; the
+  cards of a unit, of the ui-kit and of lib no longer hold the cases of an app with no UI, of a library's state
+  and of the shared package. `SKILL.md` and the `architecture-reviewer` agent list the additions with their
+  conditions, the reviewer decides every condition before it reads any addition, and the first line of its
+  report names the additions read — `additions: schemas`, or `additions: none`. The React stack says it is a UI
+  stack. Word budgets, all inside the group of the additions (3,400): 1,150 for closed store access, 225, 200 and
+  400 for the three files of an app with no UI, 375 for several apps, 375 for schemas, 250 each for translation
+  texts and a library's state; `core/README.md` 300→200, now inside its group. No total raised. Two eval cases,
+  `sign-up-help-panel-and-notices` and `counter-and-name-field`: three additions met with a violation each, and
+  no condition met. They are not in the baseline yet.
 
 ### Changed
 

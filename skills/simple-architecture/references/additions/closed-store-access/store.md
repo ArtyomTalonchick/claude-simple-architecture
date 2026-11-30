@@ -1,22 +1,17 @@
-## Closed store access
+## Store: closed store access
 
-**Rule.** With `storeAccess` set to `"closed"` in the config, make every store of a stores folder a folder of plain
-data behind named reads and writes, and reach it from outside that folder only through them. With `"direct"`, the
-default, this rule does not apply.
+**When.** `storeAccess` is `"closed"` in the config — with `apps`, in the app that holds the file. Under
+`"direct"`, the default, nothing here is checked or reported.
 
-**Why.** The rest of the app then depends on a small set of named functions and not on the store's shape: the
-shape, or the way the data is kept, changes inside one folder. A name says what is read or changed, and a search
-for a write finds every place that changes the data. It costs a folder of four files per store, so a project
-chooses it.
-
-**How to check.** Under `"direct"` nothing below is checked and nothing of it is reported. Under `"closed"`, for
-the stores it covers, it takes the place of what the other rules say of a store's own API, of a store file and of
-where the type of a store's data is declared; the rest of those rules holds — who may reach a store, where it
-lives, what it may import.
+**Adds.** To [Store](../../core/store.md): every store of a stores folder is a closed store
+([the model](../../model.md), law 2) — a folder of plain data behind named reads and writes, reached from outside
+only through them. For those stores this takes the place of what the cards say of a store's own API, of a store
+in one file and of where the type of a store's data is declared ([Type](../../core/type.md)); who may reach a
+store, where it lies and what it imports stay as they are.
 
 - Covered: every store of a level's stores folder and of the app's stores folder. Not covered, the same in both
-  modes: a store of the ui-kit ([The ui-kit](ui-kit.md)), a server store whose API reads and writes its own
-  database, and a store with several implementations in a store entry folder ([A unit](unit.md)).
+  modes: a store of the ui-kit ([a library's state](../ui-kit-state/ui-kit.md)), and a store over its own database
+  or with several implementations ([an app with no UI](../no-ui/store.md)).
 - Shape. A store is a folder in a stores folder, named as its store (`ordersStore/`), with four files:
   - the store file, named as the folder — the store object. Data only: an action or a method in it is a violation;
   - `reads` — everything that reads the store. One read is a getter `(state) => value`, pure and private to the
@@ -33,19 +28,20 @@ lives, what it may import.
     store object in them is a violation;
   - no type leaves the folder. The types of the data the store keeps are declared in the types file of the level
     for a store of a level, in the app's types folder for a store of the app's stores folder, and the store imports
-    them from there, a schema and its inferred type the same way ([the model](../model.md));
-    one declared in the store folder and used outside it is a violation. How the folder's own types — the shape of
-    its state — are declared and shared between its files is not judged;
+    them from there, a schema and its inferred type the same way; one declared in the store folder and used
+    outside it is a violation. How the folder's own types — the shape of its state — are declared and shared
+    between its files is not judged;
   - the names `reads`, `writes` and `index` are a default: not judged, only that every store of the project uses
     the same ones;
-  - a `reads` or `writes` file over `maxFileLines` is split into several files of the same kind, and `index`
-    re-exports all of them;
+  - `reads` and `writes` hold the store's own reads and writes, so several in one file are no second thing
+    ([A unit](../../core/unit.md)), a getter with its function and its subscription included. A file of them over
+    `maxFileLines` is split into several files of the same kind, and `index` re-exports all of them;
   - advice, not checked: the parts of one read — the getter, the read function, the read subscription, in this
     order — stand as one block with no empty line inside and one between blocks, under a comment that says what
     the data is where the name does not.
 - Access:
   - code outside the folder imports only from `index`: an import of the store file, of `reads` or of `writes` from
-    outside is a violation. A test may import the store file to set up and reset state ([A unit](unit.md));
+    outside is a violation. A test may import the store file to set up and reset state;
   - outside the folder, the store object's own API — reading its state, setting it, subscribing to it — is a
     violation;
   - a Presenter or other stateful logic calls read subscriptions and writes; a task or a plain function calls read
@@ -53,7 +49,7 @@ lives, what it may import.
     is a violation.
 - A write:
   - changes the data of its own store and nothing else: I/O, another store or a task in it is a violation. It is a
-    plain function, never a task; what makes a business action a task does not change ([Task](task.md));
+    plain function, never a task; what makes a business action a task does not change ([Task](../../core/task.md));
   - may compute over the store's data — keep a list ordered, replace or remove an item by id. That logic lives in
     the write, not in the store object;
   - ends with `InStore`, so a task and the write it calls share a verb: `addOrder` calls `addOrderInStore`.
@@ -61,9 +57,6 @@ lives, what it may import.
   - returns data of its own store, whole or picked by an argument. One that computes for one user is a violation:
     it is that unit's own logic, built from the store's reads;
   - a read function reads once, at the moment of the call; only a read subscription subscribes.
-- Exceptions to other rules, inside a store folder only: `reads` and `writes` each hold several functions, and a
-  read is a getter with its function and its subscription ([the model](../model.md), law 5); the folder
-  has many entries, all through `index`, and its store file is not its entry ([the model](../model.md), law 2).
 
 **Good.**
 
@@ -120,10 +113,3 @@ src/
         presenter       imports stores/cartStore/reads — from outside, only index
                         sets the state of the store object — the store's own API outside its folder
 ```
-
-**Stack notes.**
-
-- [zustand/closed-store-access.md](../stack/zustand/closed-store-access.md) — the store object, a read hook, a
-  read function and a write in Zustand.
-- [react/stateful-logic-and-functions.md](../stack/react/stateful-logic-and-functions.md) — a read subscription in
-  React is a hook.

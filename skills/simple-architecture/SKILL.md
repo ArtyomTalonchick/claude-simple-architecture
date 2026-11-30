@@ -5,8 +5,9 @@ description: Rules for code structure by Simple Architecture — layers, module 
 
 # Simple Architecture
 
-Rules for how code is split into layers and modules, in two parts: the **core**, which applies to every project and
-names no technology, and the **stacks**, one folder per technology, read only for the stacks a project declares.
+Rules for how code is split into layers and modules, in three parts: the **core**, for every project, naming no
+technology; the **additions**, each read when its condition holds; the **stacks**, one folder per technology, read
+when a project declares them.
 
 ## The principle
 
@@ -28,12 +29,22 @@ package; one such file is reviewed.
 
 1. [The model](references/model.md), then the core: [references/core/](references/core/README.md) and every file
    in it.
-2. The stacks the project declares, in the order it lists them: for each, `references/stack/<name>/README.md` and
-   every rule file in that folder. A stack rule file never overrides the core.
+2. The additions whose condition holds, checked before any is read — each a folder of `references/additions/`,
+   every file in it:
+   - `no-ui/` — the app's `stack` names no UI stack (a UI stack: `react`);
+   - `several-apps/` — the config has `apps` or `shared`;
+   - `closed-store-access/` — `storeAccess` is `"closed"`;
+   - `schemas/` — the change holds a schema;
+   - `translation-texts/` — the change reads a text from translation resources;
+   - `ui-kit-state/` — the change holds a ui-kit file that keeps data longer than one call, or a file that
+     imports one.
+3. The stacks the project declares, in the order it lists them: for each, `references/stack/<name>/README.md` and
+   every rule file in that folder.
 
-A file of an app lies in its root level or in one of its places, or is its start file or test infrastructure
-beside the root folder ([A unit](references/core/unit.md)). With `apps` in the config, read the core and then
-only the stacks of the app that holds the code; code in the shared package gets the core only.
+An addition and a stack rule never override the model. A file of an app lies in its root level or in one of its
+places, or is its start file or test infrastructure beside the root folder ([A unit](references/core/unit.md)).
+With `apps`, the conditions and the stacks are those of the app that holds the code; code in the shared package
+gets no stack.
 
 ## The config
 
@@ -69,21 +80,18 @@ Every key is optional; a missing key takes its default. The full file with the d
   outside its levels ([The places of an app](references/core/app-folders.md)): utils, the ui-kit, lib, and the
   app's types, logic, stores and tasks folders. Each is a folder relative to the project root that lies beside the
   root level — in the folder that holds `root`. Default: that folder with `utils`, `ui-kit`, `lib`, `types`,
-  `logic`, `stores` and `tasks`. They are not `folders.logic`, `folders.tasks` and `folders.stores`. The keys
-  `folders.lib` and `folders.uiKit` are gone, and `lib` no longer names the whole pure zone
-  ([references/config.md](references/config.md)).
+  `logic`, `stores` and `tasks`. They are not `folders.logic`, `folders.tasks` and `folders.stores`; the keys of
+  older versions: [references/config.md](references/config.md).
 - **`folders.logic`** — a level's logic folder ([A unit](references/core/unit.md)). Default `_logic`.
 - **`folders.tasks`** — the tasks folder inside the logic folder: the tasks only its unit calls. Default `_tasks`.
 - **`folders.stores`** — a level's stores folder. Default `_stores`.
 - **`folders.components`** — a level's folder for the child units that two or more of its units share. Default
   `_components`.
-- The same folder names are used on every level.
 - **`maxFileLines`** — the size in lines above which a file is a violation
   ([the model](references/model.md), law 5). Default `120`.
 - **`storeAccess`** — how the stores of the stores folders are reached. `"direct"`, the default: through the
-  store's own API, the rules as they are without the key. `"closed"`: a store is a folder of plain data behind
-  named reads and writes ([Closed store access](references/core/closed-store-access.md)); that rule and the stack
-  rules that carry it out apply only then.
+  store's own API. `"closed"`: a store is a folder of plain data behind named reads and writes
+  ([closed store access](references/additions/closed-store-access/store.md)).
 
 A repository with several apps — a client, a server and a package of code they share — declares them instead of
 `root`, `stack`, the keys of the places and `storeAccess`:
@@ -103,8 +111,8 @@ A repository with several apps — a client, a server and a package of code they
   root, places, stacks and `storeAccess`. The same top-level keys are then ignored; `folders` and `maxFileLines`
   apply to every app. Two apps never resolve one folder for the same place, so each `root` has a parent folder of
   its own ([references/config.md](references/config.md)).
-- **`shared`** — the shared package, relative to the project root: types and the runtime code two or more apps
-  use, imported by every app, importing no app ([the model](references/model.md)). Optional, no default, with or without `apps`.
+- **`shared`** — the folder of the shared package ([the model](references/model.md)), relative to the project
+  root. Optional, no default, with or without `apps`.
 
 The rules name a folder by its role and its default, for example "the logic folder (default `_logic/`)"; in a
 project, use the configured name.
@@ -116,9 +124,8 @@ above, and handle a wrong value — or a file that cannot be read — by [refere
 ## Reference files
 
 - [references/model.md](references/model.md) — the model.
-- [references/core/](references/core/README.md) — cards and core rules.
-- [references/config.md](references/config.md) — the places in the config, the keys of older versions and what
-  happens to a wrong value.
+- [references/core/](references/core/README.md) — the cards; `references/additions/` — the additions.
+- [references/config.md](references/config.md) — the places in the config, older keys and wrong values.
 - [references/stack/react/](references/stack/react/README.md) — React.
 - [references/stack/zustand/](references/stack/zustand/README.md) — Zustand.
 

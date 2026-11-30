@@ -1,6 +1,6 @@
 # React
 
-Stack rules for projects that declare `react`: how the core rules are carried out in React code. They never
+Stack rules for projects that declare `react`, a UI stack: how the core rules are carried out in React code. They never
 contradict the core. Each rule has its own file, named as the core rule it carries out.
 
 - [View and Presenter in React](view-presenter.md) — `MyComponent.tsx` and the `usePresenter` hook in the logic
