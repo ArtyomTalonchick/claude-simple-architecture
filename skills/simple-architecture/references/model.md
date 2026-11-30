@@ -5,7 +5,8 @@ here; a project's config sets the real ones.
 
 ## Kinds of code
 
-A kind says what a piece of code is, decided by the question below — never by a file's name or folder.
+A kind says what a piece of code is, decided by the question below — never by a file's name or folder. Ask
+top-down; the first yes decides.
 
 | Kind | The question that decides it |
 |---|---|
@@ -75,7 +76,7 @@ Folders inside the app's folders, utils and lib are named by subject (`dates/`),
 (`helpers/`).
 
 **The shared package** holds the types and code that two or more apps use. Every app imports it; it imports no
-app.
+app. Its code counts as the utils, types or lib of the app that imports it.
 
 ## Laws
 
@@ -85,7 +86,7 @@ and nothing else lies at a unit's root.
 **2. A folder that is a module has one entry.** From outside the folder, only the entry is imported:
 
 - a unit, and an entry folder — a logic file or a store with parts only it uses — the file named as the folder;
-- a closed store and a lib module — `index`.
+- a closed store — a store as a folder of named reads and writes — and a lib module — `index`.
 
 **3. Code lies at the lowest place that covers its users.** A unit's own code counts as one user, each child unit
 as one more, a test as none. Code with one user lies with that user. A unit, a store, a type or a constant with

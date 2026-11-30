@@ -51,8 +51,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   with the question that decides each, the places of an app — a unit and its parts, the app's folders, the base
   (`utils`, the ui-kit, `lib`) and the shared package — the five laws, and two tables of imports, by place and by
   kind, with a map of an app's folders and a diagram of the imports. It is the base the cards are derived from:
-  the skill and the reviewer do not read it yet, and the old rules stay until their cards replace them. Word
-  budget: 1,200.
+  the skill and the reviewer do not read it yet, and the old rules stay until their cards replace them. After
+  the owner's review it also says that the questions of the kinds are asked top-down and the first yes decides,
+  what a closed store is, and that code of the shared package counts as the utils, types or lib of the app that
+  imports it. Word budget: 1,250.
 
 ## [0.3.4] — 2026-11-27
 
