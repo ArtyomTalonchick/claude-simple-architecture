@@ -1,11 +1,10 @@
 ## Imports
 
 **Rule.** Import only along the structure — your own children through their entry, your own unit's logic folder,
-the shared folders and files of your level and of the levels above, the app's tasks folder, stores folder and types
-folder, the pure zone, the shared package — and from an entry folder only its entry. Imports go one way: levels →
-the app's tasks folder → the app's stores folder → the app's types folder → the pure zone, and View → Presenter →
-stateful logic and the UI side's plain functions → tasks → plain functions, with stores and generic I/O open only
-to the kinds listed below.
+the shared folders and files of your level and of the levels above, the places of the app outside its levels, the
+shared package — and from an entry folder only its entry. Imports go one way: between the places, as the table of
+places in [the model](../model.md) says, and View → Presenter → stateful logic and the UI side's plain functions →
+tasks → plain functions, with stores and generic I/O open only to the kinds listed below.
 
 **Why.** When imports follow the folders, the folders tell the truth: a unit can be changed inside without
 breaking anyone, moved or deleted with its folder, and every dependency is visible from where a file lies. A
@@ -25,11 +24,11 @@ sibling and branch are as in [Levels](levels.md).
     Presenter and a route's handler only from their own entry;
   - the types file, the constants file, the stores and the components-folder units (through their entry) of the
     own level and of any level above it;
-  - the app's tasks folder, from any level and from inside it; the app's stores folder, from any level and from the
-    app's tasks folder; the app's types folder, from any code of the app outside the pure zone;
-  - the pure zone of the own app, from anywhere in the app; a type of it from the module that exports it;
+  - a place of the own app outside its levels ([The places of an app](app-folders.md)): from any level, from
+    inside the place, and from another place only as the row of the importing place in the table of places
+    names it. A type of utils or the ui-kit comes from the file that exports it;
   - the shared package (`shared` in the config), from any app: types, and the runtime code two or more apps use —
-    plain functions on its types, constants, schemas, and what would lie in a pure zone, generic I/O included. An
+    plain functions on its types, constants, schemas, and what would lie in utils or lib, generic I/O included. An
     app that uses only the type inferred from a schema counts as its user;
   - packages from outside the project, from any kind of code.
 - A schema is imported as a type, by place and by kind, its file at a level's root as the types file
@@ -47,38 +46,39 @@ sibling and branch are as in [Levels](levels.md).
   - an import of a parent's or an ancestor's entry; what comes through props is set by
     [Presenter](presenter.md);
   - in a logic folder, an import of the own unit's entry, of a type too: the file that needs a type declares it;
-  - in the app's folders, an import from anywhere but the pure zone and the shared package, and besides them: in
-    the tasks folder, any of the three folders; in the stores folder, the types folder; in the types folder, that
-    folder — no level, and no task from a store;
-  - with `apps` in the config, an import from another app — its code, its pure zone, anything under its root; what
+  - in a place outside the levels, an import of a level, or of a place its row in the table of places does not
+    name: a task from a store, lib from the ui-kit, a type of the app from utils;
+  - with `apps` in the config, an import from another app — its code, its places, anything under its root; what
     two apps share goes to the shared package;
   - in the shared package, an import from any app; a store, a task, stateful logic or a component; code only one
-    app uses, with no type another app needs — a path schema only the server checks: it goes to that app;
-  - in the pure zone, an import from the app ([Pure zone](pure-zone.md)).
-- By kind, among the allowed targets, an import outside this list is a violation. Code of the pure zone counts as
-  its kind: a pure function as a plain function, pure stateful logic as stateful logic, a ui-kit component as a
-  component, its state as a store ([Pure zone](pure-zone.md)). Code of the shared package is checked as its kind
-  too ([One thing per file](one-thing-per-file.md), [Entry folders](entry-folders.md)) and counts here as the pure
-  zone of the app that imports it, so only a task calls its generic I/O. An error class of the pure zone — such as
-  the error generic I/O throws — is imported to throw it, or to tell the error apart by its class and answer with it:
+    app uses, with no type another app needs — a path schema only the server checks: it goes to that app.
+- By kind, among the allowed targets, an import outside this list is a violation. Code of the base — utils, the
+  ui-kit and lib — counts as its kind: a function of utils as a plain function, its stateful logic as stateful
+  logic, a ui-kit component as a component, its state as a store ([Utils](utils.md), [The ui-kit](ui-kit.md)).
+  Generic I/O — a request or a storage access with only what its caller passes in, no endpoint, key or data shape
+  of the app — lies in lib. Code of the shared package is checked as its kind too
+  ([One thing per file](one-thing-per-file.md), [Entry folders](entry-folders.md)) and counts here as the utils,
+  types or lib of the app that imports it, so only a task calls its generic I/O. An error class of the base — such
+  as the error generic I/O throws — is imported to throw it, or to tell the error apart by its class and answer
+  with it:
   - the file the app starts from → the root entry, the child units of the root level it wraps the entry in, the
-    tasks of the root unit's tasks folder it calls on start ([Levels](levels.md)), the pure zone, types, constants;
+    tasks of the root unit's tasks folder it calls on start ([Levels](levels.md)), the base, types, constants;
   - View → its own Presenter, child units, components from components folders and the ui-kit, types, constants;
   - the entry of a unit with no UI, its route handlers included → child units, tasks, plain functions, error
-    classes of the pure zone, types, constants;
-  - Presenter → stateful logic, tasks, stores, plain functions, error classes of the pure zone, types, constants;
+    classes of the base, types, constants;
+  - Presenter → stateful logic, tasks, stores, plain functions, error classes of the base, types, constants;
   - stateful logic → as a Presenter;
-  - task → tasks, stores, plain functions, generic I/O, error classes of the pure zone, types, constants — never
+  - task → tasks, stores, plain functions, generic I/O, error classes of the base, types, constants — never
     the UI framework, or a plain function that acts on the screen or imports from the UI framework
     ([Task](task.md));
-  - plain function → plain functions, stores, types, constants, and pure functions, error classes, types and
-    constants of the pure zone; one that only the UI side uses may also import tasks and the UI framework's API
+  - plain function → plain functions, stores, types, constants, and the functions, error classes, types and
+    constants of utils; one that only the UI side uses may also import tasks and the UI framework's API
     that is not stateful logic ([Plain function](plain-function.md));
   - store → plain functions that reach no store, directly or through other plain functions, types, constants, and
-    pure functions, types and constants of the pure zone. The entry of a store entry folder imports its parts; on a
+    the functions, types and constants of utils. The entry of a store entry folder imports its parts; on a
     server, a store may import the client of its own database;
-  - generic I/O → generic I/O, pure functions, error classes, types and constants of the pure zone. No kind but a
-    task and generic I/O imports it.
+  - generic I/O → generic I/O, and the functions, error classes, types and constants of utils. No kind but a task
+    and generic I/O imports it.
 - A type-only import is allowed for every kind from any allowed target, a child's View included: a Presenter may
   import the props type its child passes on, or a type that is part of it.
 - A test's imports are never a violation: it may import the code it tests, even one folder up from a tests folder,
@@ -93,7 +93,7 @@ sibling and branch are as in [Levels](levels.md).
 src/
   lib/
     http/
-      fetchJson
+      fetchJson         generic I/O
   types/
     order               imports nothing of the app
   stores/
@@ -109,7 +109,7 @@ src/
       _logic/
         presenter       imports _logic/orderFilters, tasks/cancelOrder, tasks/formatPrice, the row type from
                         OrderTable
-        orderFilters    imports _stores/filtersStore, types, lib/debounce/debounce
+        orderFilters    imports _stores/filtersStore, types, utils/debounce/debounce
         selectedCount   a plain function: imports stores/ordersStore and reads it
         _tasks/
           exportOrders/ the presenter imports exportOrders, its entry, and nothing else in it
@@ -143,7 +143,7 @@ client/src/             app "client"
         signIn          imports shared/src/isValidPassword and shared/src/http/fetchJson
 server/src/             app "server"
   orders/
-    orders              the entry: imports _logic/_tasks/createOrder, and lib/errors/NotFoundError to answer
+    orders              the entry: imports _logic/_tasks/createOrder, and utils/errors/NotFoundError to answer
                         "not found" when the task throws it
 shared/src/             the shared package
   order                 type Order
@@ -158,6 +158,9 @@ shared/src/             the shared package
 
 ```
 src/
+  utils/
+    dates/
+      formatDate        imports types/order — utils importing a type of the app
   types/
     order               imports stores/ordersStore — the types folder importing a store
   stores/

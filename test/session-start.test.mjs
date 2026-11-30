@@ -14,8 +14,8 @@ const hook = join(pluginRoot, 'hooks', 'session-start.mjs');
 const version = JSON.parse(readFileSync(join(pluginRoot, '.claude-plugin', 'plugin.json'), 'utf8')).version;
 
 // Runs the hook for a project with the given config text; null means no config file. `root` is the plugin root
-// the hook is told it runs from.
-function runHook(configText, root = pluginRoot) {
+// the hook is told it runs from; `folders` are folders the project has on disk.
+function runHook(configText, root = pluginRoot, folders = []) {
   const project = mkdtempSync(join(tmpdir(), 'sa-hook-'));
   try {
     if (configText !== null) {
@@ -23,6 +23,7 @@ function runHook(configText, root = pluginRoot) {
       mkdirSync(dir, { recursive: true });
       writeFileSync(join(dir, 'config.json'), configText);
     }
+    for (const folder of folders) mkdirSync(join(project, folder), { recursive: true });
     const result = spawnSync(process.execPath, [hook], {
       env: { ...process.env, CLAUDE_PROJECT_DIR: project, CLAUDE_PLUGIN_ROOT: root },
       input: '',
@@ -35,6 +36,18 @@ function runHook(configText, root = pluginRoot) {
   }
 }
 
+// The places of an app as the hook names them, each `<base>/<default name>` unless `over` gives its folder.
+function places(base, over = {}) {
+  const at = (key, name) => over[key] ?? (base ? `${base}/${name}` : name);
+  return (
+    `utils ${at('utils', 'utils')}/, the ui-kit ${at('uiKit', 'ui-kit')}/, lib ${at('lib', 'lib')}/, ` +
+    `the types folder ${at('types', 'types')}/, the logic folder ${at('logic', 'logic')}/, ` +
+    `the stores folder ${at('stores', 'stores')}/, the tasks folder ${at('tasks', 'tasks')}/`
+  );
+}
+const placesLine = (base, over) =>
+  `\nThe places of the app, beside the root level and outside every level: ${places(base, over)}.\n`;
+
 test('no config: the project does not follow it and is told how to opt in', () => {
   const out = runHook(null);
   assert.match(out, /does not follow it/);
@@ -46,36 +59,56 @@ test('empty config: every default', () => {
   const out = runHook('{}');
   assert.match(out, /This project follows Simple Architecture/);
   assert.match(out, /Stack: none - core rules only\./);
-  assert.match(out, /Root level: src\/\. Pure zone: src\/lib\/\. UI kit: src\/lib\/ui-kit\/\./);
+  assert.match(out, /^Root level: src\/App\/\.$/m);
+  assert.ok(out.includes(placesLine('src')), 'names the seven places beside the root level');
   assert.match(
     out,
     /On every level: the own unit's non-UI code in _logic\/ next to its entry - only the unit itself imports from it - and the tasks only it calls in _logic\/_tasks\/; its stores in _stores\/, never in _logic\/; its types and constants files at the level root; shared child units in _components\/\./
   );
-  assert.match(out, /The app's tasks folder: src\/tasks\/\. Its stores folder: src\/stores\/\. Its types folder: src\/types\/\./);
-  assert.match(out, /Tasks that two or more units call, and the stores those tasks reach, live in the app's tasks folder and stores folder, outside every level/);
-  assert.match(out, /The types those two folders and the units share live in the app's types folder, outside every level; any code of the app outside the pure zone may import it, and it imports only the pure zone and the shared package\./);
+  assert.match(out, /Tasks that two or more units call, and the stores those tasks reach, live in the app's tasks folder and stores folder; the types the places and the units share, in its types folder\./);
+  assert.match(out, /Utils and the ui-kit know nothing of the app - by import, by key or by meaning; lib holds the modules that hide an integration\. What each place imports is the table of places of the model \(references\/model\.md\); no place imports a level\./);
   assert.match(out, /File size limit: 120 lines; a longer file is a violation \(test files and generated files are not checked\)\./);
   assert.match(out, /^Store access: direct - a store is reached through the store's own API\.$/m);
-  assert.doesNotMatch(out, /problems|Unknown/);
+  assert.doesNotMatch(out, /problems|Unknown|Config error|[Pp]ure zone/);
 });
 
 test('full config: its values are used', () => {
   const out = runHook(
     JSON.stringify({
       stack: ['React', 'zustand', 'react'],
-      root: 'app',
-      folders: { lib: 'shared', uiKit: 'ui-kit', components: 'parts', tasks: 'actions', logic: 'own', stores: 'state' },
+      root: 'app/Root',
+      utils: 'app/pure',
+      uiKit: 'app/kit',
+      lib: 'app/outside',
+      types: 'app/model',
+      logic: 'app/domain',
+      stores: 'app/data',
+      tasks: 'app/actions',
+      folders: { components: 'parts', tasks: 'actions', logic: 'own', stores: 'state' },
       maxFileLines: 200,
     })
   );
   assert.match(out, /Stack: react, zustand\./);
-  assert.match(out, /Root level: app\/\. Pure zone: app\/shared\/\. UI kit: app\/ui-kit\/\./);
+  assert.match(out, /^Root level: app\/Root\/\.$/m);
+  assert.ok(
+    out.includes(
+      placesLine('app', {
+        utils: 'app/pure',
+        uiKit: 'app/kit',
+        lib: 'app/outside',
+        types: 'app/model',
+        logic: 'app/domain',
+        stores: 'app/data',
+        tasks: 'app/actions',
+      })
+    )
+  );
   assert.match(
     out,
     /On every level: the own unit's non-UI code in own\/ next to its entry - only the unit itself imports from it - and the tasks only it calls in own\/actions\/; its stores in state\/, never in own\/; its types and constants files at the level root; shared child units in parts\/\./
   );
   assert.match(out, /File size limit: 200 lines; a longer file is a violation \(/);
-  assert.doesNotMatch(out, /problems|Unknown/);
+  assert.doesNotMatch(out, /problems|Unknown|Config error/);
 });
 
 test('unknown stack name: skipped, and the user is told', () => {
@@ -100,7 +133,7 @@ test('wrong types and unknown keys: defaults are used and each problem is named'
     JSON.stringify({ stack: 'react', root: 1, folders: { store: 'x', toString: 'y', tasks: 5 }, maxFileLines: 0, extra: true })
   );
   assert.match(out, /Stack: none - core rules only\./);
-  assert.match(out, /Root level: src\//);
+  assert.match(out, /Root level: src\/App\//);
   assert.match(out, /the tasks only it calls in _logic\/_tasks\//);
   assert.match(out, /File size limit: 120 lines; a longer file is a violation \(/);
   for (const problem of [
@@ -121,7 +154,7 @@ test('the removed keys folders.hooks and folders.helpers get the unknown-key not
   assert.ok(out.includes('"folders.hooks" is not a known key'), 'names folders.hooks');
   assert.ok(out.includes('"folders.helpers" is not a known key'), 'names folders.helpers');
   assert.match(out, /the own unit's non-UI code in own\/ next to its entry/);
-  assert.doesNotMatch(out, /use\/|utils\//);
+  assert.doesNotMatch(out, /use\//);
 });
 
 test('folders.stores: a custom name is used, and a value of the wrong type falls back to _stores', () => {
@@ -134,18 +167,40 @@ test('folders.stores: a custom name is used, and a value of the wrong type falls
   assert.ok(wrong.includes('"folders.stores" is not a folder name'), 'names folders.stores');
 });
 
-test('folders.uiKit: the default is lib/ui-kit, and a project keeps lib/components by setting it', () => {
-  const byDefault = runHook(JSON.stringify({ folders: { lib: 'lib' } }));
-  assert.match(byDefault, /UI kit: src\/lib\/ui-kit\/\./);
-  const kept = runHook(JSON.stringify({ folders: { uiKit: 'lib/components' } }));
-  assert.match(kept, /UI kit: src\/lib\/components\/\./);
-  assert.doesNotMatch(kept, /problems/);
+test('folders.lib and folders.uiKit: a config error that names the new keys, not a default and not an unknown key', () => {
+  const out = runHook(JSON.stringify({ root: 'src/App', folders: { lib: 'shared', uiKit: 'shared/ui', logic: 'own' } }));
+  assert.match(
+    out,
+    /^Config error: "folders\.lib" is a removed key: the pure zone is now three places beside the root level, each set by a key of its own - "utils", "uiKit" and "lib" - as a path relative to the project root\. How to move an old config: references\/config\.md of the rules\. Tell the user\.$/m
+  );
+  assert.match(
+    out,
+    /^Config error: "folders\.uiKit" is a removed key: the ui-kit is set by the key "uiKit", a path relative to the project root, and lies beside the root level, outside lib\. How to move an old config: references\/config\.md of the rules\. Tell the user\.$/m
+  );
+  assert.ok(out.includes(placesLine('src')), 'the old names are not used');
+  assert.match(out, /the own unit's non-UI code in own\/ next to its entry/);
+  assert.doesNotMatch(out, /is not a known key|shared\//);
 });
 
-test('folders.components does not rename the ui-kit', () => {
-  const out = runHook(JSON.stringify({ folders: { components: 'parts' } }));
-  assert.match(out, /UI kit: src\/lib\/ui-kit\/\./);
-  assert.match(out, /shared child units in parts\/\./);
+test('lib in its old meaning: a folder that holds a ui-kit is a config error that names uiKit and utils', () => {
+  const error =
+    /^Config error: "lib" is used in its old meaning: src\/lib\/ holds a ui-kit folder, as the pure zone did\. lib is now the place of the modules that hide an integration only: the ui-kit is set by the key "uiKit" and the code that knows nothing of the app by the key "utils", each a folder beside the root level, outside lib\. How to move an old config: references\/config\.md of the rules\. Tell the user\.$/m;
+  const config = JSON.stringify({ root: 'src/App', lib: 'src/lib' });
+  assert.match(runHook(config, pluginRoot, ['src/lib/ui-kit/Button']), error);
+  assert.match(runHook('{}', pluginRoot, ['src/lib/ui-kit']), error, 'the default lib folder is checked too');
+  assert.doesNotMatch(runHook(config, pluginRoot, ['src/lib/http', 'src/ui-kit/Button']), /Config error/);
+
+  const inRoot = runHook(JSON.stringify({ root: 'src/App', lib: 'src/App/lib' }), pluginRoot, ['src/App/lib/ui-kit']);
+  assert.match(inRoot, /^Config error: "lib" is used in its old meaning: src\/App\/lib\/ holds a ui-kit folder/m);
+  assert.ok(inRoot.includes('"lib" does not lie beside the root level, in src/, so it is ignored'));
+
+  const apps = runHook(
+    JSON.stringify({ apps: { client: { root: 'client/src/App', lib: 'client/src/base' }, server: { root: 'server/src/App' } } }),
+    pluginRoot,
+    ['client/src/base/ui-kit']
+  );
+  assert.match(apps, /^Config error: "apps\.client\.lib" is used in its old meaning: client\/src\/base\/ holds a ui-kit folder/m);
+  assert.doesNotMatch(apps, /apps\.server\.lib/);
 });
 
 test('a byte order mark at the start of the file is ignored', () => {
@@ -153,22 +208,24 @@ test('a byte order mark at the start of the file is ignored', () => {
   assert.match(out, /Stack: react\./);
 });
 
-test('several apps and a shared package: each app with its own root and stack', () => {
+test('several apps and a shared package: each app with its own root, stack and places', () => {
   const out = runHook(
     JSON.stringify({
-      apps: { client: { root: 'client/src', stack: ['React'] }, server: { root: 'server/src' } },
+      apps: { client: { root: 'client/src/App', stack: ['React'] }, server: { root: 'server/src/app' } },
       shared: 'shared/src',
     })
   );
-  assert.match(out, /an app never imports from another app/);
-  assert.match(out, /- client: root level client\/src\/; stack react; pure zone client\/src\/lib\//);
-  assert.match(out, /- server: root level server\/src\/; stack none - core rules only;/);
+  assert.match(out, /an app never imports from another app\. The places of an app lie beside its root level, outside every level:/);
+  assert.ok(out.includes(`- client: root level client/src/App/; stack react; places: ${places('client/src')}. Store access: direct`));
+  assert.ok(
+    out.includes(`- server: root level server/src/app/; stack none - core rules only; places: ${places('server/src')}. Store access: direct`)
+  );
   assert.match(
     out,
     /Shared package: shared\/src\/ - types and the runtime code two or more apps use; every app may import it, and it imports no app\./
   );
-  assert.match(out, /only the declared stacks of the app whose root, or pure zone, holds the code\./);
-  assert.doesNotMatch(out, /Root level: src|problems|Unknown/);
+  assert.match(out, /only the declared stacks of the app whose root level, or places, hold the code\./);
+  assert.doesNotMatch(out, /Root level: src|problems|Unknown|Config error/);
 });
 
 test('apps with mistakes: bad entries are skipped and named, top-level root and stack are ignored', () => {
@@ -176,12 +233,12 @@ test('apps with mistakes: bad entries are skipped and named, top-level root and 
     JSON.stringify({
       root: 'src',
       stack: ['react'],
-      apps: { web: { root: 'web', stack: ['vue'], extra: 1 }, broken: { stack: [] }, bad: { root: 'x', stack: 'react' } },
+      apps: { web: { root: 'web/App', stack: ['vue'], extra: 1 }, broken: { stack: [] }, bad: { root: 'x/App', stack: 'react' } },
       shared: 5,
     })
   );
-  assert.match(out, /- web: root level web\/; stack none - core rules only;/);
-  assert.match(out, /- bad: root level x\/;/);
+  assert.match(out, /- web: root level web\/App\/; stack none - core rules only;/);
+  assert.match(out, /- bad: root level x\/App\/;/);
   assert.match(out, /Unknown stack names, skipped \(no stack folder\): vue\./);
   for (const problem of [
     '"apps.broken" has no "root" folder name, so it is skipped',
@@ -197,16 +254,16 @@ test('apps with mistakes: bad entries are skipped and named, top-level root and 
 
 test('apps with no usable app: one app as before, with the top-level root and stack', () => {
   for (const apps of [{ broken: {} }, {}]) {
-    const out = runHook(JSON.stringify({ stack: ['react'], root: 'app', apps }));
+    const out = runHook(JSON.stringify({ stack: ['react'], root: 'app/Root', apps }));
     assert.match(out, /Stack: react\./);
-    assert.match(out, /Root level: app\//);
+    assert.match(out, /Root level: app\/Root\//);
     assert.ok(out.includes('"apps" has no usable app, so it is ignored and the project is one app'));
     assert.ok(!out.includes('is ignored because "apps" is set'), 'the top-level root and stack are used');
   }
 });
 
 test('the config problems heading covers a skipped app as well as an ignored key', () => {
-  const out = runHook(JSON.stringify({ apps: { web: { root: 'web' }, broken: {} }, maxFileLines: 'x' }));
+  const out = runHook(JSON.stringify({ apps: { web: { root: 'web/App' }, broken: {} }, maxFileLines: 'x' }));
   assert.ok(out.includes('Config problems (each value named here is not used: a key falls back to its default, an app is skipped)'));
   assert.ok(out.includes('"apps.broken" has no "root" folder name, so it is skipped'));
 });
@@ -232,145 +289,85 @@ test('a plugin root without a manifest: the version is unknown and the hook stil
   }
 });
 
-test('lib: an app sets its pure zone apart from its root, with the ui-kit inside it', () => {
-  const out = runHook(
-    JSON.stringify({
-      apps: {
-        client: { root: 'client/src/App', lib: 'client/src/lib', stack: ['react'] },
-        server: { root: 'server/src' },
-      },
-    })
+test('the places: by default beside the root level, in the folder that holds its folder', () => {
+  assert.ok(runHook(JSON.stringify({ root: 'app/Shell' })).includes(placesLine('app')));
+  assert.ok(runHook(JSON.stringify({ root: './client\\src/App/' })).includes(placesLine('client/src')));
+  // A root level directly in the project root has its places there.
+  const atTop = runHook(JSON.stringify({ root: 'App' }));
+  assert.ok(atTop.includes(placesLine('')));
+  for (const out of [atTop]) assert.doesNotMatch(out, /problems|Config error/);
+});
+
+test('the places: set by keys, at the top level and per app', () => {
+  const one = runHook(
+    JSON.stringify({ root: 'src/App', utils: './src\\pure/', uiKit: 'src/kit', lib: 'src/outside', logic: 'src\\domain/' })
+  );
+  assert.ok(one.includes(placesLine('src', { utils: 'src/pure', uiKit: 'src/kit', lib: 'src/outside', logic: 'src/domain' })));
+  assert.doesNotMatch(one, /problems|Config error/);
+
+  const apps = runHook(
+    JSON.stringify({ apps: { web: { root: 'web/src/App', tasks: 'web/src/actions', stores: 'web/src/state', uiKit: 'web/src/kit' } } })
   );
   assert.ok(
-    out.includes(
-      '- client: root level client/src/App/; stack react; pure zone client/src/lib/ (set by "lib": outside every level; the root level holds no pure zone); UI kit client/src/lib/ui-kit/.'
+    apps.includes(
+      `- web: root level web/src/App/; stack none - core rules only; places: ${places('web/src', {
+        tasks: 'web/src/actions',
+        stores: 'web/src/state',
+        uiKit: 'web/src/kit',
+      })}.`
     )
   );
-  assert.match(out, /- server: root level server\/src\/; stack none - core rules only; pure zone server\/src\/lib\/; UI kit server\/src\/lib\/ui-kit\/\./);
-  assert.doesNotMatch(out, /problems/);
+  assert.doesNotMatch(apps, /problems|Config error/);
 });
 
-test('lib: a single app sets it at the top level; the ui-kit follows it from folders.lib and folders.uiKit', () => {
-  const inLib = runHook(JSON.stringify({ root: 'src/App', lib: './src\\shared/', folders: { lib: 'base', uiKit: 'base/ui' } }));
-  assert.match(inLib, /Root level: src\/App\/\. Pure zone: src\/shared\/ \(set by "lib": outside every level; the root level holds no pure zone\)\. UI kit: src\/shared\/ui\/\./);
-  assert.doesNotMatch(inLib, /problems/);
-
-  const outside = runHook(JSON.stringify({ root: 'src/App', lib: 'src/lib', folders: { uiKit: 'ui-kit' } }));
-  assert.match(outside, /UI kit: src\/lib\/ui-kit\/\./);
-});
-
-test('lib absent, or set to the default place: nothing changes', () => {
-  for (const config of [{ root: 'app' }, { root: 'app', lib: 'app/lib' }]) {
-    const out = runHook(JSON.stringify(config));
-    assert.match(out, /Root level: app\/\. Pure zone: app\/lib\/\. UI kit: app\/lib\/ui-kit\/\./);
-    assert.doesNotMatch(out, /set by "lib"|problems/);
-  }
-});
-
-test('lib: an invalid value is ignored and named, and the pure zone stays under the root', () => {
+test('the places: a value that is no folder beside the root level is ignored and named, and the default is used', () => {
   const out = runHook(
     JSON.stringify({
       apps: {
-        a: { root: 'a/src', lib: 5 },
-        b: { root: 'b/src', lib: '/b/lib' },
-        c: { root: 'c/src', lib: '../lib' },
-        d: { root: 'd/src', lib: 'd/src/orders/lib' },
-        e: { root: 'e/src', lib: 'e' },
+        a: { root: 'a/src/App', utils: 5, uiKit: '/a/kit', lib: [], types: '', logic: '../logic', stores: 'a/src/../stores' },
+        b: { root: 'b/src/App', utils: 'b/src/App/utils', uiKit: 'b/src/App', lib: 'b/src', types: 'b/src/base/types' },
+        c: { root: 'c/src/App', logic: 'c/logic', stores: 'elsewhere/stores', tasks: 'c/src/App/OrdersPage/tasks' },
+        d: { root: 'd/src/App', utils: 'd/src/lib', stores: 'd/src/data', tasks: 'd/src/data', types: 'd/src/model' },
       },
       lib: 'lib',
-    })
-  );
-  for (const name of ['a', 'b', 'c', 'd', 'e']) {
-    assert.ok(out.includes(`- ${name}: root level ${name}/src/; stack none - core rules only; pure zone ${name}/src/lib/; UI kit`));
-  }
-  for (const problem of [
-    '"apps.a.lib" is not a folder name',
-    '"apps.b.lib" is not a folder path relative to the project root',
-    '"apps.c.lib" is not a folder path relative to the project root',
-    '"apps.d.lib" lies inside the root level, where the pure zone is set only by "folders.lib", so it is ignored',
-    '"apps.e.lib" holds the root level, so it is ignored',
-    '"lib" is ignored because "apps" is set',
-  ]) {
-    assert.ok(out.includes(problem), `names the problem: ${problem}`);
-  }
-  assert.doesNotMatch(out, /set by "lib"|is not a known key/);
-});
-
-test('tasks, stores and types: by default next to the pure zone, at the root level or next to lib', () => {
-  const atRoot = runHook(JSON.stringify({ root: 'app' }));
-  assert.match(atRoot, /The app's tasks folder: app\/tasks\/\. Its stores folder: app\/stores\/\. Its types folder: app\/types\/\./);
-
-  const nextToLib = runHook(JSON.stringify({ root: 'src/App', lib: 'src/lib' }));
-  assert.match(nextToLib, /The app's tasks folder: src\/tasks\/\. Its stores folder: src\/stores\/\. Its types folder: src\/types\/\./);
-
-  const libAtTop = runHook(JSON.stringify({ root: 'src', lib: 'lib' }));
-  assert.match(libAtTop, /The app's tasks folder: tasks\/\. Its stores folder: stores\/\. Its types folder: types\/\./);
-
-  const apps = runHook(
-    JSON.stringify({ apps: { client: { root: 'client/src/App', lib: 'client/src/lib' }, server: { root: 'server/src' } } })
-  );
-  assert.match(
-    apps,
-    /- client: .*UI kit client\/src\/lib\/ui-kit\/\. Tasks folder client\/src\/tasks\/, stores folder client\/src\/stores\/, types folder client\/src\/types\/\./
-  );
-  assert.match(apps, /- server: .*Tasks folder server\/src\/tasks\/, stores folder server\/src\/stores\/, types folder server\/src\/types\/\./);
-  for (const out of [atRoot, nextToLib, libAtTop, apps]) assert.doesNotMatch(out, /problems/);
-});
-
-test('tasks, stores and types: set by keys, at the top level and per app', () => {
-  const one = runHook(JSON.stringify({ root: 'src/App', tasks: './src\\actions/', stores: 'src/data', types: 'src\\model/' }));
-  assert.match(one, /The app's tasks folder: src\/actions\/\. Its stores folder: src\/data\/\. Its types folder: src\/model\/\./);
-  assert.doesNotMatch(one, /problems/);
-
-  const apps = runHook(
-    JSON.stringify({ apps: { web: { root: 'web/src', tasks: 'web/src/actions', stores: 'web/state', types: 'web/src/model' } } })
-  );
-  assert.match(apps, /- web: .*Tasks folder web\/src\/actions\/, stores folder web\/state\/, types folder web\/src\/model\/\./);
-  assert.doesNotMatch(apps, /problems/);
-});
-
-test('tasks, stores and types: an invalid value is ignored and named, and the default is used', () => {
-  const out = runHook(
-    JSON.stringify({
-      apps: {
-        a: { root: 'a/src', tasks: 5, stores: '/a/stores', types: [] },
-        b: { root: 'b/src', tasks: '../tasks', stores: 'b', types: 'b/src/../types' },
-        c: { root: 'c/src', tasks: 'c/src/lib/tasks', stores: 'c/src/orders/stores', types: 'c/src/lib/types' },
-        d: { root: 'd/src', tasks: 'd/src/_stores', stores: 'd/x', types: 'd/x' },
-        e: { root: 'e/src', tasks: 'e/x', stores: 'e/x', types: 'e/x' },
-      },
-      tasks: 'tasks',
-      types: 'types',
+      logic: 'logic',
     })
   );
   for (const name of ['a', 'b', 'c']) {
-    assert.ok(
-      out.includes(`Tasks folder ${name}/src/tasks/, stores folder ${name}/src/stores/, types folder ${name}/src/types/.`),
-      `defaults for ${name}`
-    );
+    assert.ok(out.includes(`- ${name}: root level ${name}/src/App/; stack none - core rules only; places: ${places(`${name}/src`)}.`), `defaults for ${name}`);
   }
-  assert.ok(out.includes('Tasks folder d/src/tasks/, stores folder d/x/, types folder d/src/types/.'));
-  assert.ok(out.includes('Tasks folder e/x/, stores folder e/src/stores/, types folder e/src/types/.'));
+  assert.ok(out.includes(`places: ${places('d/src', { stores: 'd/src/data', types: 'd/src/model' })}.`));
   for (const problem of [
+    '"apps.a.utils" is not a folder name',
+    '"apps.a.uiKit" is not a folder path relative to the project root',
+    '"apps.a.lib" is not a folder name',
     '"apps.a.types" is not a folder name',
-    '"apps.b.types" is not a folder path relative to the project root',
-    '"apps.c.types" lies inside the pure zone, so it is ignored',
-    '"apps.d.types" is the same folder as the stores folder, so it is ignored',
-    '"apps.e.types" is the same folder as the tasks folder, so it is ignored',
-    '"types" is ignored because "apps" is set',
-    '"apps.a.tasks" is not a folder name',
+    '"apps.a.logic" is not a folder path relative to the project root',
     '"apps.a.stores" is not a folder path relative to the project root',
-    '"apps.b.tasks" is not a folder path relative to the project root',
-    '"apps.b.stores" holds the root level, so it is ignored',
-    '"apps.c.tasks" lies inside the pure zone, so it is ignored',
-    '"apps.c.stores" lies inside the root level other than directly under it, so it is ignored',
-    '"apps.d.tasks" is the root level\'s stores folder, so it is ignored',
-    '"apps.e.stores" is the same folder as the tasks folder, so it is ignored',
-    '"tasks" is ignored because "apps" is set',
+    '"apps.b.utils" does not lie beside the root level, in b/src/, so it is ignored',
+    '"apps.b.uiKit" is the root level, so it is ignored',
+    '"apps.b.lib" does not lie beside the root level, in b/src/, so it is ignored',
+    '"apps.b.types" does not lie beside the root level, in b/src/, so it is ignored',
+    '"apps.c.logic" does not lie beside the root level, in c/src/, so it is ignored',
+    '"apps.c.stores" does not lie beside the root level, in c/src/, so it is ignored',
+    '"apps.c.tasks" does not lie beside the root level, in c/src/, so it is ignored',
+    '"apps.d.utils" is the folder of "apps.d.lib", so it is ignored',
+    '"apps.d.tasks" is the folder of "apps.d.stores", so it is ignored',
+    '"lib" is ignored because "apps" is set',
+    '"logic" is ignored because "apps" is set',
   ]) {
     assert.ok(out.includes(problem), `names the problem: ${problem}`);
   }
-  assert.doesNotMatch(out, /is not a known key/);
+  assert.doesNotMatch(out, /is not a known key|Config error/);
+
+  const top = runHook(JSON.stringify({ root: 'App', utils: 'src/utils' }));
+  assert.ok(top.includes('"utils" does not lie beside the root level, in the project root, so it is ignored'));
+});
+
+test('a place inside the root level is not a place: the old default pure zone gets no silent use', () => {
+  const out = runHook(JSON.stringify({ root: 'src', lib: 'src/lib' }));
+  assert.ok(out.includes('"lib" does not lie beside the root level, in the project root, so it is ignored'));
+  assert.ok(out.includes(placesLine('')));
 });
 
 test('storeAccess: "direct" by default and when set, "closed" when set, at the top level and per app', () => {
@@ -389,11 +386,10 @@ test('storeAccess: "direct" by default and when set, "closed" when set, at the t
   assert.doesNotMatch(one, /Store access: direct|problems/);
 
   const apps = runHook(
-    JSON.stringify({ apps: { client: { root: 'client/src', storeAccess: 'closed' }, server: { root: 'server/src' } } })
+    JSON.stringify({ apps: { client: { root: 'client/src/App', storeAccess: 'closed' }, server: { root: 'server/src/App' } } })
   );
-  assert.match(apps, /- client: .*types folder client\/src\/types\/\. Store access: closed - /);
-  assert.ok(apps.includes(`- client: `) && apps.includes(`types folder client/src/types/. ${closed}`));
-  assert.ok(apps.includes(`types folder server/src/types/. ${direct}`), 'an app without the key is direct');
+  assert.ok(apps.includes(`the tasks folder client/src/tasks/. ${closed}`));
+  assert.ok(apps.includes(`the tasks folder server/src/tasks/. ${direct}`), 'an app without the key is direct');
   assert.doesNotMatch(apps, /problems/);
 });
 
@@ -406,7 +402,7 @@ test('storeAccess: a value other than "direct" or "closed" is named and "direct"
   }
 
   const apps = runHook(
-    JSON.stringify({ storeAccess: 'closed', apps: { web: { root: 'web/src', storeAccess: 'shut' }, api: { root: 'api/src' } } })
+    JSON.stringify({ storeAccess: 'closed', apps: { web: { root: 'web/src/App', storeAccess: 'shut' }, api: { root: 'api/src/App' } } })
   );
   assert.match(apps, /- web: .*Store access: direct - /);
   assert.match(apps, /- api: .*Store access: direct - /);
@@ -425,56 +421,41 @@ test('storeAccess: with no usable app, the top-level value is used', () => {
   assert.ok(!out.includes('"storeAccess" is ignored because "apps" is set'));
 });
 
-test('apps with lib whose roots share a parent folder: a config error, and the apps are still used', () => {
+test('two apps that resolve one folder for the same place: a config error, and the apps are still used', () => {
   const out = runHook(
     JSON.stringify({
       apps: {
-        shop: { root: 'src/Shop', lib: 'src/shop-lib', stack: ['react'] },
-        admin: { root: './src/Admin/', lib: 'admin/lib', tasks: 'admin/jobs' },
-        docs: { root: 'src/Docs' },
+        shop: { root: 'src/Shop', stack: ['react'] },
+        admin: { root: './src/Admin/', utils: 'src/admin-utils', tasks: 'src/jobs' },
+        docs: { root: 'docs/src/App' },
       },
     })
   );
   assert.match(
     out,
-    /^Config error: the apps shop, admin each set "lib" and their root folders lie in one parent folder \(src\/\)\. Each app that sets "lib" needs a parent folder of its own\. Until that is fixed, a start file and test infrastructure in src\/ are files of no app and are not checked\. The apps are still used and their other files are checked as before\. Tell the user\.$/m
+    /^Config error: the apps shop, admin resolve one folder for the same place: the ui-kit src\/ui-kit\/, lib src\/lib\/, the types folder src\/types\/, the logic folder src\/logic\/, the stores folder src\/stores\/\. Each app needs a folder of its own for every place: give its root level a parent folder of its own, or set the keys of these places\. Until that is fixed, the files of these folders, and a start file and test infrastructure beside those root levels, are files of no app and are not checked\. The apps are still used and their other files are checked as before\. Tell the user\.$/m
   );
-  assert.match(out, /- shop: root level src\/Shop\/; stack react; pure zone src\/shop-lib\/ .*Tasks folder src\/tasks\//);
-  assert.match(out, /- admin: .*Tasks folder admin\/jobs\/, stores folder admin\/stores\/, types folder admin\/types\//);
-  assert.match(out, /- docs: root level src\/Docs\/; .*pure zone src\/Docs\/lib\/;/);
-  assert.doesNotMatch(out, /Config problems|docs each|, docs /);
+  assert.ok(out.includes(`- shop: root level src/Shop/; stack react; places: ${places('src')}.`));
+  assert.ok(out.includes(`places: ${places('src', { utils: 'src/admin-utils', tasks: 'src/jobs' })}.`));
+  assert.doesNotMatch(out, /Config problems|docs resolve|, docs /);
 });
 
-test('apps with lib whose roots share a parent folder: the folders they have in common are named too', () => {
-  const out = runHook(
-    JSON.stringify({
-      apps: {
-        shop: { root: 'src/Shop', lib: 'src/shop-lib' },
-        admin: { root: 'src/Admin', lib: 'src/admin-lib', types: 'src/admin-types' },
-      },
-    })
-  );
-  assert.match(
-    out,
-    /are files of no app and are not checked, and neither are the folders these apps have in common: src\/tasks\/, src\/stores\/\. The apps are still used/
-  );
-  assert.doesNotMatch(out, /in common: [^.]*types/);
-
-  const top = runHook(JSON.stringify({ apps: { web: { root: 'web', lib: 'web-lib' }, api: { root: 'api', lib: 'api-lib' } } }));
-  assert.match(top, /lie in one parent folder \(the project root\)\..* test infrastructure in the project root are files of no app/);
-  assert.match(top, /in common: tasks\/, stores\/, types\/\./);
-});
-
-test('apps with lib in separate parent folders, apps without lib and a single app: no config error', () => {
+test('apps whose places all differ: no config error, with one parent folder or with separate ones', () => {
+  const own = (name) => ({
+    root: `src/${name}`,
+    utils: `src/${name}-utils`,
+    uiKit: `src/${name}-ui-kit`,
+    lib: `src/${name}-lib`,
+    types: `src/${name}-types`,
+    logic: `src/${name}-logic`,
+    stores: `src/${name}-stores`,
+    tasks: `src/${name}-tasks`,
+  });
   for (const config of [
-    { apps: { web: { root: 'web/src/App', lib: 'web/src/lib' }, api: { root: 'api/src/App', lib: 'api/src/lib' } } },
-    { apps: { web: { root: 'src/Web' }, api: { root: 'src/Api' } } },
-    { apps: { web: { root: 'src/Web', lib: 'src/web-lib' }, api: { root: 'src/Api' } } },
-    // An ignored `lib`, and one at the default place, set no pure zone apart.
-    { apps: { web: { root: 'src/Web', lib: 'src/web-lib' }, api: { root: 'src/Api', lib: 'src/Api/lib' } } },
-    { apps: { web: { root: 'src/Web', lib: 'src/web-lib' }, api: { root: 'src/Api', lib: '../lib' } } },
-    { root: 'src/App', lib: 'src/lib' },
+    { apps: { web: { root: 'web/src/App' }, api: { root: 'api/src/App' } } },
+    { apps: { web: own('Web'), api: own('Api') } },
+    { root: 'src/App' },
   ]) {
-    assert.doesNotMatch(runHook(JSON.stringify(config)), /Config error/, JSON.stringify(config));
+    assert.doesNotMatch(runHook(JSON.stringify(config)), /Config error|problems/, JSON.stringify(config));
   }
 });

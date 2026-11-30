@@ -39,7 +39,7 @@ View's concern.
   included.
 - A `usePresenter.ts` that calls no hook and only returns its props or their fields (`name: show.name`) is a
   violation. One that returns a store's object (`() => ({ toaster })`) is not
-  ([Pure zone](../../core/pure-zone.md)).
+  ([The ui-kit](../../core/ui-kit.md)).
 - The props type is declared in `usePresenter.ts` and re-exported from the component file
   (`export type { ButtonProps, ButtonVariant } from './_logic/usePresenter'`, with the types that are part of it;
   one a logic file declares, from that file); a component without a Presenter declares it in its own file. One that
@@ -47,7 +47,7 @@ View's concern.
   with no props has no props type and takes no parameter.
 - A short handler that acts on the DOM — `event.preventDefault()`, `inputRef.current?.focus()` — may stay inline in
   `usePresenter.ts`.
-- The start file (`main.tsx`, beside `App/` in `src/` when the app sets `lib`: [Levels](../../core/levels.md))
+- The start file (`main.tsx`, beside `App/` in `src/`: [Levels](../../core/levels.md))
   renders `App` and may wrap it in `StrictMode` and the providers the app mounts around it; a component only
   `main.tsx` uses for that, such as `AppShell`, is a child unit of the root level next to `App`.
 

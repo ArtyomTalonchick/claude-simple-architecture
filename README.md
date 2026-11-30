@@ -67,7 +67,7 @@ does not follow Simple Architecture. Every key is optional, so `{}` is a valid c
 {
   "stack": ["react", "zustand"],
   "root": "src/App",
-  "lib": "src/lib",
+  "uiKit": "src/components",
   "maxFileLines": 150
 }
 ```

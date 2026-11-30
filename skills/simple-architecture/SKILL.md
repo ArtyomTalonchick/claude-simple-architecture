@@ -31,10 +31,9 @@ package; one such file is reviewed.
 2. The stacks the project declares, in the order it lists them: for each, `references/stack/<name>/README.md` and
    every rule file in that folder. A stack rule file never overrides the core.
 
-A file of an app lies in its root, its pure zone set by `lib`, its tasks folder, its stores folder or its types
-folder, or, when it sets `lib`, is its start file or test infrastructure beside the root folder
-([Levels](references/core/levels.md)). With `apps` in the config, read the core and then only the stacks of the
-app that holds the code; code in the shared package gets the core only.
+A file of an app lies in its root level or in one of its places, or is its start file or test infrastructure
+beside the root folder ([Levels](references/core/levels.md)). With `apps` in the config, read the core and then
+only the stacks of the app that holds the code; code in the shared package gets the core only.
 
 ## The config
 
@@ -43,10 +42,15 @@ Every key is optional; a missing key takes its default. The full file with the d
 ```json
 {
   "stack": [],
-  "root": "src",
+  "root": "src/App",
+  "utils": "src/utils",
+  "uiKit": "src/ui-kit",
+  "lib": "src/lib",
+  "types": "src/types",
+  "logic": "src/logic",
+  "stores": "src/stores",
+  "tasks": "src/tasks",
   "folders": {
-    "lib": "lib",
-    "uiKit": "lib/ui-kit",
     "components": "_components",
     "tasks": "_tasks",
     "logic": "_logic",
@@ -59,18 +63,15 @@ Every key is optional; a missing key takes its default. The full file with the d
 
 - **`stack`** — the stacks to read, in order, each named by its stack folder: `react` means
   `references/stack/react/`. Default `[]`: core rules only.
-- **`root`** — the folder of the app's root level, relative to the project root. Default `src`.
-- **`lib`** — the folder of the pure zone set apart from the root level, relative to the project root, for example
-  `"root": "src/App", "lib": "src/lib"`; the pure zone then lies outside every level. No default: without it, the
-  pure zone is `folders.lib` under `root`.
-- **`tasks`**, **`stores`**, **`types`** — the app's tasks folder, stores folder and types folder, relative to the
-  project root ([The app's folders](references/core/app-folders.md)); not `folders.tasks` and `folders.stores`.
-  Default: next to the pure zone — next to the folder `lib` names, or, without `lib`, `<root>/tasks`,
-  `<root>/stores` and `<root>/types`.
-- **`folders.lib`** — the pure zone, relative to `root`; when `lib` is set, `lib` takes its place. Default `lib`.
-- **`folders.uiKit`** — the ui-kit, relative to `root`: part of the pure zone, so its name does not follow
-  `folders.components`. Default `lib/ui-kit`; with `lib` set, it lies inside `lib` as inside `folders.lib`
-  (`<lib>/ui-kit`), and a ui-kit set outside `folders.lib` is taken as relative to `lib`.
+- **`root`** — the folder of the app's root level, relative to the project root. Default `src/App`: the places
+  lie beside it, so it is a folder of its own, never the source folder itself.
+- **`utils`**, **`uiKit`**, **`lib`**, **`types`**, **`logic`**, **`stores`**, **`tasks`** — the places of the app
+  outside its levels ([The places of an app](references/core/app-folders.md)): utils, the ui-kit, lib, and the
+  app's types, logic, stores and tasks folders. Each is a folder relative to the project root that lies beside the
+  root level — in the folder that holds `root`. Default: that folder with `utils`, `ui-kit`, `lib`, `types`,
+  `logic`, `stores` and `tasks`. They are not `folders.logic`, `folders.tasks` and `folders.stores`. The keys
+  `folders.lib` and `folders.uiKit` are gone, and `lib` no longer names the whole pure zone
+  ([references/config.md](references/config.md)).
 - **`folders.logic`** — a level's logic folder ([Levels](references/core/levels.md)). Default `_logic`.
 - **`folders.tasks`** — the tasks folder inside the logic folder: the tasks only its unit calls. Default `_tasks`.
 - **`folders.stores`** — a level's stores folder. Default `_stores`.
@@ -85,23 +86,23 @@ Every key is optional; a missing key takes its default. The full file with the d
   rules that carry it out apply only then.
 
 A repository with several apps — a client, a server and a package of code they share — declares them instead of
-`root`, `stack`, `lib`, `tasks`, `stores`, `types` and `storeAccess`:
+`root`, `stack`, the keys of the places and `storeAccess`:
 
 ```json
 {
   "apps": {
-    "client": { "root": "client/src/App", "lib": "client/src/lib", "stack": ["react", "zustand"] },
-    "server": { "root": "server/src", "stack": [] }
+    "client": { "root": "client/src/App", "stack": ["react", "zustand"] },
+    "server": { "root": "server/src/app", "tasks": "server/src/actions" }
   },
   "shared": "shared/src"
 }
 ```
 
-- **`apps`** — the apps, by name, each with a `root` (required), a `stack` (default `[]`) and an optional `lib`,
-  `tasks`, `stores`, `types` and `storeAccess`, read as the top-level keys are; each app is checked on its own, by
-  its own root, stacks and `storeAccess`. The same top-level keys are then ignored; `folders` and `maxFileLines`
-  apply to every app. Apps that set `lib` keep `root` in separate parent folders
-  ([references/config.md](references/config.md)).
+- **`apps`** — the apps, by name, each with a `root` (required), a `stack` (default `[]`) and, optional, the keys
+  of the places and `storeAccess`, read as the top-level keys are; each app is checked on its own, by its own
+  root, places, stacks and `storeAccess`. The same top-level keys are then ignored; `folders` and `maxFileLines`
+  apply to every app. Two apps never resolve one folder for the same place, so each `root` has a parent folder of
+  its own ([references/config.md](references/config.md)).
 - **`shared`** — the shared package, relative to the project root: types and the runtime code two or more apps
   use, imported by every app, importing no app ([Imports](references/core/imports.md)). Optional, no default, with or without `apps`.
 
@@ -116,7 +117,8 @@ above, and handle a wrong value — or a file that cannot be read — by [refere
 
 - [references/model.md](references/model.md) — the model.
 - [references/core/](references/core/README.md) — cards and core rules.
-- [references/config.md](references/config.md) — what happens to a wrong value in the config.
+- [references/config.md](references/config.md) — the places in the config, the keys of older versions and what
+  happens to a wrong value.
 - [references/stack/react/](references/stack/react/README.md) — React.
 - [references/stack/zustand/](references/stack/zustand/README.md) — Zustand.
 

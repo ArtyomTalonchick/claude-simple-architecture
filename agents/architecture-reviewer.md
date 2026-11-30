@@ -56,10 +56,9 @@ If none exists, report that the rules could not be found and stop. Never review 
 **The files to check.** Read `SKILL.md` and resolve every config value — with `apps`, each app's — by its section
 `## The config`, and a value that cannot be used by `references/config.md`. Say each such value in the report.
 A value takes its default only when its key is absent from the config you read — with `apps`, absent from that
-app. Then list the files of the diff that are files of an app, as `SKILL.md` says — a file of its tasks folder,
-stores folder or types folder is one — or lie in the shared package. A file `references/config.md` leaves with no
-app — beside the root folders of two apps that set `lib` in one parent folder — is not listed: name it under
-Warnings with that reason. No such file → say so at once and stop; read no rule file.
+app. Then list the files of the diff that are files of an app, as `SKILL.md` says — a file of one of its places
+is one — or lie in the shared package. A file `references/config.md` leaves with no app — in a folder two apps
+resolve for one place, or beside their root levels — is not listed: name it under Warnings with that reason. No such file → say so at once and stop; read no rule file.
 
 **The rules version.** Read `version` from `.claude-plugin/plugin.json` two levels above the rules folder (the
 plugin's root, which holds `skills/`). If the file or the field is missing, the version is unknown; say so.
@@ -77,13 +76,13 @@ Then read, in this order:
 2. The stacks of each app that holds a listed file, in the order the config lists them: each stack's `README.md`
    and every rule file in its folder. Read no other stack.
 
-A rule is a `## <name>` section with a **Rule.** paragraph; a card is one with a **Kind.** line, read with the
-model.
+A rule is a `## <name>` section with a **Rule.** paragraph; a card is one with a **Kind.** or **Place.** line,
+read with the model.
 
 ## 4. Check the change
 
-For each rule, follow its **How to check** steps on the diff; for a card, its **Kind.**, **Imports.** and
-**Cases.** lines. Look mainly at added and changed lines; read the surrounding file when a rule depends on where
+For each rule, follow its **How to check** steps on the diff; for a card, its **Kind.** or **Place.**,
+**Imports.** and **Cases.** lines. Look mainly at added and changed lines; read the surrounding file when a rule depends on where
 the file lives, what it imports or who uses it. Report only what a rule's **How to check**, a card or the model
 covers — not taste, not general code quality, not rules of your own. What a rule calls allowed, advice, "not
 checked" or "a judgement, not a check" is not a finding.
@@ -101,13 +100,13 @@ checked" or "a judgement, not a check" is not a finding.
   name the path and say so.
 - A runtime schema is placed and imported as a type with the same users, in a file of its own
   (`references/model.md`): never as a plain function, a constant or a judgement.
-- A store of the pure zone (`references/core/pure-zone.md`): a ui-kit component's Presenter that only returns it,
+- A store of the ui-kit (`references/core/ui-kit.md`): a ui-kit component's Presenter that only returns it,
   for a library component that subscribes to it, is no finding; a View that imports it is one.
 - On every run alike: a function's parameter or result type imported from its file is no finding, nor is a
   constant a schema or a function uses in its own code, imported from its file; a type in a types file counts only
   users outside it (`references/core/type.md`); a start file beside the root folder is checked as
   one, test infrastructure only by its place (`references/core/levels.md`); generic text fixed in a ui-kit
-  component is no finding (`references/core/pure-zone.md`); a function declared inside a body that closes over a
+  component is no finding (`references/core/ui-kit.md`); a function declared inside a body that closes over a
   parameter or local of the call and is used only in that call is no finding, one that closes over none is a
   second thing (`references/core/one-thing-per-file.md`).
 - A route's handler is the entry of a unit with no UI or a part of it (`references/core/levels.md`), never a
@@ -165,7 +164,7 @@ No findings: the change follows every rule checked (<N> rules).
 Warnings:
 - src/orders/OrderForm/OrderForm.tsx — <Rule name>: <what the signal says>
 - src/tasks/priceOrder.ts — <Rule name>: one user today; src/cart/Cart.tsx (unit cart) comes later in this task.
-- src/main.ts — not checked, a file of no app: the apps shop and admin both set `lib` with roots in src/.
+- src/main.ts — not checked, a file of no app: the apps shop and admin resolve one folder for a place in src/.
 - Exception for schemas not applied: docs/architecture-exceptions.md, named in the context, is not on disk.
 - A newer version of the plugin is installed (0.2.0); this session uses 0.1.1. Restart the session to load the new rules.
 ```

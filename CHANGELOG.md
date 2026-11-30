@@ -78,6 +78,42 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `architecture-reviewer` agent; a plain function "that a task calls" is now one "that a task imports". No word
   budget raised.
 
+### Changed
+
+- **Breaking: the pure zone is split into three places, and every place of an app lies beside its root level.**
+  The one folder `lib/` for everything that knows nothing of the app is replaced by `utils` (functions and
+  stateful logic that know neither the app nor the world outside), the ui-kit (generic UI: components, the theme,
+  toasts) and `lib` (the modules that hide an integration with the world outside). With the app's types folder,
+  logic folder, stores folder and tasks folder they are the seven places of an app outside its levels: each lies
+  in the folder that holds the root level's folder, never inside a level, and what each imports is stated once, as
+  the table of places in `references/model.md`. The core rule "Pure zone" is replaced by the cards
+  `references/core/utils.md` and `references/core/ui-kit.md` (word budgets 450 and 650, in the group of the cards
+  of places); "The app's folders" is now "The places of an app", and "Imports" points at the table in place of
+  its one line. The ui-kit imports utils only — a value from outside reaches a component as a prop — and its
+  theme and toasts lie in it. The rules of the logic folder and of lib modules come with their own cards; until
+  then a plain function on the app's data in the app's tasks folder is no finding, and generic I/O lies in lib.
+- **Breaking: the config.** New keys `utils`, `uiKit`, `lib` and `logic`, next to `tasks`, `stores` and
+  `types`, at the top level and in each app of `apps`: each a folder relative to the project root, beside the
+  root level, by default named `utils`, `ui-kit`, `lib`, `logic`, `tasks`, `stores` and `types`. The default of
+  `root` is now `src/App`, not `src`. Two apps that resolve one folder for the same place are a config error; it
+  replaces the error for apps that set `lib` with roots in one parent folder. The session-start hook names the
+  seven places of each app. How to move a config of 0.3.4:
+  - `folders.lib` and `folders.uiKit` are removed, and each is reported as a config error that names the new
+    keys. Delete them, and set `utils`, `uiKit` and `lib` only where a folder is not at its default.
+  - `lib` no longer names the whole pure zone. Move the ui-kit out of it to `<parent of root>/ui-kit` (or the
+    folder `uiKit` names), with the theme and the toasts; move the functions and stateful logic that know nothing
+    of the app to `<parent of root>/utils`; leave in `lib` only the code that reaches the world outside — requests,
+    storage, the platform's API. A `lib` folder that still holds a `ui-kit` folder is reported as a config error.
+  - A pure zone inside the root level (`<root>/lib`, the old default) is gone: move it beside the root level as
+    above. A key of a place that names a folder anywhere else is ignored and named.
+  - A project whose root level is the source folder itself (`"root": "src"`, or no `root`) moves its root unit —
+    the entry, `_logic/`, `_stores/`, `_components/`, the child units — into a folder of its own, `src/App`, and
+    sets `root` to it or drops the key; the start file and the test infrastructure stay in `src/`, beside it.
+  - The app's `tasks`, `stores` and `types` folders, when they lay under the root level (`<root>/tasks`), move
+    beside it too.
+  - With `apps`, give each app's root level a parent folder of its own (`client/src/App`, `server/src/app`), or
+    set every place of each app apart.
+
 ## [0.3.4] — 2026-11-27
 
 ### Added

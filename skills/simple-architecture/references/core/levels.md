@@ -21,8 +21,8 @@ unit's code says what that unit does, and whether a file may import from it is a
   what it leaves to a task: [Task](task.md).
 - The logic folder, the stores folder, the components folder, the types file and the constants file, and the files
   in them, belong to the level that holds them. A unit folder in the components folder is a level of its own.
-  Entry folders ([Entry folders](entry-folders.md)) and the app's three folders
-  ([The app's folders](app-folders.md)) are not levels.
+  Entry folders ([Entry folders](entry-folders.md)) and the places of the app outside its levels
+  ([The places of an app](app-folders.md)) are not levels.
 - The parent of a level is the nearest level above it; levels with the same parent are siblings; a level's subtree
   is a branch.
 - The parts, each optional:
@@ -39,24 +39,25 @@ unit's code says what that unit does, and whether a file may import from it is a
   - child units: unit folders used only by this level, with the same shape.
 - Any other file or folder at a level root is a violation: a folder of stateful logic, functions or tasks (such as
   `hooks/`) or a file of non-UI code goes to the logic folder, a store to the stores folder, a unit next to the entry
-  or to the components folder. Tests, the test infrastructure, the pure zone ([Pure zone](pure-zone.md)) and the
-  app's three folders are not part of the shape.
+  or to the components folder — a folder named as a place of the app too (`lib/`, `utils/`): the places lie only
+  beside the root level ([The places of an app](app-folders.md)). Tests and the test infrastructure are not part
+  of the shape.
 - Who may import a file of the logic folder: [Imports](imports.md).
 - A types file or a constants file in the logic folder, outside an entry folder, is a violation: it lies at the
   level root. A store in the logic folder or its tasks folder is a violation, even with one user: it goes to the
   stores folder of the same level.
-- An empty logic, tasks, stores or components folder or app's tasks, stores or types folder is a violation.
+- An empty logic, tasks, stores or components folder, or an empty place of the app, is a violation.
 - A child unit needs no prefix of its parent's name.
 - The root level is not named after its entry. Its root holds the entry, the file that builds the app (`App`,
-  `createApp`), and the file the app starts from (`main`, `index`), which runs the entry and may wrap it in what the
-  app mounts around it — a theme, a data cache, a stricter checking mode for development. On start it may call a
-  task of the root unit's tasks folder: a check or a setup the app needs before it runs. An app that runs in more
-  than one runtime — a server started locally and as a cloud function — has one start file per runtime (`index`,
-  `function`), each running the same entry; a second start file for one runtime is a violation. A unit that only the
-  start files use to wrap the entry is a child unit of the root level, next to the entry.
+  `createApp`). The file the app starts from (`main`, `index`) lies in the folder that holds `root`, beside the
+  root folder and the places (`src/main` next to `src/App/` and `src/lib/`), never at the root level's root; it
+  runs the entry and may wrap it in what the app mounts around it — a theme, a data cache, a stricter checking
+  mode for development. On start it
+  may call a task of the root unit's tasks folder: a check or a setup the app needs before it runs. An app that
+  runs in more than one runtime — a server started locally and as a cloud function — has one start file per
+  runtime (`index`, `function`), each running the same entry; a second start file for one runtime is a violation.
+  A unit that only the start files use to wrap the entry is a child unit of the root level, next to the entry.
   The root level has no other exception: the rest of its unit's code follows the shape.
-- When the app sets `lib`, the start files lie in the folder that holds `root`, beside the root folder (`src/main`
-  next to `src/App/` and `src/lib/`), not at the root level's root, and are checked as start files all the same.
 - A test lives next to the code it tests — a test file beside it, or a tests folder in the folder that holds it, by
   the project's convention — and is not a unit, a level or a folder of the shape. Only where it lives is checked:
   its imports are not ([Imports](imports.md)), and it is not a user ([Placement by users](placement.md)).
@@ -97,37 +98,30 @@ The root levels of an app with a UI and of a server that runs in two runtimes:
 ```
 src/
   main                  starts the app: runs App, wrapped in AppShell and a stricter checking mode
-  App                   the root unit's entry: builds the app
-  AppShell/             the theme and a data cache around App; its only user is main — a child unit of the root
-    AppShell
+  test/                 the test runner's setup file and fixtures the tests of two units share
+  lib/
+  App/
+    App                 the root unit's entry: builds the app
+    AppShell/           the theme and a data cache around App; its only user is main — a child unit of the root
+      AppShell
 ```
 
 ```
 src/
   index                 starts the app locally: awaits checkConfig, exits when it fails, serves createApp
   function              starts it as a cloud function: wraps createApp — one start file per runtime
-  createApp             the root unit's entry: builds the app with its route modules
-  _logic/
-    _tasks/
-      checkConfig       a task: the check index awaits on start
-  orders/
-    orders              the entry: builds the routes of /orders
+  app/
+    createApp           the root unit's entry: builds the app with its route modules
     _logic/
       _tasks/
-        requireUser     a middleware only these routes use — a task
-    items/              the routes of /orders/:id/items — a child unit
-      items
-```
-
-With `lib` set to `src/lib` and `root` to `src/App`:
-
-```
-src/
-  main                  the start file, beside the root folder
-  test/                 the test runner's setup file and fixtures the tests of two units share
-  App/
-    App
-  lib/
+        checkConfig     a task: the check index awaits on start
+    orders/
+      orders            the entry: builds the routes of /orders
+      _logic/
+        _tasks/
+          requireUser   a middleware only these routes use — a task
+      items/            the routes of /orders/:id/items — a child unit
+        items
 ```
 
 **Bad.**
@@ -148,15 +142,9 @@ OrdersPage/
 src/
   main                  starts the app in the browser
   start                 starts it in the browser too — a second start file for one runtime
-  App
-```
-
-With `lib` set to `src/lib` and `root` to `src/App`:
-
-```
-src/
   App/
     main                at the root level's root — it lies in src/, beside App/
+    lib/                a place inside the root level — it lies in src/, beside App/
     _logic/
       presenter         imports a fixture from src/test/ — app code importing the test infrastructure
 ```

@@ -10,7 +10,7 @@ to it by calling it, and its name carries no `use`. The read hook and the read f
 reading is written once.
 
 **How to check.** Under `"direct"` nothing below is checked. Under `"closed"` it holds for the stores the core rule
-covers and takes the place of [A Zustand store](stateful-logic-and-functions.md) for them; a store of the pure zone
+covers and takes the place of [A Zustand store](stateful-logic-and-functions.md) for them; a store of the ui-kit
 and the others the core rule leaves out follow that rule in both modes.
 
 - The store file holds `createStore<State>()(() => ({ … }))` with the state only. A store made with `create`, a

@@ -15,7 +15,7 @@ than needed looks shared, so every change to it needs a search for users that do
   A test is not a user: code used by one unit and its tests has one user.
 - A level's stores folder holds the own unit's stores and the stores its units share — UI state, or data the tasks
   of two of its units reach, such as a server cache — when no task of the app's tasks folder reaches them
-  ([The app's folders](app-folders.md)). Data two units need is a store, not shared stateful logic.
+  ([The places of an app](app-folders.md)). Data two units need is a store, not shared stateful logic.
 - A child unit or a file used by two or more siblings, or from outside its parent level, is a violation. It goes
   where its users are covered: a unit to the components folder of the lowest level that covers them, a store to its
   stores folder, a type or a constant to its types file or constants file; a task, a store a task of the app's tasks
@@ -28,7 +28,7 @@ than needed looks shared, so every change to it needs a search for users that do
 - A file of a logic folder used from outside its unit ([Imports](imports.md)) goes where its kind says: a task or a
   plain function on the app's data used by two or more units — a middleware two route units share included — to
   the app's tasks folder; code that knows nothing of
-  the app to the pure zone ([Pure zone](pure-zone.md)); a type or a constant to the types file or the constants file
+  the app to utils ([Utils](utils.md)); a type or a constant to the types file or the constants file
   of the lowest level that covers its users; behaviour of the UI to a component; a file whose only user is one child
   unit to that child's logic folder.
 - Behaviour of the UI that two units need — a plain function of the UI side included — is a component that holds it
@@ -40,8 +40,9 @@ than needed looks shared, so every change to it needs a search for users that do
   stateful logic or such an entry inside the tasks folder, is a violation. One that works on the app's data and is
   used by tasks of the app's tasks folder or by two or more units lies in the app's tasks folder, and a Presenter
   may import it.
-- A schema is placed as a type ([the model](../model.md)). The pure zone and the app's three
-  folders are not placed by this rule: their code stays there, however many users it has. Nor is what two apps
+- A schema is placed as a type ([the model](../model.md)). The places of the app
+  ([The places of an app](app-folders.md)) are not placed by this rule: their code stays there, however many
+  users it has. Nor is what two apps
   use: [Imports](imports.md) says what the shared package holds.
 
 **Good.**

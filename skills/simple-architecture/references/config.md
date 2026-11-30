@@ -1,16 +1,36 @@
-# Wrong values in the config
+# The places and wrong values in the config
 
-What happens to a value of `.claude/simple-architecture/config.json` that cannot be used. The keys and their
-defaults are in [SKILL.md](../SKILL.md), section "The config". At session start the hook does all of this and
-names each problem; read this file when its output is not in the context.
+The keys of the places in `.claude/simple-architecture/config.json`, and what happens to a value that cannot be
+used. Every key and its default is in [SKILL.md](../SKILL.md), section "The config". The session-start hook does
+all of this and names each problem; read this file when its output is not in the context.
 
-In every case below the user is told what was not used and why.
+In every case the user is told what was not used and why.
+
+## The places of an app
+
+`utils`, `uiKit`, `lib`, `types`, `logic`, `stores` and `tasks` — at the top level, and in each app of `apps` —
+each name the folder of one place, relative to the project root: utils, the ui-kit, lib, and the app's types,
+logic, stores and tasks folders. A place lies beside the root level: in the folder that holds the root level's
+folder, never inside a level. Its default is that folder with the key's name, `ui-kit` for `uiKit` — `src/utils`
+for the root `src/App`.
+
+## Keys of older versions
+
+Each is a config error that names the new key; no default stands in for the old value.
+
+- `folders.lib` — the pure zone is now three places: set `utils`, `uiKit` and `lib`.
+- `folders.uiKit` — set `uiKit`: the ui-kit lies beside the root level, outside lib.
+- `lib` in its old meaning, the whole pure zone — the folder it names, or its default, holds a `ui-kit` folder:
+  the ui-kit moves to the folder of `uiKit`, the code that knows nothing of the app to the folder of `utils`.
+
+A root level that is the source folder itself (`"root": "src"`, the old default) moves its root unit into a
+folder of its own, by default `src/App`: the places lie beside it.
 
 ## A file that cannot be read
 
-- No file: the project does not follow Simple Architecture.
-- A file that is not valid JSON, or whose top level is not an object (an array, a string, `null`): the config
-  cannot be read. Tell the user, and do not apply or judge code by the rules until it is fixed.
+- No file: the project does not follow the rules.
+- A file that is not valid JSON, or whose top level is not an object: the config cannot be read. Tell the user,
+  and do not apply or judge code by the rules until it is fixed.
 
 ## Unknown keys
 
@@ -21,8 +41,8 @@ A key the config does not know — at the top level, in `folders` or in an app o
 A value of the wrong type is ignored and its default is used:
 
 - `stack` (and an app's `stack`) that is not a list of non-empty names → `[]`.
-- `root`, `shared`, a key of `folders`, `lib`, `tasks`, `stores` or `types` that is not a non-empty folder name →
-  its default (`shared`, `lib`: none).
+- `root`, `shared`, a key of `folders` or the key of a place that is not a non-empty folder name → its default
+  (`shared`: none).
 - `folders` that is not an object → every folder name keeps its default.
 - `maxFileLines` that is not a positive whole number → `120`.
 - `storeAccess` (and an app's `storeAccess`) that is not `"direct"` or `"closed"`, written exactly so →
@@ -34,46 +54,31 @@ empty and `.` parts are dropped.
 ## Unknown stack names
 
 A name in `stack` with no stack folder in `references/stack/` is skipped; the other stacks are still read. Tell the
-user the name has no stack folder, and name the stacks that exist.
+user, and name the stacks that exist.
 
 ## Ignored paths
 
-`lib` is ignored, and the pure zone stays `folders.lib` under `root`, when it is:
+The key of a place is ignored, and its default is used, when its value is:
 
 - absolute, or has a `..` part;
-- the root level or a folder that holds it;
-- inside the root level anywhere but `<root>/<folders.lib>`. That one place is the default, so it is used with no
-  problem to report.
+- the root level;
+- not a folder beside the root level — inside it, around it or elsewhere;
+- the folder of another place of the same app.
 
-With `lib` set, the start file and the test infrastructure beside the root folder are files of the app
-([SKILL.md](../SKILL.md)); with `lib` ignored, they lie at the root level's root, as without `lib`.
-
-`tasks`, `stores` or `types` is ignored, and its default is used, when it is:
-
-- absolute, or has a `..` part;
-- the root level or a folder that holds it;
-- inside the pure zone;
-- inside the root level, other than a folder directly under it;
-- the root level's stores folder (`<root>/<folders.stores>`);
-- for `stores`: the same folder as the app's tasks folder; for `types`: as its tasks folder or its stores folder.
-
-The same holds for an app's `lib`, `tasks`, `stores` and `types`, against that app's root.
+The same holds per app, against its own root.
 
 ## `apps` with no usable app
 
 - `apps` that is not an object is ignored.
 - An app that is not an object, or has no `root` folder name, is skipped. A wrong value in an app that has a
   `root` falls back as above; the app is still used.
-- With no usable app left — `apps` is empty, is not an object, or every app is skipped — `apps` is ignored and the
-  project is one app, read from the top-level `root`, `stack`, `lib`, `tasks`, `stores`, `types` and
-  `storeAccess` as without `apps`.
-- With at least one usable app, the top-level `root`, `stack`, `lib`, `tasks`, `stores`, `types` and
-  `storeAccess` are ignored, and the user is told each one that is set.
+- With no usable app left, `apps` is ignored and the project is one app, read from the top-level `root`, `stack`,
+  places and `storeAccess`.
+- With at least one usable app, those top-level keys are ignored, and the user is told each one that is set.
 
-## Apps with `lib` in one parent folder
+## Apps with one folder for the same place
 
-Two or more apps that each set `lib` — one that is used, not ignored — and whose `root` folders lie in the same
-parent folder are a config error: each such app needs a parent folder of its own. The apps are still used, and
-their other files are checked as before. Until it is fixed, a start file and test infrastructure in that shared
-folder are files of no app and are not checked; nor is a tasks folder, stores folder or types folder two of those
-apps have in common, as their defaults next to `lib` are when `lib` lies there too.
+Two or more apps that resolve one folder for the same place — as the defaults do when their root folders lie in
+one parent folder — are a config error. The apps are still used, their other files checked as before.
+Until it is fixed, the files of such a folder, and a start file and test infrastructure beside those root levels,
+are files of no app and are not checked.

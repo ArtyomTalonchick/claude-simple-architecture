@@ -15,7 +15,7 @@ where the type of a store's data is declared; the rest of those rules holds — 
 lives, what it may import.
 
 - Covered: every store of a level's stores folder and of the app's stores folder. Not covered, the same in both
-  modes: a store of the pure zone ([Pure zone](pure-zone.md)), a server store whose API reads and writes its own
+  modes: a store of the ui-kit ([The ui-kit](ui-kit.md)), a server store whose API reads and writes its own
   database, and a store with several implementations in a store entry folder ([Entry folders](entry-folders.md)).
 - Shape. A store is a folder in a stores folder, named as its store (`ordersStore/`), with four files:
   - the store file, named as the folder — the store object. Data only: an action or a method in it is a violation;
