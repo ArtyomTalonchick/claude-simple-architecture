@@ -84,7 +84,7 @@ Then read, in this order:
 
    Read no other addition.
 3. The stacks of each app that holds a listed file, in the order the config lists them: each stack's `README.md`
-   and every rule file in its folder. Read no other stack.
+   and the files it lists. Read no other stack.
 
 A rule is a `## <name>` section with a **Rule.** paragraph; a card is one with a **Kind.** or **Place.** line,
 read with the model; an addition is one with a **When.** line, read with the card its file is named as.
@@ -119,7 +119,7 @@ checked" or "a judgement, not a check" is not a finding.
 - A callback that reaches a task as an argument is no finding: only the task's imports and direct calls count
   (`references/core/task.md`).
 - Store access: resolve `storeAccess`, with `apps` that of the file's app. Under `"closed"`, check the stores
-  the addition covers by it and by the stack rule that carries it out. Under `"direct"`, or a value that fell
+  the addition covers by it and by the stack file that adds to it. Under `"direct"`, or a value that fell
   back to it, report nothing of the two: a store in one file, reached through its own API, is no finding.
 - A written exception the project or the caller gives is not a finding for what it names; one that names a kind of
   code — schemas — covers every file of that kind. One the caller gives is applied as given. A project's

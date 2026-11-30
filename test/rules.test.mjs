@@ -1,8 +1,9 @@
 // Keeps the rules short and in the formats of docs/rule-format.md. Every budgeted file stays within its word
 // budget from test/word-budgets.json, and the budgets of the new layout stay within its two totals. Every file of
 // references/core/ but the README is a card, or a rule while the budgets list it under "old"; every file of
-// references/stack/<tech>/ but the README is a rule; every file of references/additions/<condition>/ is an
-// addition.
+// references/additions/<condition>/ is an addition; every file of references/stack/<tech>/ but the README is a
+// stack file, written as an addition and named as the card it adds to — in a folder named as a condition, as the
+// addition it adds to.
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -221,6 +222,12 @@ function filesOnDisk() {
           .filter((d) => d.isDirectory())
           .flatMap((d) => md(`${dir}/${d.name}`))
       : [];
+  const subfolders = (dir) =>
+    existsSync(join(pluginRoot, dir))
+      ? readdirSync(join(pluginRoot, dir), { withFileTypes: true })
+          .filter((d) => d.isDirectory())
+          .map((d) => `${dir}/${d.name}`)
+      : [];
   return [
     'README.md',
     ...md('agents'),
@@ -228,16 +235,17 @@ function filesOnDisk() {
     ...md(references),
     ...md(`${references}/core`),
     ...folders(`${references}/stack`),
+    ...subfolders(`${references}/stack`).flatMap(folders),
     ...folders(`${references}/additions`),
   ];
 }
 
 const read = (file) => readFileSync(join(pluginRoot, file), 'utf8');
 
-// The format a file is held to: 'rule', 'card' or 'addition'; null for a file with no template.
+// The format a file is held to: 'rule', 'card', 'addition' or 'stack'; null for a file with no template.
 function formatOf(file) {
   if (file.endsWith('/README.md')) return null;
-  if (/\/references\/stack\/[^/]+\/[^/]+\.md$/.test(file)) return 'rule';
+  if (/\/references\/stack\/[^/]+\/([^/]+\/)?[^/]+\.md$/.test(file)) return 'stack';
   if (/\/references\/additions\/[^/]+\/[^/]+\.md$/.test(file)) return 'addition';
   if (/\/references\/core\/[^/]+\.md$/.test(file)) return file in oldBudgets ? 'rule' : 'card';
   return null;
@@ -511,3 +519,39 @@ for (const file of filesOnDisk().filter((f) => formatOf(f) === 'addition')) {
     assert.equal(formatOf(card), 'card', `${file} is not named as a card: ${card} is an old rule`);
   });
 }
+
+// What a stack file adds to: the card of its name, or — in a folder named as a condition — the addition.
+function stackTarget(file) {
+  const [, tech, condition, name] = file.match(/\/references\/stack\/([^/]+)\/(?:([^/]+)\/)?([^/]+\.md)$/);
+  return { tech, target: `${references}/${condition ? `additions/${condition}` : 'core'}/${name}` };
+}
+
+for (const file of filesOnDisk().filter((f) => formatOf(f) === 'stack')) {
+  test(`${file} follows the addition format and is named as what it adds to`, () => {
+    const text = read(file);
+    assert.deepEqual(additionProblems(text), [], `${file} breaks the addition template of docs/rule-format.md`);
+    const { tech, target } = stackTarget(file);
+    assert.ok(existsSync(join(pluginRoot, target)), `${file} is not named as what it adds to: there is no ${target}`);
+    assert.notEqual(formatOf(target), 'rule', `${file} is not named as a card: ${target} is an old rule`);
+    const stack = '`' + tech + '`';
+    assert.ok(sectionBlock(text, 'When').includes(stack), `${file}: its **When.** does not name the stack ${stack}`);
+    const link = target.slice(references.length + 1);
+    assert.ok(sectionBlock(text, 'Adds').includes(`/${link})`), `${file}: its **Adds.** has no link to ${link}`);
+    const listed = file.slice(`${references}/stack/${tech}/`.length);
+    assert.ok(
+      read(`${references}/stack/${tech}/README.md`).includes(`(${listed})`),
+      `${file} is not listed in the README of its stack`,
+    );
+  });
+}
+
+test('the model, the cards and the additions say "stateful logic", never "hook"', () => {
+  const texts = filesOnDisk().filter(
+    (f) => f === `${references}/model.md` || f.startsWith(`${references}/core/`) || formatOf(f) === 'addition',
+  );
+  assert.deepEqual(
+    texts.filter((file) => /hook/i.test(read(file))),
+    [],
+    'core texts that say "hook": the word belongs to a stack',
+  );
+});

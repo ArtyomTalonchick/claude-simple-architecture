@@ -16,12 +16,14 @@ Under `skills/simple-architecture/references/`:
   `plain-function.md`. Read on every run.
 - Additions: `additions/<condition>/<card>.md` — the folder named as the condition, the file as the card it adds
   to. Read only when the condition holds.
-- Stack rules: `stack/<tech>/<rule>.md`, named as the core rule or the card they carry out, next to the stack's
-  `README.md` with its list of rules. Read only when the project declares the stack.
+- Stack files: `stack/<tech>/<card>.md`, named as the card they add to, next to the stack's `README.md` with
+  its list of files. One that adds to an addition lies as the addition does:
+  `stack/<tech>/<condition>/<card>.md`. Read only when the project declares the stack — one in a folder named as
+  a condition, only when that addition is read too.
 - Core rules not yet replaced by a card: `core/<rule>.md`.
 
 A core text names no technology — no library, framework or tool. A text that needs such a name to make sense is a
-stack rule.
+stack file: the kind is "stateful logic" in the core and a "hook" only in a stack.
 
 ## Card template
 
@@ -90,10 +92,26 @@ the project's config, or a kind of file in the change. An addition adds to one c
 An addition may have a **Cases.** table after **Adds.**, as a card has. A condition that adds to two cards has two
 files in its folder.
 
+## Stack file
+
+A stack file says what a technology adds to one card: the names the card's cases have in that technology's code,
+and the cases only that technology has. It is written by the addition template, and:
+
+- its name is the card's — `stack/react/view.md` adds to `core/view.md`, and
+  `stack/zustand/closed-store-access/store.md` to `additions/closed-store-access/store.md`;
+- its heading is `## <Card>: <the technology>`;
+- its **When.** names the stack, in backticks as the config does — and the condition of the addition, when it
+  adds to one;
+- its **Adds.** links to the card or the addition it adds to;
+- it states nothing the card states. A case of the card is named again only to say what it is in that
+  technology's code.
+
+The stack's `README.md` lists every file of the stack, and says so when the stack is a UI stack.
+
 ## Rule template
 
-For a stack rule, and for a core rule until its card replaces it. Fill in every section; a section with nothing to
-say gets "None." — it is not removed.
+For a core rule until its card replaces it. Fill in every section; a section with nothing to say gets "None." —
+it is not removed.
 
 ````markdown
 ## <Rule name>
@@ -119,8 +137,7 @@ say gets "None." — it is not removed.
 <the same example, broken in the way the rule forbids>
 ```
 
-**Stack notes.** For a core rule: links to the stack files that refine it, or "None." For a stack rule: the core
-rule or the card it carries out.
+**Stack notes.** Links to the stack files that add to it, or "None."
 ````
 
 ## Writing a text
@@ -157,7 +174,7 @@ Every fix adds text, so the text is held short by two totals, a budget per file 
   | `kinds` — the seven cards of kinds, 400 each | 2,800 |
   | `places` — the cards of places | 2,800 |
   | `additions` | 3,400 |
-  | `stacks` — the stack rules and their READMEs | 3,500 |
+  | `stacks` — the stack files and their READMEs | 3,500 |
   | `reviewer` — the reviewer agent | 1,500 |
   | `skill` — `SKILL.md` | 800 |
   | `config` — `references/config.md` | 750 |
@@ -168,8 +185,9 @@ Every fix adds text, so the text is held short by two totals, a budget per file 
   there is checked as a rule, not as a card. The change that rewrites a file moves it to `files`, and the change
   that removes one removes its line.
 - **The test.** `node --test` fails when a file is over its budget or has none, when the groups are over a total,
-  when the files of a group are over the group, and when a card, an addition or a rule breaks its template. Words
-  are counted as `LC_ALL=C wc -w` counts them.
+  when the files of a group are over the group, when a card, an addition, a stack file or a rule breaks its
+  template, when a stack file is not named as what it adds to, and when a core text says "hook". Words are counted
+  as `LC_ALL=C wc -w` counts them.
 - **Raising a budget.** A change that takes a file over its budget shortens the file in the same change. A budget
   is raised only inside the two totals: within its group, or with words taken from another group in the same
   change. A total is never raised. The reason of a raised budget is written in
@@ -182,7 +200,7 @@ Every fix adds text, so the text is held short by two totals, a budget per file 
 ## How a rule is added
 
 1. **Ideas.** The ideas are discussed until each one is either a part of the rules (the model, a card, an addition
-   or a stack rule), a principle, or dropped.
+   or a stack file), a principle, or dropped.
 2. **Issue.** The agreed ideas go into a GitHub issue: what each text is about and where it goes. One issue may
    cover a set of related texts; the details are settled while they are written.
 3. **Text.** Each text is written by its template above, in the right file. Questions that come up while writing

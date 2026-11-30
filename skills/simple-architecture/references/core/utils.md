@@ -11,7 +11,7 @@ utils, and it has no row of its own.
 
 | Case | Answer |
 |---|---|
-| A folder inside it | named by its subject (`dates/`, `debounce/`, `errors/`); one named by the kind of code — `hooks/`, `helpers/`, `functions/`, `services/`, a tasks folder, a stores folder — is a violation: each piece goes to the folder of its subject |
+| A folder inside it | named by its subject (`dates/`, `debounce/`, `errors/`); one named by the kind of code — `helpers/`, `functions/`, `services/`, a tasks folder, a stores folder — is a violation: each piece goes to the folder of its subject |
 | An import from the app — a level, the start file, another place, the types folder too | a violation |
 | A dependency by key: a text or a service looked up by a name defined outside utils | a violation, as an import is |
 | Code that knows the app by meaning — named after or shaped by a domain entity — with no import of the app | a violation: app code, placed by its users ([the model](../model.md), law 3) |
@@ -44,7 +44,7 @@ src/
       formatDate          imports the Order type from types/ — utils importing the app
     orders/
       formatOrderNumber   no import, but it knows what an order number is — app code
-    hooks/                a folder named by the kind of code
+    helpers/              a folder named by the kind of code
       disclosure          belongs in utils/disclosure/
     http/
       fetchJson           a request — the world outside: it goes to lib

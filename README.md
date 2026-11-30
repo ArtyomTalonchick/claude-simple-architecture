@@ -49,8 +49,8 @@ skills/simple-architecture/
   references/config.md  what happens to a wrong value in the config
   references/core/      the cards, listed in its README.md
   references/additions/ one folder per condition
-  references/stack/     one folder per stack: react/, zustand/ — one file per rule, named as the core
-                        rule it carries out
+  references/stack/     one folder per stack: react/, zustand/ — each file named as the card it
+                        adds to
 ```
 
 Each stack folder stands on its own, so a stack can later move to a plugin of its own by moving its folder.

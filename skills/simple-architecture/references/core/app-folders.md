@@ -35,7 +35,7 @@ kind of code below the levels says by its name what it holds and what it may imp
   that file) or with users in units only (it belongs in a level's types file); a types file in the app's tasks
   folder. Types that stay with an API: [Type](type.md).
 - Folders inside the app's folders are optional and named by subject (`tasks/orders/`); a folder named by
-  the kind of code (`helpers/`, `utils/`, `hooks/`, a nested `tasks/`) is a violation. Entry folders there follow
+  the kind of code (`helpers/`, `utils/`, a nested `tasks/`) is a violation. Entry folders there follow
   [A unit](unit.md).
 - A constants file in the app's tasks folder is a violation, as a types file is: a constant these folders share
   is placed as a type, in the types folder.

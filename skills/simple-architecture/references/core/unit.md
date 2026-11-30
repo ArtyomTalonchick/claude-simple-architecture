@@ -13,7 +13,7 @@ file and child units, each optional.
 | The logic folder | the unit's own Presenter, stateful logic and plain functions; code another unit needs moves where law 3 says |
 | The tasks folder | the tasks only this unit calls, with the plain functions only they use; a function the Presenter or stateful logic also uses lies outside it |
 | A store, a types file or a constants file in the logic folder | a violation: a store lies in the stores folder, even with one user; the two files, at the unit's root |
-| Anything else at a unit's root — a logic file, `hooks/`, a folder named as a place (`lib/`) — or an empty folder of the shape | a violation |
+| Anything else at a unit's root — a logic file, a folder named by the kind of code (`helpers/`), a folder named as a place (`lib/`) — or an empty folder of the shape | a violation |
 | An entry folder | its entry, the parts, their own entry folders and tests — no other folder. Required at any size, but in a tasks folder, where parts may lie flat; the Presenter has none |
 | An entry folder with only its entry | a violation: it is a file |
 | A part with a user outside its entry's folder | a violation: it moves to the nearest folder that covers its users |

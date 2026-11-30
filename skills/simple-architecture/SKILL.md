@@ -39,9 +39,9 @@ package; one such file is reviewed.
    - `ui-kit-state/` — the change holds a ui-kit file that keeps data longer than one call, or a file that
      imports one.
 3. The stacks the project declares, in the order it lists them: for each, `references/stack/<name>/README.md` and
-   every rule file in that folder.
+   the files it lists.
 
-An addition and a stack rule never override the model. A file of an app lies in its root level or in one of its
+An addition and a stack file never override the model. A file of an app lies in its root level or in one of its
 places, or is its start file or test infrastructure beside the root folder ([A unit](references/core/unit.md)).
 With `apps`, the conditions and the stacks are those of the app that holds the code; code in the shared package
 gets no stack.

@@ -143,6 +143,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   texts and a library's state; `core/README.md` 300→200, now inside its group. No total raised. Two eval cases,
   `sign-up-help-panel-and-notices` and `counter-and-name-field`: three additions met with a violation each, and
   no condition met. They are not in the baseline yet.
+- **The React and Zustand stack files add to the cards.** Each is written as an addition and named as the card it
+  adds to: `stack/react/` holds `view.md`, `presenter.md`, `stateful-logic.md`, `task.md`, `type.md` and
+  `unit.md` in place of `view-presenter.md`, `stateful-logic-and-functions.md`, `tasks.md` and
+  `types-and-constants.md`; `stack/zustand/` holds `store.md` in place of `stateful-logic-and-functions.md`, and
+  `closed-store-access/store.md` — in a folder named as its addition, read only when that addition is — in place
+  of `closed-store-access.md`. A stack file says only what its technology adds — the names the card's cases have
+  in its code — so what a card or an addition already states is gone from the stacks, the flag that only repeats
+  the presence of a value, the translation texts and the state of a ui-kit library among them: about 3,300 words
+  in place of 4,870, inside the group of the stacks (3,500). The examples call the app's server through `lib`, and
+  a `use…` function that calls no hook is a task or a plain function by meaning, not by reaching the server. With
+  closed store access, the Zustand file no longer forbids a Presenter to call the read hook of an
+  `AbortController`: it is data of the store with its read and its write as any other. In the core the kind is
+  "stateful logic" only: `hooks/` as an example of a folder named by the kind of code moved from the cards to the
+  React stack. `SKILL.md` and the `architecture-reviewer` agent read the files a stack's README lists.
+  `docs/rule-format.md` describes a stack file, and `node --test` holds each to the addition template, to the
+  name of what it adds to and to its README, and the core to no "hook". No budget raised.
 
 ### Changed
 
