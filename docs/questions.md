@@ -1142,3 +1142,43 @@ length of a list and a field of an item picked by id are readings of the store's
 callers; a read that computes for one user — a page's title — stays a violation. A test's use of the store object
 is never a violation: it may read the whole state in an assertion. Written into the addition of closed store
 access, the card of a task and "Store: Zustand"; the reviewer agent names none of the three and is unchanged.
+
+## Q69. What did the rewrite as a model leave open of the follow-ups of 0.3.4?
+
+**Question.** The follow-ups of the 0.3.4 release (#96) were written against the rules of that version: six checks
+only a reviewer run can make, six gaps in the rules, four repeats and the place for the reason of a raised word
+budget. Which of them do the model, the cards and the additions already settle, and what is still to decide?
+
+**Context.** #96, read again after the rewrite of the rules as a model (#101) and the places of an app (#103).
+
+**Status.** answered
+
+**Answer.** One rule text changed; the rest was settled by the rewrite.
+
+- A Presenter or other stateful logic may call a read function of a closed store, in a handler and elsewhere: the
+  addition of closed store access names it as allowed. A read subscription in a task or a plain function, and
+  any call from a View, stay violations. A handler that reads the store to decide whether to call a task is
+  still a violation by the card of a task: the condition is the task's.
+- The gaps the rewrite settled. Two apps that resolve one folder for the same place — by roots in one parent
+  folder or by a key of a place — are a config error (`references/config.md`, the session-start hook). The places
+  lie only beside the root level, so the types folder and a level's types file no longer share a parent. A file of
+  the types folder may import another file of it: the row of types in the model's table of places. Inside a
+  place the table of kinds decides, so the imports inside a store's folder break nothing, and the addition states
+  the ones of a closed store itself. Where the type of a closed store's data is declared is no longer a line of
+  the card of a type with its exception elsewhere: the addition says which lines of the cards it takes the place
+  of.
+- The repeats. The flag that only repeats the presence of a value is in the card of a Presenter only. "Under
+  `"direct"` nothing is checked" is in the **When.** of the addition only; `SKILL.md` and the reviewer hold the
+  condition, not the statement. The condition of the app's types folder is in the model; the addition of schemas
+  now says a schema file lies there when a type with the same users does, and no longer states the condition. The
+  reviewer's lines "on every run alike" went to the cards; what it kept on a written exception names no kind of
+  code now — that a written exception that names schemas covers every schema file is a case of the addition of
+  schemas, and the reviewer keeps the general line, which is how a review applies an exception.
+- The six reviewer checks are cases of the eval suite: `nickname-and-comment-fields`,
+  `sign-in-client-and-server`, `welcome-banner`, `quantity-picker`, the pair `help-panel-one` and
+  `help-panel-two`, and `shop-and-admin-apps`. The read function in a Presenter got a case of its own,
+  `photo-grid-and-share-link`.
+- The reason of a raised word budget is written in `CHANGELOG.md`, in the line of the change;
+  `docs/rule-format.md` says so since #110.
+- Not changed: tables keep one case per line, so their lines stay longer than 115 characters; and the files that
+  sit at their budget stay there — a change to one of them shortens it first, as `docs/rule-format.md` asks.

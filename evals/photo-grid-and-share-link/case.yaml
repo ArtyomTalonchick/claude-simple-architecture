@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: photo-grid-and-share-link
+description: Two units over a store of the root level kept as a folder of named reads and writes — one subscribes to it, the other reads it once in a click handler.
+execution:
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep]
+context:
+  add_dirs: [fixture]

@@ -106,11 +106,11 @@ A repository with several apps declares them instead of `root`, `stack`, the key
 ```
 
 - **`apps`** — the apps, by name, each with a `root` (required) and, optional, a `stack`, the keys of the places
-  and `storeAccess`: each app is checked by its own values. `folders` and `maxFileLines` apply to every app. Each `root` has a parent folder of its own: two apps never resolve one
-  folder for the same place.
+  and `storeAccess`: each app is checked by its own values. `folders` and `maxFileLines` apply to every app.
+  Each `root` has a parent folder of its own: two apps never resolve one folder for the same place.
 - **`shared`** — the folder of the shared package, relative to the project root. No default; with or without
   `apps`.
 
-The rules name each folder by its default; in a project, use the configured name. Without the
-session-start hook's resolved values in the context (a subagent), read the config by the keys above. Older keys, a wrong value and a file that cannot be read:
-[references/config.md](references/config.md).
+The rules name each folder by its default; in a project, use the configured name. Without the session-start
+hook's resolved values in the context (a subagent), read the config by the keys above. Older keys, a wrong value
+and a file that cannot be read: [references/config.md](references/config.md).

@@ -353,6 +353,7 @@ cases that fail are listed with the baseline above. A case that fails is kept as
 | `window-width-and-trial-start` | lib modules | clean: the same tree with the Presenter taking the window's width through the module's `index` from its adapter, a task calling the module of the app's server, and each core free of its adapters. Not in a baseline yet |
 | `sign-up-help-panel-and-notices` | the additions a file of the change turns on, met: schemas, translation texts, a library's state in the ui-kit | 3 violations: a file with two schemas that each have a user of their own, a View that builds the key of a translated text from a value, a Presenter of the app that subscribes to the ui-kit's store of messages. A View with literal keys and a ready count, the ui-kit component that shows the store and the function that fills it are left alone, and the first line names the three additions. Not in a baseline yet |
 | `counter-and-name-field` | the additions, not met: no condition holds | clean: two units of one app with a UI over a function of utils; the first line says `additions: none`. Not in a baseline yet |
+| `photo-grid-and-share-link` | `storeAccess`: a read function called by a Presenter | clean under `"closed"`: two units over a store folder of the root level — one Presenter subscribes with a read hook, the other calls a read function once in a click handler and keeps the result in its own state. Not in a baseline yet |
 
 Each addition is read by a condition, and has a case with it met and one with it not met:
 
@@ -360,7 +361,7 @@ Each addition is read by a condition, and has a case with it met and one with it
 | --- | --- | --- |
 | an app with no UI | `orders-and-notes-server`, `tickets-server` | `counter-and-name-field` |
 | several apps and the shared package | `polls-client-and-server`, `sign-in-client-and-server` | `counter-and-name-field` |
-| closed store access | `help-panel-two`, `theme-sidebar-and-text-size`, `zoom-feedback-and-density` | `help-panel-one`, `counter-and-name-field` |
+| closed store access | `help-panel-two`, `theme-sidebar-and-text-size`, `zoom-feedback-and-density`, `photo-grid-and-share-link` | `help-panel-one`, `counter-and-name-field` |
 | schemas | `sign-up-help-panel-and-notices`, `nickname-and-comment-fields` | `counter-and-name-field` |
 | translation texts | `sign-up-help-panel-and-notices` | `counter-and-name-field` |
 | a library's state in the ui-kit | `sign-up-help-panel-and-notices` | `counter-and-name-field` |

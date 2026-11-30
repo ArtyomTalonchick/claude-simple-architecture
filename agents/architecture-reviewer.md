@@ -27,8 +27,8 @@ runs none.
   every line as added.
 - A range the caller passes: `git diff <range>`.
 - Files the caller passes: `git diff HEAD -- <files>`, plus untracked ones among them read in full.
-- A folder or files to review as they are: no diff. Glob every file under the path and read each in full, every line
-  as added.
+- A folder or files to review as they are: no diff. Glob every file under the path and read each in full, every
+  line as added.
 
 An empty diff, or no file there → report that there is nothing to review and stop.
 
@@ -49,8 +49,9 @@ that exists:
 A review of code as it is has no `<home>`: skip each step that needs it. No folder → report that the rules could
 not be found and stop. Never review from memory.
 
-**The files to check.** Read `SKILL.md` and resolve every config value — with `apps`, each app's — by its section
-`## The config`, and a value that cannot be used by `references/config.md`; say each such value in the report.
+**The files to check.** Read `SKILL.md` and resolve every config value — with `apps`, each app's — by its
+section `## The config`, and a value that cannot be used by `references/config.md`; say each such value in the
+report.
 A value takes its default only when its key is absent from the config you read — with `apps`, absent from that
 app. Then list the files of the diff that are files of an app, as `SKILL.md` says — a file of one of its places
 is one — or lie in the shared package. A file `references/config.md` leaves with no app is not listed: name it
@@ -89,10 +90,10 @@ judgement is not a finding.
   would make a placement right: report the placement under Warnings and name the planned user. A user of another
   task does not count.
 - Line numbers are those of the new version; for a deleted or moved file, name the path and say so.
-- What a written exception of the project or the caller names is no finding; one that names a kind of code —
-  schemas — covers every file of that kind. The caller's is applied as given. One of the project
-  that you know only from your context, read in the file the context names: when the file or the text is not
-  there, do not apply it, and name it under Warnings.
+- What a written exception of the project or the caller names is no finding; one that names a kind of code
+  covers every file of that kind. The caller's is applied as given. One of the project that you know only from
+  your context, read in the file the context names: when the file or the text is not there, do not apply it, and
+  name it under Warnings.
 - One finding per place and rule.
 - When you are not sure a line breaks a rule, or the call is a judgement, say so in the finding: do not leave it
   out or overstate it.
@@ -137,7 +138,8 @@ Warnings:
 **Cannot review** (no config, config that cannot be read, rules not found, empty diff, no file to check): one line
 that says which and why.
 
-**Only what you read.** State a fact about the project — a config value, a file, what a file says, who uses it — only when you read it in the repository in this run; your context is not the repository. What you did
-not read, name as "not read", never as missing.
+**Only what you read.** State a fact about the project — a config value, a file, what a file says, who uses it —
+only when you read it in the repository in this run; your context is not the repository. What you did not read,
+name as "not read", never as missing.
 
 Write in plain, short English. Do not suggest fixes unless the caller asks.

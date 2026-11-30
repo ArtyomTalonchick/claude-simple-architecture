@@ -257,6 +257,16 @@ law instead: the reviewer's findings do. `folders.components`, `folders.tasks`, 
   object is never a violation: it may import the store file, set and reset its state, and read the whole state
   in an assertion. The eval case `faq-and-open-counter` already holds the count with one caller. No budget
   raised; the rule text is 7 words shorter.
+- The follow-ups of 0.3.4, read again after the rewrite. **A Presenter or other stateful logic may call a read
+  function of a closed store, in a handler and elsewhere**: the addition of closed store access names it as
+  allowed, where it named neither a violation nor a permission; a read subscription in a task or a plain
+  function, and any call from a View, are violations as before. A new eval case, `photo-grid-and-share-link`,
+  holds a Presenter that calls a read function in a click handler and must give no finding; it is not in the
+  baseline yet. Two repeats are gone: the addition of schemas no longer states the condition of the app's types
+  folder — a schema file lies there when a type with the same users does — and the reviewer's line on a written
+  exception names no kind of code. The other gaps and repeats of that list were settled by the model, and
+  `docs/questions.md`, Q69, says where. Lines of `SKILL.md` and of the reviewer that ran past the margin are
+  wrapped. No budget raised.
 
 ## [0.3.4] — 2026-11-27
 

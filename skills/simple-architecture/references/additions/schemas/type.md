@@ -12,7 +12,7 @@
 | A schema | a file of its own, named as the schema, with the type inferred from it declared there: the two are one thing, and the type is part of the schema's API |
 | A schema that is only a part of another and has no other user | stays in that schema's file |
 | Two schemas with users of their own in one file | a violation, whatever subject they share |
-| Where the file lies | beside its one user; at the unit's root, as the types file, with two or more users in the unit; in the app's types folder when another of the app's folders is among its users |
+| Where the file lies | beside its one user; at the unit's root, as the types file, with two or more users in the unit; in the app's types folder when a type with the same users lies there |
 | A schema in a types file, a constants file or a folder of schemas | a violation |
 | A file that uses only the inferred type | a user of the schema |
 | A constant the schema uses in its own code and its callers need — a length limit | part of its API: declared in the schema's file and imported from there |

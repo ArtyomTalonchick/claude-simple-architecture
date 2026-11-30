@@ -46,9 +46,9 @@ store, where it lies and what it imports stay as they are.
     violation;
   - a test's use of the store object is never a violation: it may import the store file, set and reset its
     state, and read the whole state in an assertion;
-  - a Presenter or other stateful logic calls read subscriptions and writes; a task or a plain function calls read
-    functions and writes. A read subscription called from a task or a plain function, or any of them from a View,
-    is a violation.
+  - a Presenter or other stateful logic calls read subscriptions and writes, and may call a read function, in a
+    handler and elsewhere; a task or a plain function calls read functions and writes. A read subscription called
+    from a task or a plain function, or any of them from a View, is a violation.
 - A write:
   - changes the data of its own store and nothing else: I/O, another store or a task in it is a violation. It is a
     plain function, never a task; what makes a business action a task does not change ([Task](../../core/task.md));
