@@ -41,9 +41,11 @@ store, where it lies and what it imports stay as they are.
     the data is where the name does not.
 - Access:
   - code outside the folder imports only from `index`: an import of the store file, of `reads` or of `writes` from
-    outside is a violation. A test may import the store file to set up and reset state;
+    outside is a violation;
   - outside the folder, the store object's own API — reading its state, setting it, subscribing to it — is a
     violation;
+  - a test's use of the store object is never a violation: it may import the store file, set and reset its
+    state, and read the whole state in an assertion;
   - a Presenter or other stateful logic calls read subscriptions and writes; a task or a plain function calls read
     functions and writes. A read subscription called from a task or a plain function, or any of them from a View,
     is a violation.
@@ -54,8 +56,9 @@ store, where it lies and what it imports stay as they are.
     the write, not in the store object;
   - ends with `InStore`, so a task and the write it calls share a verb: `addOrder` calls `addOrderInStore`.
 - A read:
-  - returns data of its own store, whole or picked by an argument. One that computes for one user is a violation:
-    it is that unit's own logic, built from the store's reads;
+  - returns data of its own store, whole or picked by an argument. The length of a list and a field of an item
+    picked by id are readings of that data, whatever the number of callers. One that computes for one user — a
+    page's title — is a violation: it is that unit's own logic, built from the store's reads;
   - a read function reads once, at the moment of the call; only a read subscription subscribes.
 
 **Good.**

@@ -193,6 +193,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
     beside it too.
   - With `apps`, give each app's root level a parent folder of its own (`client/src/App`, `server/src/app`), or
     set every place of each app apart.
+- Three points of closed store access, from a project that moved its stores to it. **Who reads the handle of
+  "the latest call wins" is no longer judged**: the card of a task says only that a task cancels its ongoing call
+  through a handle kept in a store, and "Store: Zustand" no longer makes a Presenter, stateful logic or a View
+  that selects or aborts the `AbortController` a violation — in both modes it is state as any other, so under
+  `"closed"` every read has both forms with no exception. The addition says that the length of a list and a
+  field of an item picked by id are readings of the store's data, whatever the number of callers — a read that
+  computes for one user, such as a page's title, is a violation as before — and that a test's use of the store
+  object is never a violation: it may import the store file, set and reset its state, and read the whole state
+  in an assertion. The eval case `faq-and-open-counter` already holds the count with one caller. No budget
+  raised; the rule text is 7 words shorter.
 
 ## [0.3.4] — 2026-11-27
 

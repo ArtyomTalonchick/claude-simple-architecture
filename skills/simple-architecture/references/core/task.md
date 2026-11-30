@@ -17,7 +17,7 @@ of the call and what follows.
 | An effect or stateful logic that watches state, props or a store and calls a task when they change | a violation: the handler that changed the data calls it, through a debounce made once when delayed |
 | A caller that reads the app's data to decide whether to call | a violation: the condition is the task's. Not one: a flag computed to show, or what the event was about, passed as an argument |
 | Loading, the error and the result | kept by the caller, or written by the task to a store when units that did not call it show them |
-| "The latest call wins" | the handle that cancels the ongoing call is kept in a store; only tasks use it |
+| "The latest call wins" | the task cancels its ongoing call through a handle kept in a store |
 | An optimistic update and its rollback | one task |
 
 **Good.**

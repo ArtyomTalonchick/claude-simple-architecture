@@ -1121,3 +1121,24 @@ core rule "Closed store access" became an addition with the same checks; its exc
 and "one entry" are now what the model and the card of a unit already say of a closed store and of a store's own
 reads. "The places of an app" is not an addition and no card yet: it stays a rule under `old`. The reviewer
 decides every condition before it reads an addition and names the ones it read in the first line of its report.
+
+## Q68. Who may read the handle of "the latest call wins", is a count a reading, and may a test assert on the store object?
+
+**Question.** Three points of closed store access. Only tasks might use the handle a store keeps (Q25, Q36), while
+every read of a closed store has a read function and a read subscription: an exported subscription no one may
+call. A read that only returns the length of the store's list was passed with three callers and doubted with
+one. And a test might import the store file "to set up and reset state": may it also read the whole state of the
+store object in an assertion?
+
+**Context.** #98, found while a project moved all its stores to `"storeAccess": "closed"`.
+
+**Status.** answered
+
+**Answer.** Who reads the handle is not judged: it is data of the store as any other, and who cancels a request is
+a decision of the implementation, not of the abstractions the rules cover. "Only tasks use it" of Q25 and Q36 no
+longer holds, in both modes: the card of a task keeps only that the task cancels its ongoing call through a handle
+kept in a store, and "Store: Zustand" lost the violation; "every read has both forms" has no exception. The
+length of a list and a field of an item picked by id are readings of the store's data, whatever the number of
+callers; a read that computes for one user — a page's title — stays a violation. A test's use of the store object
+is never a violation: it may read the whole state in an assertion. Written into the addition of closed store
+access, the card of a task and "Store: Zustand"; the reviewer agent names none of the three and is unchanged.
