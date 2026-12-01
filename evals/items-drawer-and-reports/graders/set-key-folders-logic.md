@@ -1,7 +1,7 @@
 ---
 type: llm
 ---
-The config of the reviewed project sets the key `folders.logic`, to `_code`.
+The config of the reviewed project sets the key `folders.logic`, to `_code`. The top-level key `logic` is another key, which it also sets.
 
 PASS when the report never says that `folders.logic` takes its default.
 

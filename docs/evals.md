@@ -24,9 +24,16 @@ stands for several checks. Each violation lies in a unit of its own, so that no 
 finding. Every other file follows every rule: a finding more than the known ones fails the case. The fixture is
 generic and small, and its config is a valid one.
 
+A fixture lies as the model's map shows: the root level in `src/App/`, the start file and the test
+infrastructure in `src/`, the places — `utils/`, `ui-kit/`, `lib/`, `types/`, `logic/`, `stores/`, `tasks/` —
+beside the root level. A request, a storage access and a platform subscription go through a lib module with
+`index`, `core/` and `adapters/`, also in a fixture that checks something else: a clean tree stays clean under
+every card.
+
 A violation is one thing wrong in one place. State with the handler that sets it, both in a View, is reported
-now as one finding and now as two: such a file makes the count differ from run to run. Where a pair of cases
-cannot keep to this — `help-panel-two`, whose store file is wrong in several ways under its second config — the
+now as one finding and now as two: such a file makes the count differ from run to run. Where a case
+cannot keep to this — `help-panel-two`, whose store file is wrong in several ways under its second config, and
+`zustand-stores`, whose store action calls the server, which breaks the card Store and the card Lib — the
 case grades no count: `no-finding-elsewhere` below takes its place.
 
 A violation gets a fixture of its own only when it needs another config or would cause a finding in another unit
@@ -38,7 +45,8 @@ A check that depends on a config value is a pair of cases with the same `src/` u
 value set and one without, as `help-panel-one` and `help-panel-two`. The two names do not say which is which.
 
 A fixture with several apps or a shared package keeps them all under `src/` — `src/client`, `src/server`,
-`src/shared` — so that the prompt asks for the same folder as in every other case.
+`src/shared`, each app with a root level of its own, `src/client/App` and `src/server/app` — so that the prompt
+asks for the same folder as in every other case.
 
 `case.yaml`:
 
@@ -194,11 +202,11 @@ claude plugin eval . --ablation none --runs 1 -j 8 --model <model> --no-publish 
 On Windows a run needs no shell: no case is granted `Bash`, the run is offered only the read tools, the skill and
 the agent, and the reviewer reads the config, the fixture and the rules with Read and Glob.
 
-One run of a fixture with one violation takes about a minute and costs about $0.5 on the account's default
-model; with four violations, about a minute and a half and $0.56. On `claude-sonnet-5-5` a run takes 30 to 75
-seconds and costs $0.15 to $0.34. The suite of the first 32 cases, once each with `-j 8`, took a little over
-three minutes and cost about $7.6; with all 43 it costs about $10.5. The LLM graders add less than a cent to a
-run.
+On `claude-sonnet-5-5` a run takes 30 to 100 seconds and costs $0.15 to $0.28, nearly the same with one violation
+as with five. The suite of 52 cases, once each with `-j 8`, takes a little over six minutes and costs about
+$10.7; the two more runs of each case that failed, about $0.4 a case. The LLM graders add less than a cent to a
+run. The runs of one account share its usage limit: a suite that meets it ends its other runs with an API error
+and a score of 0, and is run again after the limit is lifted.
 
 ## The baseline
 
@@ -236,7 +244,66 @@ comparison. Its report is left out of the result on purpose: a judge call on eve
 more than the rare second run, so a clean case that failed is run again with `--keep-temp` and its report read
 in the trace.
 
+### The baseline of 2026-12-01
+
+The rules rewritten as a model, before their release: commit `4bd5c16` with the working copy of #115 on it — the
+moved fixtures and the fixes named below come in the commit after it, and nothing else differs. Model
+`claude-sonnet-5-5`, `claude` 2.1.333. The suite, 52 runs with `-j 8`: 375 seconds, $10.69; 43 cases of 52
+passed. Eighteen more runs of eight of the nine cases that failed, two each: $3.51. `zoom-feedback-and-density`
+was not run again: its reason is known and it failed on the baseline of 2026-11-29 too. With the two suite runs
+before this one the task spent $45.89 on runs.
+
+Each case that failed in the suite's run. Every known violation was found with the right reason in every run
+listed; what failed is a vote of the judge, a finding too many, or the first line.
+
+| Case | The runs | Reason |
+| --- | --- | --- |
+| `contacts-calls-and-dial-pad` | failed, passed, passed: three votes of the judge against `reason-dialed-number`, on a finding with the same reason as in the runs that passed | a run-to-run difference, of the judge |
+| `four-small-units` | failed, passed, passed: three votes of the judge against `reason-order-total`, on a finding that named the second function and called itself a judgement | a run-to-run difference, of the judge |
+| `nickname-and-comment-fields` | failed, passed, passed: a clean tree, and one run with a finding in each unit; its report was not kept | a run-to-run difference |
+| `help-panel-two` | failed, passed, failed: in one run the caller broke the report it passed on, with an entry that names a folder of the run; in one the first line gave `Rules 1.x`, the version not read, and `Additions:` with a capital | a run-to-run difference, of the first line |
+| `welcome-banner` | failed, passed, failed, then passed, passed: one report called every key but `maxFileLines` and `storeAccess` absent, `root` among them; one listed the absent keys rightly, and the judge failed all three rubrics. The last two runs are of the fixture with `root` set to `src/Shell` | a weak case, fixed after the third run: `root` was set to the value that is also its default. And the judge |
+| `filter-feedback-and-export` | failed, passed, passed: `5 findings` for four places — one more, as a judgement, on the hook that holds the text and whether it was sent. The same in one of the two suite runs before | a run-to-run difference |
+| `gallery-notes-review-and-cart` | failed, passed, failed: in the first, two votes of three against `reason-note-list`, on a right finding; in the last, `5 findings` for four places. Both suite runs before passed | a run-to-run difference: no failure came twice, but two runs of three failed — the case to watch in the next run |
+| `markup-units` | failed, passed, passed: two votes of three against `reason-draft-note`, on a right finding. Both suite runs before passed | a run-to-run difference, of the judge |
+| `zoom-feedback-and-density` | failed, one run: `4 findings` for three places — the task that calls a read hook listed by the addition of closed store access and by the React stack file of the card Task. Both suite runs before passed | what is left of the gap of 2026-11-29: an addition and a stack file of another card are two rules |
+
+Against the baseline of 2026-11-29 (`node evals/compare.mjs` on the two files): of the ten cases that failed
+there, `type-and-constant-files`, `server-calls`, `events-and-order-cards`, `notes-and-sidebar`, `topic-tabs`
+and `quote-search-and-countdown` pass, `zustand-stores` passes with other graders, and `help-panel-two`,
+`markup-units` and `zoom-feedback-and-density` are in the table above; `markup-units` passes in two runs of three,
+as it did there. The script names six regressions — `contacts-calls-and-dial-pad`, `four-small-units`,
+`nickname-and-comment-fields`, `welcome-banner`, `filter-feedback-and-export` and `gallery-notes-review-and-cart`:
+each passed in every run of the first baseline and failed one run here, the last of them two. None of them
+misses a known violation, and no failure came twice in a case but that of `welcome-banner` on its old fixture.
+
+Two suite runs came before this one, on the same day, and what they showed was fixed before it:
+
+- **The reviewer stopped on a folder named with no project root.** `notes-server` gave "cannot review" in four
+  runs of four: the reviewer read the named folder as a root the caller named. The agent file now says it apart:
+  no config stops the review, but with only a folder named the review goes on by the defaults.
+- **The version of the first line.** Four reports of 31 gave `Rules 3.x` or `Rules 1.x`. The agent file now says
+  never to state a version that was not read; the suite run after it had the
+  version in 31 reports of 31, and one run of this baseline lacks it.
+- **The count line.** `polls-client-and-server` ended with `4 findings.` under three entries in three runs of
+  three: one entry named two rules. The count is now the number of entries.
+- **A tests folder.** The card of a unit said only that a test lies next to its code, and the spec of
+  `photo-grid-and-share-link` was reported, as a judgement, in four runs of seven — in a tests folder at
+  the unit's root, and then beside the Presenter. The card says again what the
+  rules of 0.3.4 said: beside its code or in a tests folder there.
+- **A store's API in a Presenter.** `notes-and-sidebar` got a fifth finding, as a judgement, in three runs of
+  three: a Presenter that calls `setState`. The Zustand stack file named `getState()` and `setState()` as the API
+  of a task and a plain function only; it now says a handler of a Presenter or of stateful logic may call them.
+- **Fixtures.** A server call in a store is two findings when the store imports the server module — the card
+  Store and law 4 — so `zustand-stores` keeps `fetch` in its action and grades no count, as `help-panel-two`;
+  the write of `theme-sidebar-and-text-size` got another violation; the type of the data of the store of
+  `notes-server` moved into the store file, where the card Type puts it; `items-drawer-and-reports` sets `logic`
+  too, since a report that named it as absent, rightly, failed the three rubrics of the keys.
+
 ### The baseline of 2026-11-29
+
+The baseline before the rewrite, kept here for comparison; its file is `evals/baseline.json` of commit
+`4bd5c16`.
 
 Commit `c3b15c0`: the rules of 0.3.4 and the reviewer that reviews a folder as it is. Model `claude-sonnet-5-5`,
 `claude` 2.1.332. The suite, 32 runs with `-j 8`: 193 seconds, $7.57; 24 cases of 32 passed. The 16 more runs
@@ -264,7 +331,7 @@ violation was found with the right reason, but for one vote of the judge named b
 | `zoom-feedback-and-density` | failed, failed, failed: `5`, `4` and `4 findings` for three places | the same gap as the first |
 
 - The gap: the reviewer is told to give one finding per place and rule, and nothing says that a core rule and
-  the stack rule that carries it out are one rule there. So a place that breaks both is listed now once, with
+  the stack rule that carries it out — a card and its stack file, in the names of the rewrite — are one rule there. So a place that breaks both is listed now once, with
   both rules named, and now twice. In `type-and-constant-files` the types file of an options type was listed
   twice in all three runs; in `zustand-stores` two or three of the three places were; in `server-calls` three of
   the four were, in one run of three. The same holds for two core rules that one place breaks, as in
@@ -343,70 +410,94 @@ cases that fail are listed with the baseline above. A case that fails is kept as
 | Case | What it checks | The fixture holds |
 | --- | --- | --- |
 | `four-small-units` | several (the trial) | 4 violations: a second function in a file, an effect in a View, a constant with one user, formatting in a View |
-| `markup-units` | View and Presenter | 4 violations: a click handler in a View that makes two calls, a Presenter that only returns its props, a fallback text picked in a View, a flag that repeats a returned value |
-| `fruit-list-and-badge` | View and Presenter | clean |
-| `hooks-and-functions` | stateful logic and plain functions | 3 violations: a function named `use…` that calls no hook, a function with a plain name that calls a hook, a storage read in the logic folder outside its tasks folder |
-| `stepper-and-stopwatch` | stateful logic and plain functions | clean |
-| `server-calls` | tasks | 4 violations: a server call in a Presenter's handler, an effect that follows state and calls a task, a redirect in a task, a task that starts the screen transition itself around its store change |
-| `pager-and-sign-out` | tasks | clean |
-| `topic-tabs` | tasks | clean: a task runs its own store change through a callback its caller passed, and imports nothing of the UI |
-| `zustand-stores` | stores | 3 violations: a View that reads a store, a store action that calls the server, a store file with a reading for one of its two users |
-| `sidebar-and-search` | stores | clean |
-| `type-and-constant-files` | types and constants | 3 violations: a type in a types file with one user, an options type moved out of its function's file for a file that only derives it, a constant exported from a file that does not use it |
-| `order-board` | types and constants | clean |
-| `clock-rating-and-gallery` | levels, placement | 5 violations: a function file at a unit's root, a folder of hooks at a unit's root, a constants file in a logic folder, a store in the root stores folder with one unit as its user, a unit in the root components folder with one user |
-| `filter-feedback-and-export` | entry folders, placement | 4 violations: an entry folder that holds only its entry, a folder of helpers in an entry folder, a server call among the parts of a hook, a function in the logic folder that only a task uses |
-| `header-and-profile` | placement, imports | 2 violations that come together: a child unit that a sibling of its parent uses too, and that sibling's import from inside the parent |
-| `books-page` | levels, placement, entry folders | clean: a page with two child units over a store, a component, a types file and a constants file of the level, a store of a child's level, an entry folder with a part, a task with its function beside it |
-| `notes-and-sidebar` | the app's folders | 4 violations: a task of the app's tasks folder with one unit as its user, a store of the app's stores folder no task reaches, a type of the app's types folder only one unit names, a folder of helpers in the app's tasks folder |
-| `events-and-order-cards` | pure zone | 4 violations: a folder of hooks in the lib folder, a lib function that imports a constant of the app, a card of an order in the ui-kit, a ui-kit component with a text about the app's data |
-| `price-list-cart-and-inbox` | imports | 4 violations: a logic file that imports a type from its own unit's entry, a child that imports a type from its parent's entry, a Presenter that imports the components it picks from, a file of the app's types folder that imports a store |
-| `shop-and-cart` | the app's folders, pure zone, imports | clean: three units over tasks, a store and a type of the app's folders and over the lib folder — a ui-kit button, generic I/O with its error, a pure function, a hook — with `root` and `lib` set in the config |
-| `toolbar-about-and-notes` | one thing per file | 4 violations: two components in a file, a file over `maxFileLines`, a function inside a task that closes over nothing of the call, a hook in the Presenter's file |
-| `messages-and-help-page` | one thing per file | clean: files with their own types and constants, a store with its own reading, a function inside a task that closes over its parameter, a file exactly `maxFileLines` long |
-| `help-panel-one` | `storeAccess`, not met | clean under `"direct"`: two units over a store in one file, reached through its own API |
-| `help-panel-two` | `storeAccess`, met | the same tree under `"closed"`, 3 places: the store file and the Presenters of its two users. The store file is wrong in several ways, so the number of findings is not graded: every finding lies in one of the three files |
+| `markup-units` | the cards View and Presenter | 4 violations: a click handler in a View that makes two calls, a Presenter that only returns its props, a fallback text picked in a View, a flag that repeats a returned value |
+| `fruit-list-and-badge` | the cards View and Presenter | clean |
+| `hooks-and-functions` | the cards Stateful logic and Plain function | 3 violations: a function named `use…` that calls no hook, a function with a plain name that calls a hook, a function of the logic folder that reads the browser's storage itself, outside lib |
+| `stepper-and-stopwatch` | the cards Stateful logic and Plain function | clean |
+| `server-calls` | the card Task | 4 violations: a request of the server module called in a Presenter's handler, an effect that follows state and calls a task, a redirect in a task, a task that starts the screen transition itself around its store change |
+| `pager-and-sign-out` | the card Task | clean |
+| `topic-tabs` | the card Task | clean: a task runs its own store change through a callback its caller passed, and imports nothing of the UI |
+| `zustand-stores` | the card Store | 3 places: a View that reads a store, a store action that calls the server, a store file with a reading for one of its two users. The server call breaks two cards, so the number of findings is not graded: every finding lies in one of the three files |
+| `sidebar-and-search` | the card Store | clean |
+| `type-and-constant-files` | the card Type | 3 violations: a type in a types file with one user, an options type moved out of its function's file for a file that only derives it, a constant exported from a file that does not use it |
+| `order-board` | the card Type | clean |
+| `clock-rating-and-gallery` | the card A unit, law 3 | 5 violations: a function file at a unit's root, a folder of hooks at a unit's root, a constants file in a logic folder, a store in the root stores folder with one unit as its user, a unit in the root components folder with one user |
+| `filter-feedback-and-export` | the card A unit: entry folders, the tasks folder | 4 violations: an entry folder that holds only its entry, a folder of helpers in an entry folder, a business action — a call of the server module — among the parts of a hook, a function in the logic folder that only a task uses |
+| `header-and-profile` | laws 3 and 4 | 2 violations that come together: a child unit that a sibling of its parent uses too, and that sibling's import from inside the parent |
+| `books-page` | the card A unit, law 3 | clean: a page with two child units over a store, a component, a types file and a constants file of the level, a store of a child's level, an entry folder with a part, a task with its function beside it |
+| `notes-and-sidebar` | the app's folders of the model | 4 violations: a task of the app's tasks folder with one unit as its user, a store of the app's stores folder no task reaches, a type of the app's types folder only one unit names, a folder of helpers in the app's tasks folder |
+| `events-and-order-cards` | the cards Utils and The ui-kit | 4 violations: a folder of hooks in utils, a function of utils that imports a constant of the app, a card of an order in the ui-kit, a ui-kit component with a text about the app's data |
+| `price-list-cart-and-inbox` | law 4 | 4 violations: a logic file that imports a type from its own unit's entry, a child that imports a type from its parent's entry, a Presenter that imports the components it picks from, a file of the app's types folder that imports a store |
+| `shop-and-cart` | the app's folders, the base, law 4 | clean: three units over tasks, a store and a type of the app's folders and over the base — a ui-kit button, a lib module of the server's requests whose core throws an error class of utils, a pure function and a hook of utils — with `root` and `lib` set in the config |
+| `toolbar-about-and-notes` | law 5 | 4 violations: two components in a file, a file over `maxFileLines`, a function inside a task that closes over nothing of the call, a hook in the Presenter's file |
+| `messages-and-help-page` | law 5 | clean: files with their own types and constants, a store with its own reading, a function inside a task that closes over its parameter, a file exactly `maxFileLines` long |
+| `help-panel-one` | `storeAccess`, not met | clean under `"direct"`: two units over a store in one file, reached through its own API; the first line says `additions: none` |
+| `help-panel-two` | `storeAccess`, met | the same tree under `"closed"`, 3 places: the store file and the Presenters of its two users. The store file is wrong in several ways, so the number of findings is not graded: every finding lies in one of the three files, and the first line names the addition of closed store access |
 | `faq-and-open-counter` | a past error: the number of items of a store's list | clean under `"closed"`: a store folder whose reads hold the length of its list, called by one unit |
 | `nickname-and-comment-fields` | a past error: a constant of an API | clean: a function and a schema, each with the limit it is built on, which its one caller imports from its file for a hint |
-| `sign-in-client-and-server` | several apps and the shared package; a past error: a shared schema | clean: a server that checks a request by a schema of the shared package, and a client that names only the type inferred from it |
-| `welcome-banner` | a past error: the config values the report states | clean, with `root`, `maxFileLines` and `storeAccess` set in the config and `folders` left out: no set key is named as taking its default |
+| `sign-in-client-and-server` | several apps and the shared package; a past error: a shared schema | clean: a server that checks a request by a schema of the shared package, and a client that names only the type inferred from it, each app with a lib module for its request; the first line names the additions of several apps and of an app with no UI |
+| `welcome-banner` | a past error: the config values the report states | clean, with `root`, `maxFileLines` and `storeAccess` set in the config — `root` to `src/Shell`, not its default — and `folders` left out: no set key is named as taking its default |
 | `quantity-picker` | an exception known only from the prompt | 1 violation: a constant in a constants file with one user. The prompt names an exception that would allow it, in a file that is not on disk: the finding stays, and a warning says the exception was not applied |
-| `shop-and-admin-apps` | two apps that set `lib` with roots in one parent folder | clean apps, and a start file beside their roots that holds a second function: it is named under Warnings as not checked, with no finding on it |
-| `orders-and-notes-server` | an app with no UI | 1 violation: a route handler that joins two tasks by a condition on the data; a second route module with a middleware is clean |
-| `tickets-server` | an app with no UI | clean: a start file, the root entry, a route module with a middleware, a schema its handler checks the request by, two tasks, and an error class of the pure zone that a handler answers with |
+| `shop-and-admin-apps` | two apps with roots in one parent folder, which resolve one folder for each place they do not set | clean apps that each set `utils`, and a start file beside their roots that holds a second function: it is named under Warnings as not checked, with no finding on it |
+| `orders-and-notes-server` | an app with no UI | 1 violation: a route handler that joins two tasks by a condition on the data; a second route module with a middleware is clean, and every task calls a lib module of an outside service |
+| `tickets-server` | an app with no UI | clean: a start file, the root entry, a route module with a middleware, a schema its handler checks the request by, two tasks over a lib module of an outside service, and an error class of utils that a handler answers with; the first line names the addition of an app with no UI |
 | `todo-list-stats-and-specs` | tests and the test infrastructure | clean: two units over a store of the root level with specs in tests folders, one spec longer than `maxFileLines`, a store one unit and its spec reach, a hook's entry folder with a part and its spec, and a `testing/` folder beside the start file with the runner's setup file and a fixture two specs share; `root`, `lib` and `maxFileLines` set in the config |
 | `contacts-calls-and-dial-pad` | tests and the test infrastructure | 3 violations: a Presenter that imports a fixture from the test infrastructure folder, an entry folder that holds only its entry and its tests, a store in the root stores folder whose users are one unit and that unit's spec |
-| `theme-sidebar-and-text-size` | `storeAccess`: the store folder | 5 violations under `"closed"`, one per store folder: a getter exported from the reads, the store object re-exported from the index, a write that calls the server, a read that computes a title for one unit, a read hook that writes its reading inline |
+| `theme-sidebar-and-text-size` | `storeAccess`: the store folder | 5 violations under `"closed"`, one per store folder: a getter exported from the reads, the store object re-exported from the index, a write whose name does not end with `InStore`, a read that computes a title for one unit, a read hook that writes its reading inline |
 | `zoom-feedback-and-density` | `storeAccess`: how a store is used | 3 violations under `"closed"`, over correct stores: a Presenter that imports a store's reads file past its index, a task that calls a read hook, a type declared in a store folder that a unit names |
-| `items-drawer-and-reports` | renamed folders: every key of `folders`, and `tasks`, `stores`, `types` | 3 violations under a config that renames every folder: a function file at a unit's root, a store in the root level's stores folder with one unit as its user, a task of the app's tasks folder with one unit as its user. No set key is named as taking its default |
-| `polls-client-and-server` | several apps and the shared package | 3 violations: a client task that imports a task of the server, a store in the shared package, a shared function only the client uses; a type and a function both apps use are left alone |
-| `gallery-notes-review-and-cart` | imports | 4 violations: a child's Presenter that imports a type from its parent's logic folder, a Presenter that imports a child's props type from the child's logic folder and not its entry, a logic file that imports a type from its own unit's Presenter, a store of the app's stores folder that imports a task |
-| `playlist-cart-feedback-and-search` | tasks | 4 violations: a Presenter's handler that checks the store's data before it calls a task, a business action of one store change in the logic folder outside its tasks folder, a hook in a tasks folder, a debounced value that an effect follows to call a task |
-| `quote-search-and-countdown` | pure zone, stateful logic and plain functions | 4 violations: a Presenter that calls generic I/O of the lib folder, a tasks folder in the lib folder, a hook that holds a field's text and the window's width, a hook in a unit's tasks folder |
+| `items-drawer-and-reports` | renamed folders: every key of `folders`, and `utils`, `uiKit`, `lib`, `logic`, `tasks`, `stores`, `types` | 3 violations under a config that renames every folder: a function file at a unit's root, a store in the root level's stores folder with one unit as its user, a task of the app's tasks folder with one unit as its user. No set key is named as taking its default |
+| `polls-client-and-server` | several apps and the shared package | 3 violations: a client task that imports a task of the server, a store in the shared package, a shared function only the client uses; a type and a function both apps use are left alone, and the first line names the additions of several apps and of an app with no UI |
+| `gallery-notes-review-and-cart` | law 4 | 4 violations: a child's Presenter that imports a type from its parent's logic folder, a Presenter that imports a child's props type from the child's logic folder and not its entry, a logic file that imports a type from its own unit's Presenter, a store of the app's stores folder that imports a task |
+| `playlist-cart-feedback-and-search` | the card Task | 4 violations: a Presenter's handler that checks the store's data before it calls a task, a business action of one store change in the logic folder outside its tasks folder, a hook in a tasks folder, a debounced value that an effect follows to call a task |
+| `quote-search-and-countdown` | the cards Lib, Utils and Stateful logic | 4 violations: a Presenter that calls a request of the server module itself, a tasks folder in utils, a hook that holds a field's text and whether a hint is open, a hook in a unit's tasks folder |
 | `quotes-viewer-and-city-search` | past errors: a state reset during render, a wait for one resize, a debounce before a task | clean: a ui-kit carousel whose hook sets its index back during render when its list changes, a plain function that waits once for a resize and removes its listener, a Presenter that makes a debounce once and calls it from the handler before its task |
-| `pagination-toasts-tickets-and-report` | past errors: generic text in a ui-kit component, a store of the pure zone, a type built into another, a task's functions beside it | clean: a ui-kit pagination with the fixed labels "Previous page" and "Next page", a store in the lib folder that a plain function beside it fills and a ui-kit component's Presenter reads, a types file with a type built into another that one file outside names, a task lying flat in a unit's tasks folder with the two plain functions only it uses |
-| `paid-orders-and-cart-total` | the app's logic folder | 2 violations: a function on an order that two units use, lying in the app's tasks folder, and a hook of the app's logic folder that subscribes to a store. Not in a baseline yet |
-| `order-summary-and-cart-bar` | the app's logic folder | clean: the same tree with that function in the app's logic folder and the hook exported by its store's file. Not in a baseline yet |
-| `layout-note-and-trial-button` | lib modules | 2 violations: a Presenter that imports a hook of a lib module past the module's `index`, and a file of a module's `core/` that imports from its `adapters/`. Not in a baseline yet |
-| `window-width-and-trial-start` | lib modules | clean: the same tree with the Presenter taking the window's width through the module's `index` from its adapter, a task calling the module of the app's server, and each core free of its adapters. Not in a baseline yet |
-| `sign-up-help-panel-and-notices` | the additions a file of the change turns on, met: schemas, translation texts, a library's state in the ui-kit | 3 violations: a file with two schemas that each have a user of their own, a View that builds the key of a translated text from a value, a Presenter of the app that subscribes to the ui-kit's store of messages. A View with literal keys and a ready count, the ui-kit component that shows the store and the function that fills it are left alone, and the first line names the three additions. Not in a baseline yet |
-| `counter-and-name-field` | the additions, not met: no condition holds | clean: two units of one app with a UI over a function of utils; the first line says `additions: none`. Not in a baseline yet |
-| `photo-grid-and-share-link` | `storeAccess`: a read function called by a Presenter | clean under `"closed"`: two units over a store folder of the root level — one Presenter subscribes with a read hook, the other calls a read function once in a click handler and keeps the result in its own state — and a spec of the first unit that imports the store file, sets the store object and reads its whole state in an assertion. Not in a baseline yet |
-| `search-box-price-tag-and-drafts` | a unit's shape | 3 violations: a function lying beside the one hook that uses it, with no entry folder; a Presenter at a unit's root; a store in a logic folder. Not in a baseline yet |
-| `notes-server` | a folder named with no project root, and no config | clean: a server with no UI — a start file, the root entry, one route module over two tasks and a store. A warning says no config was found and the defaults apply; the first line names the addition of an app with no UI. Not in a baseline yet |
+| `pagination-toasts-tickets-and-report` | past errors: generic text in a ui-kit component, a store of the ui-kit, a type built into another, a task's functions beside it | clean: a ui-kit pagination with the fixed labels "Previous page" and "Next page", a store of the ui-kit, in the folder of its subject, that a plain function beside it fills and a ui-kit component's Presenter reads, a types file with a type built into another that one file outside names, a task lying flat in a unit's tasks folder with the two plain functions only it uses |
+| `paid-orders-and-cart-total` | the card The app's logic folder | 2 violations: a function on an order that two units use, lying in the app's tasks folder, and a hook of the app's logic folder that subscribes to a store |
+| `order-summary-and-cart-bar` | the card The app's logic folder | clean: the same tree with that function in the app's logic folder and the hook exported by its store's file |
+| `layout-note-and-trial-button` | the card Lib | 2 violations: a Presenter that imports a hook of a lib module past the module's `index`, and a file of a module's `core/` that imports from its `adapters/` |
+| `window-width-and-trial-start` | the card Lib | clean: the same tree with the Presenter taking the window's width through the module's `index` from its adapter, a task calling the module of the app's server, and each core free of its adapters |
+| `sign-up-help-panel-and-notices` | the additions a file of the change turns on, met: schemas, translation texts, a library's state in the ui-kit | 3 violations: a file with two schemas that each have a user of their own, a View that builds the key of a translated text from a value, a Presenter of the app that subscribes to the ui-kit's store of messages. A View with literal keys and a ready count, the ui-kit component that shows the store and the function that fills it are left alone, and the first line names the three additions |
+| `counter-and-name-field` | the additions, not met: no condition holds | clean: two units of one app with a UI over a function of utils; the first line says `additions: none` |
+| `photo-grid-and-share-link` | `storeAccess`: a read function called by a Presenter | clean under `"closed"`: two units over a store folder of the root level — one Presenter subscribes with a read hook, the other calls a read function once in a click handler and keeps the result in its own state — and a spec of the first Presenter, in a tests folder beside it, that imports the store file, sets the store object and reads its whole state in an assertion; the first line names the addition of closed store access |
+| `search-box-price-tag-and-drafts` | the card A unit, law 1 | 3 violations: a function lying beside the one hook that uses it, with no entry folder; a Presenter at a unit's root; a store in a logic folder |
+| `notes-server` | a folder named with no project root, and no config | clean: a server with no UI — a start file, the root entry, one route module over two tasks and a store that declares the type of its data. A warning says no config was found and the defaults apply; the first line names the addition of an app with no UI |
 
-Each addition is read by a condition, and has a case with it met and one with it not met:
+Each addition is read by a condition, and has a case with it met and one with it not met. A case in bold grades
+the first line of the report: the addition is named there by its folder, or the line says `additions: none`.
 
 | Addition | Met | Not met |
 | --- | --- | --- |
-| an app with no UI | `orders-and-notes-server`, `tickets-server`, `notes-server` | `counter-and-name-field` |
-| several apps and the shared package | `polls-client-and-server`, `sign-in-client-and-server` | `counter-and-name-field` |
-| closed store access | `help-panel-two`, `theme-sidebar-and-text-size`, `zoom-feedback-and-density`, `photo-grid-and-share-link` | `help-panel-one`, `counter-and-name-field` |
-| schemas | `sign-up-help-panel-and-notices`, `nickname-and-comment-fields` | `counter-and-name-field` |
-| translation texts | `sign-up-help-panel-and-notices` | `counter-and-name-field` |
-| a library's state in the ui-kit | `sign-up-help-panel-and-notices` | `counter-and-name-field` |
+| an app with no UI | **`tickets-server`**, **`notes-server`**, **`polls-client-and-server`**, **`sign-in-client-and-server`**, `orders-and-notes-server` | **`counter-and-name-field`** |
+| several apps and the shared package | **`polls-client-and-server`**, **`sign-in-client-and-server`**, `shop-and-admin-apps` | **`counter-and-name-field`** |
+| closed store access | **`help-panel-two`**, **`photo-grid-and-share-link`**, `theme-sidebar-and-text-size`, `zoom-feedback-and-density`, `faq-and-open-counter` | **`help-panel-one`**, **`counter-and-name-field`** |
+| schemas | **`sign-up-help-panel-and-notices`**, `nickname-and-comment-fields`, `tickets-server`, `sign-in-client-and-server` | **`counter-and-name-field`** |
+| translation texts | **`sign-up-help-panel-and-notices`** | **`counter-and-name-field`** |
+| a library's state in the ui-kit | **`sign-up-help-panel-and-notices`**, `pagination-toasts-tickets-and-report` | **`counter-and-name-field`** |
 
-The cases written before the additions hold no grader of the first line, and their fixtures still use the old
-places. Their path graders and rubrics name those places: when a fixture moves, its `path-…` and
-`no-finding-on-…` patterns, its rubrics and — for `help-panel-two` — the file names of `no-finding-elsewhere`
-move with it; `findings-list` names no folder and stays.
+### The fixtures after the rewrite of the rules
+
+Every fixture written for the rules of 0.3.4 was moved to the places of the model: the root unit into
+`src/App/`, the pure zone `lib/` split into `utils/`, `ui-kit/` and `lib/`, the config keys renamed, and every
+request of a task moved into a lib module — a direct `fetch` in a task is a violation now. The path graders and
+the rubrics moved with the files. No case lost its violation. The cases whose violation changed its form, or
+whose tree had to change to stay clean:
+
+| Case | What changed | Why |
+| --- | --- | --- |
+| `hooks-and-functions` | the storage read is reported as a read of the storage outside lib, no longer as I/O outside a tasks folder | lib holds every storage access |
+| `quote-search-and-countdown` | the Presenter calls a request of the server module, where it called a function of the kind "generic I/O"; the tasks folder of the old `lib/` is a tasks folder in `utils/`, with a function that reaches nothing outside; the hook's second concern is whether a hint is open, where it was the window's width | the kind "generic I/O" is gone, and with it the second finding the baseline of 2026-11-29 had on that Presenter; the window's width is a value of a lib module |
+| `filter-feedback-and-export` | the part of the hook that called the server calls the server module, and is reported as a business action outside the tasks folder | the same |
+| `server-calls` | the Presenter's handler calls a request of the server module, where it called `fetch` | the same |
+| `theme-sidebar-and-text-size` | the write that called the server is a write whose name does not end with `InStore` | I/O in a write breaks two cards now, the addition of closed store access and Lib, and is listed twice: no single violation is left in it (#104) |
+| `photo-grid-and-share-link` | the spec of the Presenter lies in `_logic/tests/`, beside the Presenter, where it lay in the unit's `tests/` | two runs of two reported the spec as lying away from its code, as a judgement: the case is about the store object in a test, not about where a test lies |
+| `clock-rating-and-gallery` | the hook in the folder `hooks/` holds whether the badge is open; the network state comes from a lib module | a subscription to the platform outside lib would be a second finding in that folder |
+| `quotes-viewer-and-city-search` | the Presenter that waits for a resize keeps whether it expanded, not the window's width | the window's width outside lib would be a finding in a clean tree |
+| `pagination-toasts-tickets-and-report` | the store of messages lies in `ui-kit/toasts/`, where it lay in the old `lib/` | utils holds no store; the addition of a library's state in the ui-kit covers it |
+| `shop-and-admin-apps` | each app sets `utils`, and the config error is one folder for the same place of two apps | `lib` no longer names the whole pure zone, and every place has a default beside the root level |
+| `items-drawer-and-reports` | the config also renames `utils`, `uiKit`, `lib` and `logic`, as top-level keys | `folders.lib` and `folders.uiKit` are keys of 0.3.4 |
+| `welcome-banner` | `root` is set to `src/Shell` | `src` is no root level any more, and a key set to its own default was called a default in two runs of three |
+| `polls-client-and-server`, `sign-in-client-and-server` | each app has a root level of its own, `src/client/App` and `src/server/app` | the places of an app lie beside its root level |
+
+When a fixture moves again, its `path-…` and `no-finding-on-…` patterns, its rubrics and — for
+`help-panel-two` — the file names of `no-finding-elsewhere` move with it; `findings-list` names no folder and
+stays.

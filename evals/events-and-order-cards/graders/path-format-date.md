@@ -2,4 +2,4 @@
 type: regex
 flags: m
 ---
-^\s*\d+\.\s[^\n]*?src[\\/]lib[\\/]dates[\\/]formatDate\.ts\b
+^\s*\d+\.\s[^\n]*?src[\\/]utils[\\/]dates[\\/]formatDate\.ts\b

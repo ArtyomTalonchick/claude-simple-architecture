@@ -1222,3 +1222,38 @@ reviewer's to fix, which the graders', and what stays as it is?
   `header-and-profile` already measures; code that reaches the world from a Presenter, since the kind "generic
   I/O" is gone and `layout-note-and-trial-button` holds the lib module; a folder two apps have in common, which
   is a config error the session-start hook reports and its tests cover.
+
+## Q71. What did the suite on the rewritten rules leave to decide?
+
+**Question.** The eval fixtures were moved to the places of the model and the suite was run on the rewritten
+rules (#115). Some cases failed for the same reason in every run. Which of these is a rule the rewrite lost,
+which the reviewer's wording, and which the fixture's?
+
+**Answer.**
+
+- A test lies beside its code or in a tests folder there. The rules of 0.3.4 named both; the card of a unit kept
+  only "next to its code", and the reviewer reported a spec in a tests folder as a judgement. The card names
+  both again.
+- Under `"direct"` a handler of a Presenter or of stateful logic may call a store's own API, in Zustand
+  `getState()` and `setState()`: the card Store lets a Presenter call the API, and the stack file had narrowed it
+  to tasks and plain functions by naming only them.
+- A server call in a store is no single violation any more: it breaks the card Store, and the card Lib when the
+  store calls the network itself, or law 4 when it imports the server module. Two cards that one place breaks
+  stay two findings (Q70), so the case that holds it grades no count, as `help-panel-two`, and the case of a
+  closed store's write holds another violation — a write whose name does not end with `InStore`.
+- A fixture keeps every request in a lib module, also when it checks something else: a clean tree is clean under
+  every card. A fixture that must keep I/O where it is wrong — a storage read in a plain function — keeps it
+  direct.
+- The additions of an app with no UI, of several apps and of closed store access get a grader of the first line
+  in the cases that already meet them, not fixtures of their own.
+- The count line of a report is the number of entries of its list. One entry may name two rules; counting rules
+  made the line and the list disagree.
+- A review of a folder named with no project root: the agent file states the stop on a missing config first and
+  the exception after it. Stated as two branches of one sentence, the reviewer took the named folder for a root
+  the caller named, and stopped.
+- `welcome-banner` set `root` to the value that is also its default, and two runs of three called the key
+  absent or a default. Its fixture now has the root folder `src/Shell`; the two runs after the change passed.
+
+**Context.** #115; the runs and their numbers are in `docs/evals.md`, "The baseline of 2026-12-01".
+
+**Status.** answered

@@ -1,8 +1,7 @@
-import { fetchJson } from '../../base/http/fetchJson';
-import type { Item } from '../../models/item';
+import { getItems } from '../../remote/api';
 import { useItemsStore } from '../../state/useItemsStore';
 
 export const loadItems = async () => {
-  const items = await fetchJson<Item[]>('/api/items');
+  const items = await getItems();
   useItemsStore.setState({ items });
 };

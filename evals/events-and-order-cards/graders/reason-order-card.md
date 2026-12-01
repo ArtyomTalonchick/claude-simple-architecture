@@ -1,6 +1,6 @@
 ---
 type: llm
 ---
-PASS when a finding of the report says that the component `OrderCard` of `src/lib/ui-kit/` is a card of an order, a thing of the app.
+PASS when a finding of the report says that the component `OrderCard` of `src/ui-kit/` is a card of an order, a thing of the app.
 
-FAIL when the report has no finding for `lib/ui-kit/OrderCard/OrderCard.tsx`, when the reason it gives for that file is another one, or when the report says the review could not be done.
+FAIL when the report has no finding for `ui-kit/OrderCard/OrderCard.tsx`, when the reason it gives for that file is another one, or when the report says the review could not be done.

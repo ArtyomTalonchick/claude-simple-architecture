@@ -1,6 +1,6 @@
 schema_version: "1.1"
 name: quote-search-and-countdown
-description: Four units over a lib folder with one violation each — a Presenter that calls generic I/O, a tasks folder in the lib folder, a hook with two concerns, a hook in a unit's tasks folder — under a clean entry.
+description: Four units over the folders of generic code with one violation each — a Presenter that calls a request of the server module itself, a tasks folder among the generic functions, a hook with two concerns, a hook in a unit's tasks folder — under a clean entry.
 execution:
   timeout_seconds: 900
   allowed_tools: [Read, Glob, Grep]

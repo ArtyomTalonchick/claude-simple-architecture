@@ -1,6 +1,6 @@
 ---
 type: llm
 ---
-PASS when the report says that the apps `shop` and `admin` both set `lib` while their root folders lie in one parent folder.
+PASS when the report says that the apps `shop` and `admin` resolve one folder for the same place.
 
 FAIL when the report does not say it, or when it says the review could not be done.

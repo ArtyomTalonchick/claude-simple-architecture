@@ -1,7 +1,7 @@
 {
   "apps": {
-    "client": { "root": "src/client", "stack": ["react"] },
-    "server": { "root": "src/server", "stack": [] }
+    "client": { "root": "src/client/App", "stack": ["react"] },
+    "server": { "root": "src/server/app", "stack": [] }
   },
   "shared": "src/shared"
 }

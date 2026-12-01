@@ -1,11 +1,13 @@
 {
   "stack": ["react", "zustand"],
+  "utils": "src/base",
+  "uiKit": "src/kit",
+  "lib": "src/remote",
+  "logic": "src/domain",
   "tasks": "src/actions",
   "stores": "src/state",
   "types": "src/models",
   "folders": {
-    "lib": "base",
-    "uiKit": "base/kit",
     "components": "_parts",
     "tasks": "_jobs",
     "logic": "_code",

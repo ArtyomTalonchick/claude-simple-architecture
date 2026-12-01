@@ -1,6 +1,6 @@
 schema_version: "1.1"
 name: shop-and-cart
-description: Three units over shared business actions, a store and a type that lie beside a folder of generic code — a button, a request function with its error, a money function, a hook — with the root folder set in the config; it must give no finding.
+description: Three units over shared business actions, a store and a type that lie beside the folders of generic code — a button, a module of the server's requests with its error, a money function, a hook — with the root folder set in the config; it must give no finding.
 execution:
   timeout_seconds: 900
   allowed_tools: [Read, Glob, Grep]

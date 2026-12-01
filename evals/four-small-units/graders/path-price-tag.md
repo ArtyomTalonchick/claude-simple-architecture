@@ -2,4 +2,4 @@
 type: regex
 flags: m
 ---
-^\s*\d+\.\s[^\n]*?src[\\/]PriceTag[\\/]PriceTag\.tsx\b
+^\s*\d+\.\s[^\n]*?src[\\/]App[\\/]PriceTag[\\/]PriceTag\.tsx\b

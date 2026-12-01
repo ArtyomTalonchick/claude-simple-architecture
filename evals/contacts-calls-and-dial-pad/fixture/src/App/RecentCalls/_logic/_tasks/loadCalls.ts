@@ -1,7 +1,7 @@
-import { useCallsStore, type Call } from '../../../_stores/useCallsStore';
+import { getCalls } from '../../../../lib/api';
+import { useCallsStore } from '../../../_stores/useCallsStore';
 
 export const loadCalls = async () => {
-  const response = await fetch('/api/calls');
-  const calls: Call[] = await response.json();
+  const calls = await getCalls();
   useCallsStore.setState({ calls });
 };

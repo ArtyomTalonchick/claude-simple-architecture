@@ -1,6 +1,6 @@
 {
   "apps": {
-    "shop": { "root": "src/Shop", "lib": "src/shop-lib", "stack": ["react"] },
-    "admin": { "root": "src/Admin", "lib": "src/admin-lib", "stack": ["react"] }
+    "shop": { "root": "src/Shop", "utils": "src/shop-utils", "stack": ["react"] },
+    "admin": { "root": "src/Admin", "utils": "src/admin-utils", "stack": ["react"] }
   }
 }

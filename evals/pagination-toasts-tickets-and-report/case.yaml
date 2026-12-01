@@ -1,6 +1,6 @@
 schema_version: "1.1"
 name: pagination-toasts-tickets-and-report
-description: Four units over a small lib folder — an archive with a ui-kit pagination that has its own two labels, a greeter that shows messages through a queue of the lib folder and its ui-kit list, a ticket board with two types in a types file, a report whose server call has two functions beside it — it must give no finding.
+description: Four units over a small ui-kit — an archive with a ui-kit pagination that has its own two labels, a greeter that shows messages through a queue of the ui-kit and its list, a ticket board with two types in a types file, a report whose server call has two functions beside it — it must give no finding.
 execution:
   timeout_seconds: 900
   allowed_tools: [Read, Glob, Grep]

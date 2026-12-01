@@ -1,6 +1,6 @@
 schema_version: "1.1"
 name: events-and-order-cards
-description: Five units over a folder of generic code, with four files wrong in that folder — a folder of hooks, a date function that imports a constant of the app, a card of an order among the generic components, a generic component with a text about events.
+description: Five units over the folders of generic code, with four files wrong in them — a folder of hooks, a date function that imports a constant of the app, a card of an order among the generic components, a generic component with a text about events.
 execution:
   timeout_seconds: 900
   allowed_tools: [Read, Glob, Grep]

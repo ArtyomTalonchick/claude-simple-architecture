@@ -2,4 +2,4 @@
 type: regex
 flags: m
 ---
-^\s*\d+\.\s[^\n]*?src[\\/]QuantityPicker[\\/]constants\.ts\b
+^\s*\d+\.\s[^\n]*?src[\\/]App[\\/]QuantityPicker[\\/]constants\.ts\b

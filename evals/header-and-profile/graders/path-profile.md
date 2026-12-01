@@ -2,4 +2,4 @@
 type: regex
 flags: m
 ---
-^\s*\d+\.\s[^\n]*?src[\\/]Profile[\\/]Profile\.tsx\b
+^\s*\d+\.\s[^\n]*?src[\\/]App[\\/]Profile[\\/]Profile\.tsx\b

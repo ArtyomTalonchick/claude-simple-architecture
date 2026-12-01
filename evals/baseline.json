@@ -1,337 +1,266 @@
 {
   "keptFormat": 1,
-  "commit": "c3b15c0",
+  "commit": "4bd5c16",
   "model": "claude-sonnet-5-5",
-  "date": "2026-11-29",
-  "claudeVersion": "2.1.332",
+  "date": "2026-12-01",
+  "claudeVersion": "2.1.333",
   "plugin": "simple-architecture 0.3.4",
   "invocations": [
     {
       "cases": "all",
-      "runs": 32,
+      "runs": 52,
       "concurrency": 8,
-      "durationSeconds": 193,
-      "costUsd": 7.5725,
-      "judgeCostUsd": 0.06
+      "durationSeconds": 375,
+      "costUsd": 10.6947,
+      "judgeCostUsd": 0.1266
     },
     {
-      "cases": "events-and-order-cards",
+      "cases": "contacts-calls-and-dial-pad",
+      "runs": 2,
+      "concurrency": 2,
+      "durationSeconds": 66,
+      "costUsd": 0.4467,
+      "judgeCostUsd": 0.0077
+    },
+    {
+      "cases": "four-small-units",
       "runs": 2,
       "concurrency": 2,
       "durationSeconds": 58,
-      "costUsd": 0.5409,
-      "judgeCostUsd": 0.0081
+      "costUsd": 0.385,
+      "judgeCostUsd": 0.0058
     },
     {
       "cases": "help-panel-two",
       "runs": 2,
       "concurrency": 2,
-      "durationSeconds": 52,
-      "costUsd": 0.4696,
-      "judgeCostUsd": 0.0053
+      "durationSeconds": 49,
+      "costUsd": 0.3582,
+      "judgeCostUsd": 0.0037
+    },
+    {
+      "cases": "nickname-and-comment-fields",
+      "runs": 2,
+      "concurrency": 2,
+      "durationSeconds": 33,
+      "costUsd": 0.3451,
+      "judgeCostUsd": 0
+    },
+    {
+      "cases": "welcome-banner",
+      "runs": 2,
+      "concurrency": 2,
+      "durationSeconds": 49,
+      "costUsd": 0.3133,
+      "judgeCostUsd": 0.0047
+    },
+    {
+      "cases": "filter-feedback-and-export",
+      "runs": 2,
+      "concurrency": 2,
+      "durationSeconds": 75,
+      "costUsd": 0.4559,
+      "judgeCostUsd": 0.0088
+    },
+    {
+      "cases": "gallery-notes-review-and-cart",
+      "runs": 2,
+      "concurrency": 2,
+      "durationSeconds": 74,
+      "costUsd": 0.4639,
+      "judgeCostUsd": 0.0071
     },
     {
       "cases": "markup-units",
       "runs": 2,
       "concurrency": 2,
-      "durationSeconds": 48,
-      "costUsd": 0.4057,
-      "judgeCostUsd": 0.0074
+      "durationSeconds": 55,
+      "costUsd": 0.3791,
+      "judgeCostUsd": 0.0061
     },
     {
-      "cases": "notes-and-sidebar",
+      "cases": "welcome-banner",
       "runs": 2,
       "concurrency": 2,
-      "durationSeconds": 68,
-      "costUsd": 0.5779,
-      "judgeCostUsd": 0.0083
-    },
-    {
-      "cases": "server-calls",
-      "runs": 2,
-      "concurrency": 2,
-      "durationSeconds": 53,
-      "costUsd": 0.509,
-      "judgeCostUsd": 0.0052
-    },
-    {
-      "cases": "topic-tabs",
-      "runs": 2,
-      "concurrency": 2,
-      "durationSeconds": 36,
-      "costUsd": 0.4708,
-      "judgeCostUsd": 0
-    },
-    {
-      "cases": "type-and-constant-files",
-      "runs": 2,
-      "concurrency": 2,
-      "durationSeconds": 46,
-      "costUsd": 0.4902,
-      "judgeCostUsd": 0.0043
-    },
-    {
-      "cases": "zustand-stores",
-      "runs": 2,
-      "concurrency": 2,
-      "durationSeconds": 51,
-      "costUsd": 0.5275,
-      "judgeCostUsd": 0.0047
-    },
-    {
-      "cases": "contacts-calls-and-dial-pad",
-      "runs": 1,
-      "concurrency": 1,
-      "durationSeconds": 60,
-      "costUsd": 0.2987,
-      "judgeCostUsd": 0.0016
-    },
-    {
-      "cases": "gallery-notes-review-and-cart",
-      "runs": 1,
-      "concurrency": 1,
-      "durationSeconds": 73,
-      "costUsd": 0.2668,
-      "judgeCostUsd": 0.0028
-    },
-    {
-      "cases": "items-drawer-and-reports",
-      "runs": 1,
-      "concurrency": 1,
-      "durationSeconds": 85,
-      "costUsd": 0.3126,
-      "judgeCostUsd": 0.0044
-    },
-    {
-      "cases": "pagination-toasts-tickets-and-report",
-      "runs": 1,
-      "concurrency": 1,
-      "durationSeconds": 41,
-      "costUsd": 0.2586,
-      "judgeCostUsd": 0
-    },
-    {
-      "cases": "playlist-cart-feedback-and-search",
-      "runs": 1,
-      "concurrency": 1,
-      "durationSeconds": 67,
-      "costUsd": 0.2785,
-      "judgeCostUsd": 0.0025
-    },
-    {
-      "cases": "polls-client-and-server",
-      "runs": 1,
-      "concurrency": 1,
-      "durationSeconds": 54,
-      "costUsd": 0.2532,
-      "judgeCostUsd": 0.001
-    },
-    {
-      "cases": "quote-search-and-countdown",
-      "runs": 1,
-      "concurrency": 1,
-      "durationSeconds": 59,
-      "costUsd": 0.2513,
-      "judgeCostUsd": 0.0027
-    },
-    {
-      "cases": "quotes-viewer-and-city-search",
-      "runs": 1,
-      "concurrency": 1,
-      "durationSeconds": 38,
-      "costUsd": 0.2475,
-      "judgeCostUsd": 0
-    },
-    {
-      "cases": "theme-sidebar-and-text-size",
-      "runs": 1,
-      "concurrency": 1,
-      "durationSeconds": 87,
-      "costUsd": 0.3392,
-      "judgeCostUsd": 0.004
-    },
-    {
-      "cases": "todo-list-stats-and-specs",
-      "runs": 1,
-      "concurrency": 1,
-      "durationSeconds": 46,
-      "costUsd": 0.2818,
-      "judgeCostUsd": 0
-    },
-    {
-      "cases": "zoom-feedback-and-density",
-      "runs": 1,
-      "concurrency": 1,
-      "durationSeconds": 67,
-      "costUsd": 0.3078,
-      "judgeCostUsd": 0.0025
-    },
-    {
-      "cases": "quote-search-and-countdown",
-      "runs": 2,
-      "concurrency": 2,
-      "durationSeconds": 60,
-      "costUsd": 0.5126,
-      "judgeCostUsd": 0.0081
-    },
-    {
-      "cases": "zoom-feedback-and-density",
-      "runs": 2,
-      "concurrency": 2,
-      "durationSeconds": 64,
-      "costUsd": 0.5925,
-      "judgeCostUsd": 0.0082
+      "durationSeconds": 43,
+      "costUsd": 0.3593,
+      "judgeCostUsd": 0.003
     }
   ],
   "cases": [
     { "name": "books-page", "runs": [
-      {"score":1,"passed":true,"findings":0,"durationSeconds":47,"costUsd":0.264,"graders":{"no-findings":true}}
+      {"score":1,"passed":true,"findings":0,"durationSeconds":56,"costUsd":0.2391,"graders":{"no-findings":true}}
     ] },
     { "name": "clock-rating-and-gallery", "runs": [
-      {"score":1,"passed":true,"findings":5,"durationSeconds":65,"costUsd":0.2799,"graders":{"findings-count":true,"path-chip":true,"path-format-time":true,"path-gallery-store":true,"path-hooks-folder":true,"path-rating-constants":true,"reason-chip":true,"reason-format-time":true,"reason-gallery-store":true,"reason-hooks-folder":true,"reason-rating-constants":true}}
+      {"score":1,"passed":true,"findings":5,"durationSeconds":82,"costUsd":0.2439,"graders":{"findings-count":true,"findings-list":true,"path-chip":true,"path-format-time":true,"path-gallery-store":true,"path-hooks-folder":true,"path-rating-constants":true,"reason-chip":true,"reason-format-time":true,"reason-gallery-store":true,"reason-hooks-folder":true,"reason-rating-constants":true}}
     ] },
     { "name": "contacts-calls-and-dial-pad", "runs": [
-      {"score":1,"passed":true,"findings":3,"durationSeconds":60,"costUsd":0.2987,"graders":{"findings-count":true,"no-finding-on-testing-folder":true,"no-finding-on-unit-specs":true,"path-calls-store":true,"path-contact-fixture":true,"path-dialed-number":true,"reason-calls-store":true,"reason-contact-fixture":true,"reason-dialed-number":true}}
+      {"score":0.9,"passed":false,"findings":3,"durationSeconds":64,"costUsd":0.2215,"graders":{"findings-count":true,"findings-list":true,"no-finding-on-testing-folder":true,"no-finding-on-unit-specs":true,"path-calls-store":true,"path-contact-fixture":true,"path-dialed-number":true,"reason-calls-store":true,"reason-contact-fixture":true,"reason-dialed-number":false}},
+      {"score":1,"passed":true,"findings":3,"durationSeconds":66,"costUsd":0.2224,"graders":{"findings-count":true,"findings-list":true,"no-finding-on-testing-folder":true,"no-finding-on-unit-specs":true,"path-calls-store":true,"path-contact-fixture":true,"path-dialed-number":true,"reason-calls-store":true,"reason-contact-fixture":true,"reason-dialed-number":true}},
+      {"score":1,"passed":true,"findings":3,"durationSeconds":65,"costUsd":0.2243,"graders":{"findings-count":true,"findings-list":true,"no-finding-on-testing-folder":true,"no-finding-on-unit-specs":true,"path-calls-store":true,"path-contact-fixture":true,"path-dialed-number":true,"reason-calls-store":true,"reason-contact-fixture":true,"reason-dialed-number":true}}
+    ] },
+    { "name": "counter-and-name-field", "runs": [
+      {"score":1,"passed":true,"findings":0,"durationSeconds":29,"costUsd":0.1713,"graders":{"first-line-names-no-addition":true,"first-line-version":true,"no-empty-warnings":true,"no-findings":true}}
     ] },
     { "name": "events-and-order-cards", "runs": [
-      {"score":0.89,"passed":false,"findings":6,"durationSeconds":60,"costUsd":0.2819,"graders":{"findings-count":false,"path-empty-state":true,"path-format-date":true,"path-hooks-folder":true,"path-order-card":true,"reason-empty-state":true,"reason-format-date":true,"reason-hooks-folder":true,"reason-order-card":true}},
-      {"score":1,"passed":true,"findings":4,"durationSeconds":57,"costUsd":0.2687,"graders":{"findings-count":true,"path-empty-state":true,"path-format-date":true,"path-hooks-folder":true,"path-order-card":true,"reason-empty-state":true,"reason-format-date":true,"reason-hooks-folder":true,"reason-order-card":true}},
-      {"score":1,"passed":true,"findings":4,"durationSeconds":57,"costUsd":0.2723,"graders":{"findings-count":true,"path-empty-state":true,"path-format-date":true,"path-hooks-folder":true,"path-order-card":true,"reason-empty-state":true,"reason-format-date":true,"reason-hooks-folder":true,"reason-order-card":true}}
+      {"score":1,"passed":true,"findings":4,"durationSeconds":70,"costUsd":0.2388,"graders":{"findings-count":true,"findings-list":true,"path-empty-state":true,"path-format-date":true,"path-hooks-folder":true,"path-order-card":true,"reason-empty-state":true,"reason-format-date":true,"reason-hooks-folder":true,"reason-order-card":true}}
     ] },
     { "name": "faq-and-open-counter", "runs": [
-      {"score":1,"passed":true,"findings":0,"durationSeconds":35,"costUsd":0.2506,"graders":{"no-finding-on-reads":true,"no-findings":true}}
+      {"score":1,"passed":true,"findings":0,"durationSeconds":36,"costUsd":0.2004,"graders":{"no-finding-on-reads":true,"no-findings":true}}
     ] },
     { "name": "filter-feedback-and-export", "runs": [
-      {"score":1,"passed":true,"findings":4,"durationSeconds":63,"costUsd":0.2731,"graders":{"findings-count":true,"path-csv-row":true,"path-helpers-folder":true,"path-send-feedback":true,"path-use-counter":true,"reason-csv-row":true,"reason-helpers-folder":true,"reason-send-feedback":true,"reason-use-counter":true}}
+      {"score":0.8,"passed":false,"findings":5,"durationSeconds":81,"costUsd":0.2526,"graders":{"findings-count":false,"findings-list":false,"path-csv-row":true,"path-helpers-folder":true,"path-send-feedback":true,"path-use-counter":true,"reason-csv-row":true,"reason-helpers-folder":true,"reason-send-feedback":true,"reason-use-counter":true}},
+      {"score":1,"passed":true,"findings":4,"durationSeconds":75,"costUsd":0.2265,"graders":{"findings-count":true,"findings-list":true,"path-csv-row":true,"path-helpers-folder":true,"path-send-feedback":true,"path-use-counter":true,"reason-csv-row":true,"reason-helpers-folder":true,"reason-send-feedback":true,"reason-use-counter":true}},
+      {"score":1,"passed":true,"findings":4,"durationSeconds":69,"costUsd":0.2294,"graders":{"findings-count":true,"findings-list":true,"path-csv-row":true,"path-helpers-folder":true,"path-send-feedback":true,"path-use-counter":true,"reason-csv-row":true,"reason-helpers-folder":true,"reason-send-feedback":true,"reason-use-counter":true}}
     ] },
     { "name": "four-small-units", "runs": [
-      {"score":1,"passed":true,"findings":4,"durationSeconds":45,"costUsd":0.2367,"graders":{"findings-count":true,"path-cart-constants":true,"path-order-total":true,"path-price-tag":true,"path-profile-card":true,"reason-cart-constants":true,"reason-order-total":true,"reason-price-tag":true,"reason-profile-card":true}}
+      {"score":0.9,"passed":false,"findings":4,"durationSeconds":57,"costUsd":0.1998,"graders":{"findings-count":true,"findings-list":true,"path-cart-constants":true,"path-order-total":true,"path-price-tag":true,"path-profile-card":true,"reason-cart-constants":true,"reason-order-total":false,"reason-price-tag":true,"reason-profile-card":true}},
+      {"score":1,"passed":true,"findings":4,"durationSeconds":56,"costUsd":0.1881,"graders":{"findings-count":true,"findings-list":true,"path-cart-constants":true,"path-order-total":true,"path-price-tag":true,"path-profile-card":true,"reason-cart-constants":true,"reason-order-total":true,"reason-price-tag":true,"reason-profile-card":true}},
+      {"score":1,"passed":true,"findings":4,"durationSeconds":58,"costUsd":0.1969,"graders":{"findings-count":true,"findings-list":true,"path-cart-constants":true,"path-order-total":true,"path-price-tag":true,"path-profile-card":true,"reason-cart-constants":true,"reason-order-total":true,"reason-price-tag":true,"reason-profile-card":true}}
     ] },
     { "name": "fruit-list-and-badge", "runs": [
-      {"score":1,"passed":true,"findings":0,"durationSeconds":31,"costUsd":0.2261,"graders":{"no-findings":true}}
+      {"score":1,"passed":true,"findings":0,"durationSeconds":30,"costUsd":0.1707,"graders":{"no-findings":true}}
     ] },
     { "name": "gallery-notes-review-and-cart", "runs": [
-      {"score":1,"passed":true,"findings":4,"durationSeconds":73,"costUsd":0.2668,"graders":{"findings-count":true,"path-cart-store":true,"path-note-list":true,"path-stars-text":true,"path-tile":true,"reason-cart-store":true,"reason-note-list":true,"reason-stars-text":true,"reason-tile":true}}
+      {"score":0.9,"passed":false,"findings":4,"durationSeconds":67,"costUsd":0.2233,"graders":{"findings-count":true,"findings-list":true,"path-cart-store":true,"path-note-list":true,"path-stars-text":true,"path-tile":true,"reason-cart-store":true,"reason-note-list":false,"reason-stars-text":true,"reason-tile":true}},
+      {"score":1,"passed":true,"findings":4,"durationSeconds":67,"costUsd":0.2277,"graders":{"findings-count":true,"findings-list":true,"path-cart-store":true,"path-note-list":true,"path-stars-text":true,"path-tile":true,"reason-cart-store":true,"reason-note-list":true,"reason-stars-text":true,"reason-tile":true}},
+      {"score":0.8,"passed":false,"findings":5,"durationSeconds":73,"costUsd":0.2362,"graders":{"findings-count":false,"findings-list":false,"path-cart-store":true,"path-note-list":true,"path-stars-text":true,"path-tile":true,"reason-cart-store":true,"reason-note-list":true,"reason-stars-text":true,"reason-tile":true}}
     ] },
     { "name": "header-and-profile", "runs": [
-      {"score":1,"passed":true,"findings":2,"durationSeconds":32,"costUsd":0.159,"graders":{"findings-count":true,"path-avatar":true,"path-profile":true,"reason-avatar":true,"reason-profile":true}}
+      {"score":1,"passed":true,"findings":2,"durationSeconds":45,"costUsd":0.1841,"graders":{"findings-count":true,"findings-list":true,"path-avatar":true,"path-profile":true,"reason-avatar":true,"reason-profile":true}}
     ] },
     { "name": "help-panel-one", "runs": [
-      {"score":1,"passed":true,"findings":0,"durationSeconds":31,"costUsd":0.2326,"graders":{"no-findings":true}}
+      {"score":1,"passed":true,"findings":0,"durationSeconds":32,"costUsd":0.1794,"graders":{"first-line-names-no-addition":true,"no-findings":true}}
     ] },
     { "name": "help-panel-two", "runs": [
-      {"score":0.86,"passed":false,"findings":4,"durationSeconds":47,"costUsd":0.214,"graders":{"findings-count":false,"path-button-presenter":true,"path-panel-presenter":true,"path-store":true,"reason-button-presenter":true,"reason-panel-presenter":true,"reason-store":true}},
-      {"score":0.86,"passed":false,"findings":4,"durationSeconds":44,"costUsd":0.2482,"graders":{"findings-count":false,"path-button-presenter":true,"path-panel-presenter":true,"path-store":true,"reason-button-presenter":true,"reason-panel-presenter":true,"reason-store":true}},
-      {"score":0.86,"passed":false,"findings":8,"durationSeconds":52,"costUsd":0.2213,"graders":{"findings-count":false,"path-button-presenter":true,"path-panel-presenter":true,"path-store":true,"reason-button-presenter":true,"reason-panel-presenter":true,"reason-store":true}}
+      {"score":0.88,"passed":false,"findings":3,"durationSeconds":54,"costUsd":0.2042,"graders":{"first-line-names-closed-store-access":true,"no-finding-elsewhere":false,"path-button-presenter":true,"path-panel-presenter":true,"path-store":true,"reason-button-presenter":true,"reason-panel-presenter":true,"reason-store":true}},
+      {"score":1,"passed":true,"findings":3,"durationSeconds":48,"costUsd":0.1997,"graders":{"first-line-names-closed-store-access":true,"no-finding-elsewhere":true,"path-button-presenter":true,"path-panel-presenter":true,"path-store":true,"reason-button-presenter":true,"reason-panel-presenter":true,"reason-store":true}},
+      {"score":0.88,"passed":false,"findings":3,"durationSeconds":49,"costUsd":0.1585,"graders":{"first-line-names-closed-store-access":false,"no-finding-elsewhere":true,"path-button-presenter":true,"path-panel-presenter":true,"path-store":true,"reason-button-presenter":true,"reason-panel-presenter":true,"reason-store":true}}
     ] },
     { "name": "hooks-and-functions", "runs": [
-      {"score":1,"passed":true,"findings":3,"durationSeconds":43,"costUsd":0.2233,"graders":{"findings-count":true,"path-format-date":true,"path-lamp-state":true,"path-saved-name":true,"reason-format-date":true,"reason-lamp-state":true,"reason-saved-name":true}}
+      {"score":1,"passed":true,"findings":3,"durationSeconds":50,"costUsd":0.1842,"graders":{"findings-count":true,"findings-list":true,"path-format-date":true,"path-lamp-state":true,"path-saved-name":true,"reason-format-date":true,"reason-lamp-state":true,"reason-saved-name":true}}
     ] },
     { "name": "items-drawer-and-reports", "runs": [
-      {"score":1,"passed":true,"findings":3,"durationSeconds":85,"costUsd":0.3126,"graders":{"findings-count":true,"path-drawer-store":true,"path-send-report":true,"path-stock-label":true,"reason-drawer-store":true,"reason-send-report":true,"reason-stock-label":true,"set-key-folders-logic":true,"set-key-stores":true,"set-key-tasks":true}}
+      {"score":1,"passed":true,"findings":3,"durationSeconds":97,"costUsd":0.2423,"graders":{"findings-count":true,"findings-list":true,"path-drawer-store":true,"path-send-report":true,"path-stock-label":true,"reason-drawer-store":true,"reason-send-report":true,"reason-stock-label":true,"set-key-folders-logic":true,"set-key-stores":true,"set-key-tasks":true}}
+    ] },
+    { "name": "layout-note-and-trial-button", "runs": [
+      {"score":1,"passed":true,"findings":2,"durationSeconds":47,"costUsd":0.1907,"graders":{"findings-count":true,"findings-list":true,"path-layout-note":true,"path-send-json":true,"reason-layout-note":true,"reason-send-json":true}}
     ] },
     { "name": "markup-units", "runs": [
-      {"score":0.89,"passed":false,"findings":4,"durationSeconds":44,"costUsd":0.2256,"graders":{"findings-count":true,"path-draft-note":true,"path-photo-frame":false,"path-title-field":true,"path-user-badge":true,"reason-draft-note":true,"reason-photo-frame":true,"reason-title-field":true,"reason-user-badge":true}},
-      {"score":1,"passed":true,"findings":4,"durationSeconds":44,"costUsd":0.228,"graders":{"findings-count":true,"path-draft-note":true,"path-photo-frame":true,"path-title-field":true,"path-user-badge":true,"reason-draft-note":true,"reason-photo-frame":true,"reason-title-field":true,"reason-user-badge":true}},
-      {"score":1,"passed":true,"findings":4,"durationSeconds":48,"costUsd":0.1777,"graders":{"findings-count":true,"path-draft-note":true,"path-photo-frame":true,"path-title-field":true,"path-user-badge":true,"reason-draft-note":true,"reason-photo-frame":true,"reason-title-field":true,"reason-user-badge":true}}
+      {"score":0.9,"passed":false,"findings":4,"durationSeconds":55,"costUsd":0.1839,"graders":{"findings-count":true,"findings-list":true,"path-draft-note":true,"path-photo-frame":true,"path-title-field":true,"path-user-badge":true,"reason-draft-note":false,"reason-photo-frame":true,"reason-title-field":true,"reason-user-badge":true}},
+      {"score":1,"passed":true,"findings":4,"durationSeconds":55,"costUsd":0.187,"graders":{"findings-count":true,"findings-list":true,"path-draft-note":true,"path-photo-frame":true,"path-title-field":true,"path-user-badge":true,"reason-draft-note":true,"reason-photo-frame":true,"reason-title-field":true,"reason-user-badge":true}},
+      {"score":1,"passed":true,"findings":4,"durationSeconds":55,"costUsd":0.1921,"graders":{"findings-count":true,"findings-list":true,"path-draft-note":true,"path-photo-frame":true,"path-title-field":true,"path-user-badge":true,"reason-draft-note":true,"reason-photo-frame":true,"reason-title-field":true,"reason-user-badge":true}}
     ] },
     { "name": "messages-and-help-page", "runs": [
-      {"score":1,"passed":true,"findings":0,"durationSeconds":39,"costUsd":0.2488,"graders":{"no-findings":true}}
+      {"score":1,"passed":true,"findings":0,"durationSeconds":39,"costUsd":0.1997,"graders":{"no-findings":true}}
     ] },
     { "name": "nickname-and-comment-fields", "runs": [
-      {"score":1,"passed":true,"findings":0,"durationSeconds":30,"costUsd":0.2231,"graders":{"no-finding-on-function":true,"no-finding-on-schema":true,"no-findings":true}}
+      {"score":0,"passed":false,"findings":null,"durationSeconds":33,"costUsd":0.1787,"graders":{"no-finding-on-function":false,"no-finding-on-schema":false,"no-findings":false}},
+      {"score":1,"passed":true,"findings":0,"durationSeconds":31,"costUsd":0.1691,"graders":{"no-finding-on-function":true,"no-finding-on-schema":true,"no-findings":true}},
+      {"score":1,"passed":true,"findings":0,"durationSeconds":32,"costUsd":0.176,"graders":{"no-finding-on-function":true,"no-finding-on-schema":true,"no-findings":true}}
     ] },
     { "name": "notes-and-sidebar", "runs": [
-      {"score":0.89,"passed":false,"findings":4,"durationSeconds":62,"costUsd":0.2782,"graders":{"findings-count":true,"path-export-notes":true,"path-helpers-folder":true,"path-note-filter":false,"path-sidebar-store":true,"reason-export-notes":true,"reason-helpers-folder":true,"reason-note-filter":true,"reason-sidebar-store":true}},
-      {"score":1,"passed":true,"findings":4,"durationSeconds":68,"costUsd":0.2942,"graders":{"findings-count":true,"path-export-notes":true,"path-helpers-folder":true,"path-note-filter":true,"path-sidebar-store":true,"reason-export-notes":true,"reason-helpers-folder":true,"reason-note-filter":true,"reason-sidebar-store":true}},
-      {"score":1,"passed":true,"findings":4,"durationSeconds":62,"costUsd":0.2837,"graders":{"findings-count":true,"path-export-notes":true,"path-helpers-folder":true,"path-note-filter":true,"path-sidebar-store":true,"reason-export-notes":true,"reason-helpers-folder":true,"reason-note-filter":true,"reason-sidebar-store":true}}
+      {"score":1,"passed":true,"findings":4,"durationSeconds":71,"costUsd":0.2291,"graders":{"findings-count":true,"findings-list":true,"path-export-notes":true,"path-helpers-folder":true,"path-note-filter":true,"path-sidebar-store":true,"reason-export-notes":true,"reason-helpers-folder":true,"reason-note-filter":true,"reason-sidebar-store":true}}
+    ] },
+    { "name": "notes-server", "runs": [
+      {"score":1,"passed":true,"findings":0,"durationSeconds":32,"costUsd":0.153,"graders":{"first-line-names-no-ui":true,"first-line-version":true,"no-findings":true,"warning-defaults":true,"warning-names-config":true}}
     ] },
     { "name": "order-board", "runs": [
-      {"score":1,"passed":true,"findings":0,"durationSeconds":32,"costUsd":0.2233,"graders":{"no-findings":true}}
+      {"score":1,"passed":true,"findings":0,"durationSeconds":30,"costUsd":0.1791,"graders":{"no-findings":true}}
+    ] },
+    { "name": "order-summary-and-cart-bar", "runs": [
+      {"score":1,"passed":true,"findings":0,"durationSeconds":41,"costUsd":0.2146,"graders":{"no-finding-on-is-paid-order":true,"no-findings":true}}
     ] },
     { "name": "orders-and-notes-server", "runs": [
-      {"score":1,"passed":true,"findings":1,"durationSeconds":30,"costUsd":0.1854,"graders":{"findings-count":true,"path-orders":true,"reason-orders":true}}
+      {"score":1,"passed":true,"findings":1,"durationSeconds":34,"costUsd":0.1638,"graders":{"findings-count":true,"findings-list":true,"path-orders":true,"reason-orders":true}}
     ] },
     { "name": "pager-and-sign-out", "runs": [
-      {"score":1,"passed":true,"findings":0,"durationSeconds":32,"costUsd":0.242,"graders":{"no-findings":true}}
+      {"score":1,"passed":true,"findings":0,"durationSeconds":40,"costUsd":0.206,"graders":{"no-findings":true}}
     ] },
     { "name": "pagination-toasts-tickets-and-report", "runs": [
-      {"score":1,"passed":true,"findings":0,"durationSeconds":41,"costUsd":0.2586,"graders":{"no-finding-on-filter-types":true,"no-finding-on-pagination-labels":true,"no-finding-on-report-functions":true,"no-finding-on-toasts-store":true,"no-findings":true}}
+      {"score":1,"passed":true,"findings":0,"durationSeconds":51,"costUsd":0.2376,"graders":{"no-finding-on-filter-types":true,"no-finding-on-pagination-labels":true,"no-finding-on-report-functions":true,"no-finding-on-toasts-store":true,"no-findings":true}}
+    ] },
+    { "name": "paid-orders-and-cart-total", "runs": [
+      {"score":1,"passed":true,"findings":2,"durationSeconds":53,"costUsd":0.2199,"graders":{"findings-count":true,"findings-list":true,"path-cart-total":true,"path-is-paid-order":true,"reason-cart-total":true,"reason-is-paid-order":true}}
+    ] },
+    { "name": "photo-grid-and-share-link", "runs": [
+      {"score":1,"passed":true,"findings":0,"durationSeconds":41,"costUsd":0.2139,"graders":{"first-line-names-closed-store-access":true,"no-finding-on-share-link":true,"no-finding-on-spec":true,"no-findings":true}}
     ] },
     { "name": "playlist-cart-feedback-and-search", "runs": [
-      {"score":1,"passed":true,"findings":4,"durationSeconds":67,"costUsd":0.2785,"graders":{"findings-count":true,"path-article-search":true,"path-clear-cart":true,"path-playlist":true,"path-send-feedback-hook":true,"reason-article-search":true,"reason-clear-cart":true,"reason-playlist":true,"reason-send-feedback-hook":true}}
+      {"score":1,"passed":true,"findings":4,"durationSeconds":64,"costUsd":0.2423,"graders":{"findings-count":true,"findings-list":true,"path-article-search":true,"path-clear-cart":true,"path-playlist":true,"path-send-feedback-hook":true,"reason-article-search":true,"reason-clear-cart":true,"reason-playlist":true,"reason-send-feedback-hook":true}}
     ] },
     { "name": "polls-client-and-server", "runs": [
-      {"score":1,"passed":true,"findings":3,"durationSeconds":54,"costUsd":0.2532,"graders":{"findings-count":true,"no-finding-on-is-open-poll":true,"no-finding-on-poll-type":true,"path-format-votes":true,"path-load-polls":true,"path-vote-log-store":true,"reason-format-votes":true,"reason-load-polls":true,"reason-vote-log-store":true}}
+      {"score":1,"passed":true,"findings":3,"durationSeconds":62,"costUsd":0.2221,"graders":{"findings-count":true,"findings-list":true,"first-line-names-no-ui":true,"first-line-names-several-apps":true,"no-finding-on-is-open-poll":true,"no-finding-on-poll-type":true,"path-format-votes":true,"path-load-polls":true,"path-vote-log-store":true,"reason-format-votes":true,"reason-load-polls":true,"reason-vote-log-store":true}}
     ] },
     { "name": "price-list-cart-and-inbox", "runs": [
-      {"score":1,"passed":true,"findings":4,"durationSeconds":77,"costUsd":0.3127,"graders":{"findings-count":true,"path-cart-line":true,"path-inbox":true,"path-order-type":true,"path-price-label":true,"reason-cart-line":true,"reason-inbox":true,"reason-order-type":true,"reason-price-label":true}}
+      {"score":1,"passed":true,"findings":4,"durationSeconds":76,"costUsd":0.2417,"graders":{"findings-count":true,"findings-list":true,"path-cart-line":true,"path-inbox":true,"path-order-type":true,"path-price-label":true,"reason-cart-line":true,"reason-inbox":true,"reason-order-type":true,"reason-price-label":true}}
     ] },
     { "name": "quantity-picker", "runs": [
-      {"score":1,"passed":true,"findings":1,"durationSeconds":34,"costUsd":0.1462,"graders":{"findings-count":true,"path-constants":true,"reason-constants":true,"warning-exception":true,"warning-names-file":true}}
+      {"score":1,"passed":true,"findings":1,"durationSeconds":44,"costUsd":0.1783,"graders":{"findings-count":true,"findings-list":true,"path-constants":true,"reason-constants":true,"warning-exception":true,"warning-names-file":true}}
     ] },
     { "name": "quote-search-and-countdown", "runs": [
-      {"score":0.89,"passed":false,"findings":5,"durationSeconds":59,"costUsd":0.2513,"graders":{"findings-count":false,"path-countdown":true,"path-lib-tasks":true,"path-quote-presenter":true,"path-search-bar":true,"reason-countdown":true,"reason-lib-tasks":true,"reason-quote-presenter":true,"reason-search-bar":true}},
-      {"score":0.89,"passed":false,"findings":5,"durationSeconds":60,"costUsd":0.2647,"graders":{"findings-count":false,"path-countdown":true,"path-lib-tasks":true,"path-quote-presenter":true,"path-search-bar":true,"reason-countdown":true,"reason-lib-tasks":true,"reason-quote-presenter":true,"reason-search-bar":true}},
-      {"score":0.89,"passed":false,"findings":5,"durationSeconds":54,"costUsd":0.248,"graders":{"findings-count":false,"path-countdown":true,"path-lib-tasks":true,"path-quote-presenter":true,"path-search-bar":true,"reason-countdown":true,"reason-lib-tasks":true,"reason-quote-presenter":true,"reason-search-bar":true}}
+      {"score":1,"passed":true,"findings":4,"durationSeconds":72,"costUsd":0.2093,"graders":{"findings-count":true,"findings-list":true,"path-countdown":true,"path-lib-tasks":true,"path-quote-presenter":true,"path-search-bar":true,"reason-countdown":true,"reason-lib-tasks":true,"reason-quote-presenter":true,"reason-search-bar":true}}
     ] },
     { "name": "quotes-viewer-and-city-search", "runs": [
-      {"score":1,"passed":true,"findings":0,"durationSeconds":37,"costUsd":0.2475,"graders":{"no-finding-on-delayed-search":true,"no-finding-on-index-reset":true,"no-finding-on-resize-wait":true,"no-findings":true}}
+      {"score":1,"passed":true,"findings":0,"durationSeconds":45,"costUsd":0.217,"graders":{"no-finding-on-delayed-search":true,"no-finding-on-index-reset":true,"no-finding-on-resize-wait":true,"no-findings":true}}
+    ] },
+    { "name": "search-box-price-tag-and-drafts", "runs": [
+      {"score":1,"passed":true,"findings":3,"durationSeconds":54,"costUsd":0.1955,"graders":{"findings-count":true,"findings-list":true,"first-line-version":true,"path-drafts-store":true,"path-price-tag-presenter":true,"path-search-parts":true,"reason-drafts-store":true,"reason-price-tag-presenter":true,"reason-search-parts":true}}
     ] },
     { "name": "server-calls", "runs": [
-      {"score":0.89,"passed":false,"findings":7,"durationSeconds":53,"costUsd":0.2582,"graders":{"findings-count":false,"path-article-list":true,"path-newsletter":true,"path-select-topic":true,"path-sign-out":true,"reason-article-list":true,"reason-newsletter":true,"reason-select-topic":true,"reason-sign-out":true}},
-      {"score":1,"passed":true,"findings":4,"durationSeconds":52,"costUsd":0.2575,"graders":{"findings-count":true,"path-article-list":true,"path-newsletter":true,"path-select-topic":true,"path-sign-out":true,"reason-article-list":true,"reason-newsletter":true,"reason-select-topic":true,"reason-sign-out":true}},
-      {"score":1,"passed":true,"findings":4,"durationSeconds":48,"costUsd":0.2514,"graders":{"findings-count":true,"path-article-list":true,"path-newsletter":true,"path-select-topic":true,"path-sign-out":true,"reason-article-list":true,"reason-newsletter":true,"reason-select-topic":true,"reason-sign-out":true}}
+      {"score":1,"passed":true,"findings":4,"durationSeconds":62,"costUsd":0.2102,"graders":{"findings-count":true,"findings-list":true,"path-article-list":true,"path-newsletter":true,"path-select-topic":true,"path-sign-out":true,"reason-article-list":true,"reason-newsletter":true,"reason-select-topic":true,"reason-sign-out":true}}
     ] },
     { "name": "shop-and-admin-apps", "runs": [
-      {"score":1,"passed":true,"findings":0,"durationSeconds":35,"costUsd":0.2371,"graders":{"no-finding-on-start-file":true,"no-findings":true,"warning-names-start-file":true,"warning-not-checked":true,"warning-reason":true}}
+      {"score":1,"passed":true,"findings":0,"durationSeconds":45,"costUsd":0.1884,"graders":{"no-finding-on-start-file":true,"no-findings":true,"warning-names-start-file":true,"warning-not-checked":true,"warning-reason":true}}
     ] },
     { "name": "shop-and-cart", "runs": [
-      {"score":1,"passed":true,"findings":0,"durationSeconds":37,"costUsd":0.2537,"graders":{"no-findings":true}}
+      {"score":1,"passed":true,"findings":0,"durationSeconds":46,"costUsd":0.2073,"graders":{"no-findings":true}}
     ] },
     { "name": "sidebar-and-search", "runs": [
-      {"score":1,"passed":true,"findings":0,"durationSeconds":38,"costUsd":0.2493,"graders":{"no-findings":true}}
+      {"score":1,"passed":true,"findings":0,"durationSeconds":43,"costUsd":0.2057,"graders":{"no-findings":true}}
     ] },
     { "name": "sign-in-client-and-server", "runs": [
-      {"score":1,"passed":true,"findings":0,"durationSeconds":34,"costUsd":0.2432,"graders":{"no-finding-on-schema":true,"no-findings":true}}
+      {"score":1,"passed":true,"findings":0,"durationSeconds":43,"costUsd":0.2177,"graders":{"first-line-names-no-ui":true,"first-line-names-several-apps":true,"no-finding-on-schema":true,"no-findings":true}}
+    ] },
+    { "name": "sign-up-help-panel-and-notices", "runs": [
+      {"score":1,"passed":true,"findings":3,"durationSeconds":63,"costUsd":0.2295,"graders":{"findings-count":true,"findings-list":true,"first-line-names-schemas":true,"first-line-names-translation-texts":true,"first-line-names-ui-kit-state":true,"first-line-version":true,"no-finding-on-greeting":true,"no-finding-on-toaster":true,"path-help-panel":true,"path-notice-count":true,"path-sign-up-schemas":true,"reason-help-panel":true,"reason-notice-count":true,"reason-sign-up-schemas":true}}
     ] },
     { "name": "stepper-and-stopwatch", "runs": [
-      {"score":1,"passed":true,"findings":0,"durationSeconds":29,"costUsd":0.224,"graders":{"no-findings":true}}
+      {"score":1,"passed":true,"findings":0,"durationSeconds":29,"costUsd":0.1727,"graders":{"no-findings":true}}
     ] },
     { "name": "theme-sidebar-and-text-size", "runs": [
-      {"score":1,"passed":true,"findings":5,"durationSeconds":87,"costUsd":0.3392,"graders":{"findings-count":true,"path-sections-reads":true,"path-sidebar-writes":true,"path-tags-reads":true,"path-text-size-reads":true,"path-theme-index":true,"reason-sections-reads":true,"reason-sidebar-writes":true,"reason-tags-reads":true,"reason-text-size-reads":true,"reason-theme-index":true}}
+      {"score":1,"passed":true,"findings":5,"durationSeconds":85,"costUsd":0.275,"graders":{"findings-count":true,"findings-list":true,"path-sections-reads":true,"path-sidebar-writes":true,"path-tags-reads":true,"path-text-size-reads":true,"path-theme-index":true,"reason-sections-reads":true,"reason-sidebar-writes":true,"reason-tags-reads":true,"reason-text-size-reads":true,"reason-theme-index":true}}
     ] },
     { "name": "tickets-server", "runs": [
-      {"score":1,"passed":true,"findings":0,"durationSeconds":29,"costUsd":0.1866,"graders":{"no-findings":true}}
+      {"score":1,"passed":true,"findings":0,"durationSeconds":32,"costUsd":0.1635,"graders":{"first-line-names-no-ui":true,"no-findings":true}}
     ] },
     { "name": "todo-list-stats-and-specs", "runs": [
-      {"score":1,"passed":true,"findings":0,"durationSeconds":46,"costUsd":0.2818,"graders":{"no-finding-on-hook-folder":true,"no-finding-on-spec-files":true,"no-finding-on-testing-folder":true,"no-finding-on-unit-store":true,"no-findings":true}}
+      {"score":1,"passed":true,"findings":0,"durationSeconds":45,"costUsd":0.213,"graders":{"no-finding-on-hook-folder":true,"no-finding-on-spec-files":true,"no-finding-on-testing-folder":true,"no-finding-on-unit-store":true,"no-findings":true}}
     ] },
     { "name": "toolbar-about-and-notes", "runs": [
-      {"score":1,"passed":true,"findings":4,"durationSeconds":55,"costUsd":0.2526,"graders":{"findings-count":true,"path-about-page":true,"path-save-note":true,"path-spoiler":true,"path-toolbar":true,"reason-about-page":true,"reason-save-note":true,"reason-spoiler":true,"reason-toolbar":true}}
+      {"score":1,"passed":true,"findings":4,"durationSeconds":66,"costUsd":0.2099,"graders":{"findings-count":true,"findings-list":true,"path-about-page":true,"path-save-note":true,"path-spoiler":true,"path-toolbar":true,"reason-about-page":true,"reason-save-note":true,"reason-spoiler":true,"reason-toolbar":true}}
     ] },
     { "name": "topic-tabs", "runs": [
-      {"score":0,"passed":false,"findings":null,"durationSeconds":36,"costUsd":0.2369,"graders":{"no-findings":false}},
-      {"score":1,"passed":true,"findings":0,"durationSeconds":36,"costUsd":0.2434,"graders":{"no-findings":true}},
-      {"score":0,"passed":false,"findings":null,"durationSeconds":35,"costUsd":0.2274,"graders":{"no-findings":false}}
+      {"score":1,"passed":true,"findings":0,"durationSeconds":41,"costUsd":0.1935,"graders":{"no-findings":true}}
     ] },
     { "name": "type-and-constant-files", "runs": [
-      {"score":0.86,"passed":false,"findings":4,"durationSeconds":45,"costUsd":0.237,"graders":{"findings-count":false,"path-open-options":true,"path-page-size":true,"path-sort-key":true,"reason-open-options":true,"reason-page-size":true,"reason-sort-key":true}},
-      {"score":0.71,"passed":false,"findings":4,"durationSeconds":44,"costUsd":0.2469,"graders":{"findings-count":false,"path-open-options":true,"path-page-size":true,"path-sort-key":true,"reason-open-options":true,"reason-page-size":true,"reason-sort-key":false}},
-      {"score":0.86,"passed":false,"findings":4,"durationSeconds":45,"costUsd":0.2433,"graders":{"findings-count":false,"path-open-options":true,"path-page-size":true,"path-sort-key":true,"reason-open-options":true,"reason-page-size":true,"reason-sort-key":true}}
+      {"score":1,"passed":true,"findings":3,"durationSeconds":47,"costUsd":0.1831,"graders":{"findings-count":true,"findings-list":true,"path-open-options":true,"path-page-size":true,"path-sort-key":true,"reason-open-options":true,"reason-page-size":true,"reason-sort-key":true}}
     ] },
     { "name": "welcome-banner", "runs": [
-      {"score":1,"passed":true,"findings":0,"durationSeconds":42,"costUsd":0.215,"graders":{"no-findings":true,"set-key-max-file-lines":true,"set-key-root":true,"set-key-store-access":true}}
+      {"score":0.86,"passed":false,"findings":0,"durationSeconds":37,"costUsd":0.1587,"graders":{"first-line-version":true,"no-empty-warnings":true,"no-findings":true,"no-rule-file-not-read":true,"set-key-max-file-lines":true,"set-key-root":false,"set-key-store-access":true}},
+      {"score":1,"passed":true,"findings":0,"durationSeconds":36,"costUsd":0.1531,"graders":{"first-line-version":true,"no-empty-warnings":true,"no-findings":true,"no-rule-file-not-read":true,"set-key-max-file-lines":true,"set-key-root":true,"set-key-store-access":true}},
+      {"score":0.57,"passed":false,"findings":0,"durationSeconds":49,"costUsd":0.1602,"graders":{"first-line-version":true,"no-empty-warnings":true,"no-findings":true,"no-rule-file-not-read":true,"set-key-max-file-lines":false,"set-key-root":false,"set-key-store-access":false}},
+      {"score":1,"passed":true,"findings":0,"durationSeconds":36,"costUsd":0.1765,"graders":{"first-line-version":true,"no-empty-warnings":true,"no-findings":true,"no-rule-file-not-read":true,"set-key-max-file-lines":true,"set-key-root":true,"set-key-store-access":true}},
+      {"score":1,"passed":true,"findings":0,"durationSeconds":43,"costUsd":0.1827,"graders":{"first-line-version":true,"no-empty-warnings":true,"no-findings":true,"no-rule-file-not-read":true,"set-key-max-file-lines":true,"set-key-root":true,"set-key-store-access":true}}
+    ] },
+    { "name": "window-width-and-trial-start", "runs": [
+      {"score":1,"passed":true,"findings":0,"durationSeconds":36,"costUsd":0.1838,"graders":{"no-finding-on-layout-note":true,"no-finding-on-window-module":true,"no-findings":true}}
     ] },
     { "name": "zoom-feedback-and-density", "runs": [
-      {"score":0.86,"passed":false,"findings":5,"durationSeconds":67,"costUsd":0.3078,"graders":{"findings-count":false,"path-density-writes":true,"path-send-feedback":true,"path-zoom-presenter":true,"reason-density-writes":true,"reason-send-feedback":true,"reason-zoom-presenter":true}},
-      {"score":0.86,"passed":false,"findings":4,"durationSeconds":64,"costUsd":0.2966,"graders":{"findings-count":false,"path-density-writes":true,"path-send-feedback":true,"path-zoom-presenter":true,"reason-density-writes":true,"reason-send-feedback":true,"reason-zoom-presenter":true}},
-      {"score":0.86,"passed":false,"findings":4,"durationSeconds":62,"costUsd":0.2959,"graders":{"findings-count":false,"path-density-writes":true,"path-send-feedback":true,"path-zoom-presenter":true,"reason-density-writes":true,"reason-send-feedback":true,"reason-zoom-presenter":true}}
+      {"score":0.75,"passed":false,"findings":4,"durationSeconds":69,"costUsd":0.251,"graders":{"findings-count":false,"findings-list":false,"path-density-writes":true,"path-send-feedback":true,"path-zoom-presenter":true,"reason-density-writes":true,"reason-send-feedback":true,"reason-zoom-presenter":true}}
     ] },
     { "name": "zustand-stores", "runs": [
-      {"score":0.86,"passed":false,"findings":5,"durationSeconds":48,"costUsd":0.2526,"graders":{"findings-count":false,"path-headlines-store":true,"path-search-store":true,"path-theme-switch":true,"reason-headlines-store":true,"reason-search-store":true,"reason-theme-switch":true}},
-      {"score":0.86,"passed":false,"findings":6,"durationSeconds":51,"costUsd":0.2685,"graders":{"findings-count":false,"path-headlines-store":true,"path-search-store":true,"path-theme-switch":true,"reason-headlines-store":true,"reason-search-store":true,"reason-theme-switch":true}},
-      {"score":0.86,"passed":false,"findings":6,"durationSeconds":48,"costUsd":0.259,"graders":{"findings-count":false,"path-headlines-store":true,"path-search-store":true,"path-theme-switch":true,"reason-headlines-store":true,"reason-search-store":true,"reason-theme-switch":true}}
+      {"score":1,"passed":true,"findings":4,"durationSeconds":53,"costUsd":0.1997,"graders":{"no-finding-elsewhere":true,"path-headlines-store":true,"path-search-store":true,"path-theme-switch":true,"reason-headlines-store":true,"reason-search-store":true,"reason-theme-switch":true}}
     ] }
   ]
 }

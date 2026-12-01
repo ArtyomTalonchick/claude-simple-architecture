@@ -1,4 +1,4 @@
-import { pluralize } from '../../../lib/text/pluralize';
+import { pluralize } from '../../../utils/text/pluralize';
 import { useProgress } from './useProgress/useProgress';
 
 export const usePresenter = () => {

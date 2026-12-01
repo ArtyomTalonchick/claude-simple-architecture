@@ -2,4 +2,4 @@
 type: regex
 flags: m
 ---
-^\s*\d+\.\s[^\n]*?src[\\/]ThemeSwitch[\\/]ThemeSwitch\.tsx\b
+^\s*\d+\.\s[^\n]*?src[\\/]App[\\/]ThemeSwitch[\\/]ThemeSwitch\.tsx\b

@@ -1,4 +1,4 @@
-import type { Note } from '../types';
+export type Note = { id: string; text: string };
 
 let notes: Note[] = [];
 

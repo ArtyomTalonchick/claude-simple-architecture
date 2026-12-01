@@ -1,4 +1,4 @@
-import { formatMoney } from '../../../shop-lib/money/formatMoney';
+import { formatMoney } from '../../../shop-utils/money/formatMoney';
 
 const PRODUCT = { name: 'Tea', cents: 450 };
 

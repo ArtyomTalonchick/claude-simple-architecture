@@ -2,4 +2,4 @@
 type: regex
 flags: m
 ---
-^\s*\d+\.\s[^\n]*?src[\\/]Rating[\\/]_logic[\\/]constants\.ts\b
+^\s*\d+\.\s[^\n]*?src[\\/]App[\\/]Rating[\\/]_logic[\\/]constants\.ts\b

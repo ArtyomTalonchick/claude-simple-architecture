@@ -1,8 +1,8 @@
+import { getCartLines } from '../lib/api';
 import { useCartStore } from '../stores/useCartStore';
 
 export const loadCart = async () => {
-  const response = await fetch('/api/cart');
-  const lines: { id: string; title: string }[] = await response.json();
+  const lines = await getCartLines();
   useCartStore.setState({ lines });
   return lines;
 };

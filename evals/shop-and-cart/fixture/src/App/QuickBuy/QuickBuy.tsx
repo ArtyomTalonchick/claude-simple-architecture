@@ -1,4 +1,4 @@
-import { Button } from '../../lib/ui-kit/Button/Button';
+import { Button } from '../../ui-kit/Button/Button';
 import { usePresenter } from './_logic/usePresenter';
 
 export const QuickBuy = () => {

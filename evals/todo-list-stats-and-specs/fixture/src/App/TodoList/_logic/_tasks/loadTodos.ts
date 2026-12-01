@@ -1,7 +1,7 @@
-import { useTodosStore, type Todo } from '../../../_stores/useTodosStore';
+import { getTodos } from '../../../../lib/api';
+import { useTodosStore } from '../../../_stores/useTodosStore';
 
 export const loadTodos = async () => {
-  const response = await fetch('/api/todos');
-  const todos: Todo[] = await response.json();
+  const todos = await getTodos();
   useTodosStore.setState({ todos });
 };

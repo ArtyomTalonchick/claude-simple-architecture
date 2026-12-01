@@ -1,8 +1,7 @@
+import { getCartItems } from '../../lib/api';
 import { useCartStore } from '../../stores/useCartStore';
-import type { CartItem } from '../../types/cartItem';
 
 export const loadCart = async () => {
-  const response = await fetch('/api/cart');
-  const items: CartItem[] = await response.json();
+  const items = await getCartItems();
   useCartStore.setState({ items });
 };

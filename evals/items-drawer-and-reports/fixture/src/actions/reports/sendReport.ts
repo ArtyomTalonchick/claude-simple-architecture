@@ -1,5 +1,3 @@
-import { fetchJson } from '../../base/http/fetchJson';
+import { postReport } from '../../remote/api';
 
-export const sendReport = async () => {
-  await fetchJson('/api/reports', { method: 'POST' });
-};
+export const sendReport = () => postReport();

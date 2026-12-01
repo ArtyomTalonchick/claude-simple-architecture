@@ -2,4 +2,4 @@
 type: regex
 flags: m
 ---
-^\s*\d+\.\s[^\n]*?src[\\/]Counter[\\/]_logic[\\/]useCounter\b
+^\s*\d+\.\s[^\n]*?src[\\/]App[\\/]Counter[\\/]_logic[\\/]useCounter\b

@@ -21,7 +21,7 @@ file and child units, each optional.
 | The Presenter | imported only by its own View. A logic file imports no entry, its own unit's too, even for a type ([Type](type.md)) |
 | The root level | need not be named as its entry (`app/` with `createApp`) |
 | The start file (`main`) | lies beside the root level's folder. It imports the root entry, the child units of the root level it wraps the entry in, the tasks of the root unit's tasks folder it calls on start, the base, types |
-| A test | lies next to its code: no part of the shape, its imports and length not checked |
+| A test | lies beside its code or in a tests folder there: no part of the shape, its imports and length not checked |
 | The test infrastructure — the runner's setup, shared fixtures | one folder beside the start file, checked only by its place; app code importing it is a violation |
 | A second thing in a file, exported or not | a violation. Not one: a store's own reads, and a function inside a body that closes over values of its call and has no other user |
 | A file over `maxFileLines` | a violation by the whole file; a file written by a tool is not checked |

@@ -12,7 +12,7 @@ covers follow [closed store access](closed-store-access/store.md) instead.
 | Case | Answer |
 |---|---|
 | Subscribing | calling the store hook with a selector, or a read hook of the store file (`useHasOrders`): in a Presenter or stateful logic only. In a View, a task or a plain function it is a violation |
-| The API a task and a plain function call | `getState()`, `setState()` and an action read through `getState()`, with no middleware such as thunks; using them does not make a function a task. In a View they are a violation |
+| The API a task and a plain function call | `getState()`, `setState()` and an action read through `getState()`, with no middleware such as thunks; using them does not make a function a task. A handler of a Presenter or of stateful logic may call them too. In a View they are a violation |
 | An action in a Presenter or stateful logic | taken from the store hook and called in a handler |
 | What an action does | reads and changes the store's state. One that calls the server or a task is a violation: the task does that, and the action only sets the result |
 | The handle of "the latest call wins" ([Task](../../core/task.md)) | an `AbortController` in the state, next to the status of the call, read and set as any other state |

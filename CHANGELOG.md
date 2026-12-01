@@ -78,7 +78,8 @@ law instead: the reviewer's findings do. `folders.components`, `folders.tasks`, 
   one parent folder, and an app with no UI with one violation and as a clean tree. Ten cases; `docs/evals.md`
   lists them — their results are in `evals/baseline.json`, where one fails on the number of findings and is
   kept — and describes the graders for what a report must not say and for its warnings.
-- The baseline of the eval suite, `evals/baseline.json`: one run of each of the 32 cases on the rules of 0.3.4,
+- The first baseline of the eval suite, of 2026-11-29 — replaced by the one of 2026-12-01 below, its numbers
+  kept in `docs/evals.md`: one run of each of the 32 cases on the rules of 0.3.4,
   with the commit, the model, the time and the cost, and two more runs of each case that failed. 24 cases pass;
   `docs/evals.md` lists the eight that fail, each with its three runs and the reason — a gap in the rules, a weak
   case or a run-to-run difference — in place of a result for every case. `evals/compare.mjs` compares two results
@@ -124,8 +125,7 @@ law instead: the reviewer's findings do. `folders.components`, `folders.tasks`, 
   the parts of tasks only**: a plain function on the app's data that more than one task or unit uses is a
   violation there and moves to the logic folder. Word budget of the card: 400, in the group of the cards of places; no other budget raised. Two eval cases,
   `paid-orders-and-cart-total` and `order-summary-and-cart-bar`: such a function in the tasks folder and a logic
-  file that imports a store are findings, the same function in the logic folder is none. They are not in the
-  baseline yet.
+  file that imports a store are findings, the same function in the logic folder is none. Their results are in the baseline of 2026-12-01.
 - **Breaking: `lib` holds modules that hide an integration, and the kind "generic I/O" is gone.** A new card,
   `references/core/lib.md`: a lib module hides the platform's API, the app's server, an outside service or an SDK
   — the app needs the result, and how it is got does not matter to it. A module is a folder named by its subject
@@ -144,8 +144,7 @@ law instead: the reviewer's findings do. `folders.components`, `folders.tasks`, 
   `index`. Word budget of the card: 650, in the group of the cards of places, which keeps 650 for the card of a
   unit; no other budget raised. Two eval cases, `layout-note-and-trial-button` and
   `window-width-and-trial-start`: an import past a module's `index` and a core that imports an adapter are
-  findings, a Presenter that takes a value through an adapter is none. They are not in the baseline yet, and the
-  older fixtures still call the server from their tasks directly.
+  findings, a Presenter that takes a value through an adapter is none. Their results are in the baseline of 2026-12-01.
 - **Breaking: the five laws of the model are stated once, and a unit has a card.** The core rules "Levels",
   "Placement by users", "Entry folders", "One thing per file" and "Imports" are removed: where code lies is law 3
   of `references/model.md` with the card of the place, and what may import what is its two tables of imports.
@@ -180,7 +179,7 @@ law instead: the reviewer's findings do. `folders.components`, `folders.tasks`, 
   400 for the three files of an app with no UI, 375 for several apps, 375 for schemas, 250 each for translation
   texts and a library's state; `core/README.md` 300→200, now inside its group. No total raised. Two eval cases,
   `sign-up-help-panel-and-notices` and `counter-and-name-field`: three additions met with a violation each, and
-  no condition met. They are not in the baseline yet.
+  no condition met. Their results are in the baseline of 2026-12-01.
 - **The React and Zustand stack files add to the cards.** Each is written as an addition and named as the card it
   adds to: `stack/react/` holds `view.md`, `presenter.md`, `stateful-logic.md`, `task.md`, `type.md` and
   `unit.md` in place of `view-presenter.md`, `stateful-logic-and-functions.md`, `tasks.md` and
@@ -218,7 +217,7 @@ law instead: the reviewer's findings do. `folders.components`, `folders.tasks`, 
   findings — the version of the first line, no empty Warnings part, no rule file named as not read. Two new
   cases, `search-box-price-tag-and-drafts` (a part beside its entry, a Presenter at a unit's root, a store in a
   logic folder) and `notes-server` (no config and no project root named), and a spec that sets and reads the
-  object of a closed store in `photo-grid-and-share-link`; none is in the baseline yet.
+  object of a closed store in `photo-grid-and-share-link`; their results are in the baseline of 2026-12-01.
 - `evals/compare.mjs --two-models` compares the results of two models, for the control run before a release;
   without the option two models are refused as before.
 - **The reviewer, `SKILL.md` and `README.md` point at the model, and every file of the rule text is inside the
@@ -282,12 +281,33 @@ law instead: the reviewer's findings do. `folders.components`, `folders.tasks`, 
   function of a closed store, in a handler and elsewhere**: the addition of closed store access names it as
   allowed, where it named neither a violation nor a permission; a read subscription in a task or a plain
   function, and any call from a View, are violations as before. A new eval case, `photo-grid-and-share-link`,
-  holds a Presenter that calls a read function in a click handler and must give no finding; it is not in the
-  baseline yet. Two repeats are gone: the addition of schemas no longer states the condition of the app's types
+  holds a Presenter that calls a read function in a click handler and must give no finding; its result is in the baseline of 2026-12-01. Two repeats are gone: the addition of schemas no longer states the condition of the app's types
   folder — a schema file lies there when a type with the same users does — and the reviewer's line on a written
   exception names no kind of code. The other gaps and repeats of that list were settled by the model, and
   `docs/questions.md`, Q69, says where. Lines of `SKILL.md` and of the reviewer that ran past the margin are
   wrapped. No budget raised.
+- **The eval fixtures lie in the places of the model, and the suite was run on the rewritten rules**
+  (`docs/evals.md`). Every fixture written for 0.3.4 moved: the root unit into `src/App/`, the old `lib/` split
+  into `utils/`, `ui-kit/` and `lib/`, the config keys renamed, each app of a fixture with several apps given a
+  root level of its own, and every request of a task moved into a lib module with `index`, `core/` and
+  `adapters/`. No case lost its violation; `docs/evals.md` lists the twelve whose violation changed its form or
+  whose tree changed to stay clean. The additions of an app with no UI, of several apps and of closed store
+  access are graded on the first line of the report in older cases, and `help-panel-one` grades
+  `additions: none`. `zustand-stores` no longer grades the number of findings: a server call in a store breaks
+  two cards. **The new baseline, `evals/baseline.json`, is of 2026-12-01**: 52 cases on `claude-sonnet-5-5`, 43
+  passed in the suite's run, and none of the nine that failed misses a known violation — `docs/evals.md` gives
+  each with its runs and the reason, eight of them run twice more, and keeps the numbers of the baseline of
+  2026-11-29.
+- What the suite showed on the rewritten rules, fixed. **A test lies beside its code or in a tests folder
+  there**: the card of a unit had lost the tests folder the rules of 0.3.4 named, and a spec in one was reported
+  as a judgement. **A handler of a Presenter or of stateful logic may call a Zustand store's `getState()` and
+  `setState()`**: the stack file named them as the API of a task and a plain function only, and a Presenter
+  that set a store's state was reported. In the `architecture-reviewer` agent: a review of a folder named with
+  no project root no longer stops on a missing config — the text read as if the named folder were a root the
+  caller named; a version that was not read in `plugin.json` is never stated; and the count line gives the
+  number of entries of the list, where an entry that names two rules was counted twice. Word budgets: no budget
+  and no total raised — the agent file is at its 1,500 words, paid for by shorter wording elsewhere in it, and
+  the whole rule text is 16,132 words of 17,000.
 
 ## [0.3.4] — 2026-11-27
 
