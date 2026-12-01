@@ -5,6 +5,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.4.0] — 2026-12-01
+
 The rules are rewritten as a model: seven kinds of code, the places of an app and five laws on one page, a card
 per kind and per place, additions read by condition and stack files that add to the cards. The entries below
 tell it change by change; this is what a project that follows 0.3.4 does.
