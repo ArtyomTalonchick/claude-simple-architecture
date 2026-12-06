@@ -5,6 +5,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- **A general core is a lib module of its own; an adapter reaches outside only through a core; an inner function
+  with a lifecycle of its own is a second thing.** A core with nothing of its module's subject — polling while the
+  page is visible, in a module of feature flags — passed the test of `core/`, an adapter that read the platform's
+  storage itself was only a judgement, and an inner function with its own timer and listener passed as part of the
+  call it closes over. Now the card Lib says a core with no name, type or value of its module's subject, that does
+  not reach that subject either, is a lib module of its own, with the subject's module as adapters over it, and a
+  function of it that reaches nothing outside is utils — a **warning**, a judgement of degree; and that only a core,
+  of the module's own or of another, reaches outside — an adapter that does is a violation, with a line in its Bad
+  example. The card of a unit says that an inner function with its own state and lifecycle — a timer, a listener —
+  that could take what it needs from the call as arguments is a second thing in a file, a violation. New eval case
+  `flags-theme-and-position`: such a core and such an inner function, an adapter that reads the storage itself,
+  and the polling and a comparison of objects in the core of a module of flags, reported as warnings. Budgets
+  moved between groups: the card Lib 735 → 810 and the card of a unit 665 → 680, the group of places 2,800 →
+  2,890, from the group of additions, 3,400 → 3,310, whose files are given 3,225 — the new rows do not fit the old
+  budgets, and the places had no words left in their group.
+
 ### Changed
 
 - **The server module of lib may own the session's token and refresh.** The card Lib kept the session out of the

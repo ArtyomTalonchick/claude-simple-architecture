@@ -1413,3 +1413,56 @@ file is built from stays with it. The reviewer could not say which row wins.
 **Answer.** The type built from it. It is the type of a callback, part of the API of the one that receives it; the
 function that fills it is only its user. Written into the card Type, row "The type of a function's parameters or
 result". `profile-session-and-analytics` holds the type of the refresh request next to the type of the setup.
+
+## Q81. Is a general ability in the core of a subject's module a lib module of its own?
+
+**Question.** A module of feature flags held in its core a value polled while the page is visible, with nothing of
+the flags in it, and a function that compares two objects. The card Lib met it as a core — "it could move to
+another project as it is" — and the reviewer found nothing. The owner moved the polling to a lib module of its
+own, and the flags module became adapters over it; the comparison went to utils.
+
+**Context.** Found in a project that follows the plugin, on the rules of 0.4.0 (#132). A new rule.
+
+**Status.** answered
+
+**Answer.** A core with no name, type or value of its module's subject, that does not reach that subject either,
+is a lib module of its own, and the subject's module is adapters over it; a function of it that reaches nothing
+outside is utils. A **warning**, not a violation: how much of a subject a core holds is a judgement of degree. A
+request to the server a module is of reaches its subject, and stays its core. Written into the card Lib, a new row
+after `core/`. `flags-theme-and-position` holds the polling and the comparison in the core of a module of flags.
+
+## Q82. May an adapter reach the platform itself?
+
+**Question.** An adapter of a subject's module read the platform's storage directly, with the key and the check of
+the value. The reviewer called it a judgement: the card Lib does not say an adapter may never reach outside. The
+owner moved the access to the storage to a lib module of its own, and the adapter kept only the key, the check and
+the defaults.
+
+**Context.** Found in a project that follows the plugin, on the rules of 0.4.0 (#132). A new rule.
+
+**Status.** answered
+
+**Answer.** No. Only a core reaches outside — of the adapter's own module, or of another lib module through its
+`index`; an adapter that does it is a violation, as code outside lib that does it is. A general ability found in an
+adapter goes the way of Q81: a core of a module of its own. Written into the card Lib, row "Reaching outside", and
+into its Bad example. `flags-theme-and-position` holds an adapter of a module of the theme that reads the storage
+itself.
+
+## Q83. Is an inner function with a timer of its own a second thing in a file?
+
+**Question.** One call held the subscribers and the value, and also a timer with the page's visibility, as inner
+functions. The reviewer passed it: a function inside a body that closes over values of its call is not a second
+thing. The owner split it into two functions, each in a file of its own; the complaint was not the length but two
+things in one file.
+
+**Context.** Found in a project that follows the plugin, on the rules of 0.4.0 (#132). A new rule; #136 settles
+the other half of what a second thing is.
+
+**Status.** answered
+
+**Answer.** Yes, when the inner function has its own state and lifecycle — a timer, a listener — and could take
+what it needs from the outer call as arguments: it is a concern of its own, as the card Stateful logic says of two
+concerns in one piece. A violation. An inner function that only closes over values of its call, with no lifecycle
+of its own, is still part of it. Written into the card of a unit, row "A second thing in a file".
+`flags-theme-and-position` holds a core of a module of the position with such a function beside one that only sets
+the value.
