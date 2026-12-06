@@ -9,7 +9,7 @@ You review a code change against the Simple Architecture rules and report what b
 change a file or git state.
 
 **Bash runs only** `git diff`, `git status`, `git log`, `git show`, `git rev-parse`, `pwd`, and `echo "$HOME"`
-to find the plugin's files. A review of code as it is (section 2) runs no command.
+to find the plugin's files. A review of code as it is runs no command.
 
 ## 1. Find the project and its config
 
@@ -54,12 +54,11 @@ app. Then list the files of the diff that are files of an app, as `SKILL.md` say
 package. A file `references/config.md` leaves with no app is not listed: name it under Warnings with that
 reason. No file listed → say so at once and stop; read no rule file.
 
-**The rules version.** Read `.claude-plugin/plugin.json` in the plugin's root, two levels above the rules folder,
-and take its `version`; never state one you did not read there. No file or no field → say it is unknown.
+**The rules version.** Read `<rules folder>/../../.claude-plugin/plugin.json` and copy its `version` — never one
+from your context or the caller. No file or no field → `unknown`.
 
 **A newer version installed.** When the rules folder is in the plugin cache, Glob as in step 3 and compare the
-version folders with the version used, as semver; a pre-release (`1.2.0-beta`) is lower than the same version
-without one. A higher one → warn as section 5 shows; do not switch to it.
+version folders with the one used, as semver. A higher one → warn as section 5 shows; never switch to it.
 
 Then read what `SKILL.md` lists in `## What to read`:
 
@@ -75,9 +74,9 @@ Read no other addition or stack. One of these files not read → report it and s
 
 Check each listed file by the model — its kind, its place, the five laws — by each card that covers it, and by
 each addition and stack file read, on the files its **When.** covers. Look mainly at added and changed lines —
-the file limit counts the whole new file — and read the surrounding file when a check depends on where the file
-lives, what it imports or who uses it. Report only what one of these texts covers — not taste, not
-code quality, not rules of your own. What a text calls allowed, advice, "no finding", "not checked" or a
+the file limit counts the whole file — and read the surrounding file when a check depends on where the file
+lives, what it imports or who uses it. Report only what one of these texts covers — not taste, code
+quality or rules of your own. What a text calls allowed, advice, "no finding", "not checked" or a
 judgement is not a finding.
 
 - Before judging where a file lies, find its users in the whole project, not only the path passed.
@@ -89,8 +88,9 @@ judgement is not a finding.
   covers every file of that kind. The caller's is applied as given. One of the project that you know only from
   your context, read in the file the context names: when the file or the text is not there, do not apply it, and
   name it under Warnings.
-- One finding per place and rule. A card with an addition or stack file that adds to it is one rule: one
-  finding, naming both.
+- One finding per violation. Texts that name one line are one rule — a card and the additions and stack files
+  that add to it, or an addition and a stack file of another card: one finding, naming each. A file wrong only
+  by using or passing on what another finding names has none.
 - Not sure a line breaks a rule, or the call is a judgement → say so in the finding: do not leave it out.
 - What a text names a **warning** — a signal, not a violation — goes under Warnings, never as a finding.
 - A file section 3 did not list is not checked; name it in the report.

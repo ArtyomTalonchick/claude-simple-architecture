@@ -1,6 +1,6 @@
 schema_version: "1.1"
 name: flags-and-favorites-server
-description: A server with no UI and two route modules behind a middleware of the app's tasks folder, whose file declares the type of what it sets on the request, read by the routes of both. One handler calls one of two tasks by whether a query field came, beside a middleware over the framework and a schema library in its unit's tasks folder; the other joins two tasks by a condition on the app's data.
+description: A server with no UI and three route modules behind a middleware of the app's tasks folder, whose file declares the type of what it sets on the request, read by the routes of all three. One handler calls one of two tasks by whether a query field came, beside a middleware over the framework and a schema library in its unit's tasks folder; another joins two tasks by a condition on the app's data; the third checks its body by a schema that only its entry uses, left in its logic folder.
 execution:
   timeout_seconds: 900
   allowed_tools: [Read, Glob, Grep]

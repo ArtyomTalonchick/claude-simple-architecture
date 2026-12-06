@@ -114,6 +114,27 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   stateful logic, 360 → 356, which uses 346 — the new words do not fit the old budgets, and the card Type keeps
   the words it had left for the next change.
 
+### Fixed
+
+- **The reviewer gives one finding per violation, and only the version it read.** A task that calls a read hook
+  was listed once by the addition of closed store access and once by the React file of the card Task, in every
+  run of `zoom-feedback-and-density`, and some runs gave a rules version that was not read. Now the agent file
+  says that the texts that name one line — a card and what adds to it, or an addition and a stack file of another
+  card — are one rule and one finding, naming each, and that a file wrong only by using or passing on what another
+  finding names has no finding of its own. It reads the version from the manifest two folders above the rules
+  folder, by a path it builds from that folder, and copies it — never a version from its context or the caller;
+  what is not there is `unknown`. Three lines are said in fewer words, so the agent stays at its budget of 1,500.
+  `docs/evals.md` gives each case that failed for these reasons on the baseline of 2026-12-01 a reason from kept
+  reports.
+- **A schema whose one user is the unit's entry lies at the unit's root.** A route's body schema used only by the
+  file that builds the route passed the review in the logic folder in one run and was a finding in another. Now
+  the row "Where the file lies" of the addition of schemas says a schema lies in the logic folder for a user
+  there and at the unit's root for the entry — a route's body schema beside the file that builds the route, not in
+  the logic folder. Eval case `flags-and-favorites-server` gets a third route module whose body schema, used only
+  by its entry, lies in its logic folder — a violation — and its graders take both kinds of slash in a path.
+  Budget raised: the addition of schemas 375 → 400, from the words the group of additions had left — the row does
+  not fit the old budget.
+
 ## [0.4.1] — 2026-12-06
 
 ### Changed
