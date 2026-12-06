@@ -13,6 +13,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   nothing from its own unit's entry: a Presenter that returns a child's props ready may name the child's props type.
   New eval case `address-form-and-footer`: a clean tree with that import from a child's entry and from a ui-kit
   entry. No budget raised.
+- **A lib module may call the module of the app's server.** The card Lib said the server module is "called by
+  tasks", so the reviewer reported a lib module — a module of feature flags that polls the server — that calls it,
+  while the row "What a module imports" allows other lib modules through their `index`. Now the app's code calls
+  the server module in tasks, and a lib module calls it through its `index`. New eval case `beta-banner-and-flags`:
+  a clean tree with a flags module that polls the server through the server module. No budget raised.
 
 ## [0.4.0] — 2026-12-01
 

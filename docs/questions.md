@@ -1275,3 +1275,19 @@ is the same case. From a unit's entry a logic file imports nothing else, and fro
 its own Presenter declares the props type the View passes on. Written into the card of a unit, row "The
 Presenter"; the card Type is unchanged. `address-form-and-footer` holds the allowed import from a child's entry
 and from a ui-kit entry; `price-list-cart-and-inbox` holds the import from the own unit's entry.
+
+## Q73. May a lib module call the module of the app's server?
+
+**Question.** A module of feature flags keeps them up to date by asking the server, so it calls the server
+module. The card Lib said the server module is "called by tasks", and the reviewer flagged the call; the row
+"What a module imports" lets a lib module import another through its `index`, and there is no task inside lib.
+
+**Context.** Found in a feature flags module that polls the server through the server module, on the rules of
+0.4.0 (#139, split from #130).
+
+**Status.** answered
+
+**Answer.** Yes, through the module's `index`, as any other lib module. "Called by tasks" is about the callers in
+the app's code: a Presenter that wants a request calls a task, not the server module. Written into the card Lib,
+row "The module of the app's own server". `beta-banner-and-flags` holds a flags module that polls the server
+through the server module's `index`; `quote-search-and-countdown` holds a Presenter that calls a request itself.

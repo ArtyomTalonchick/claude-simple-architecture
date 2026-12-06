@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: beta-banner-and-flags
+description: A module of feature flags that asks the server for them through the index of the server module, and a Presenter that takes a flag through the index of the flags module, which must give no finding.
+execution:
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep]
+context:
+  add_dirs: [fixture]
