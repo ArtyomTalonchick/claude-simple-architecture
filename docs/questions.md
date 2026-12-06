@@ -1604,3 +1604,25 @@ own and the row "The type of a function's parameters or result"; law 5 needs no 
 open until it comes up again. `status-legend-fields-and-badges` holds the type of a constant's keys beside the
 constant and a union in a types file with two users, left alone, and a union declared in the file of one of its
 functions with one other user, a violation.
+
+## Q90. Where does a UI app's route table lie, with its loaders, guards and layout?
+
+**Question.** A data router ties each page to a loader, or to a guard that reads the session store and redirects a
+signed-in user. Every place the table could go broke a rule: the root View may not import a function of its logic
+folder, the root Presenter may not import the pages, the start file may not import them either, and the units
+over every page hold links, so they render inside the router and need a parent there. An app with no UI had an
+answer — an entry that builds the routes of its child units — and the UI side had none.
+
+**Context.** Found in a project that follows the plugin, on the rules of 0.3.4, and still open in 0.4.0 (#124).
+Decided by the owner at the plan of 0.4.2.
+
+**Status.** answered
+
+**Answer.** The route table is the root entry, as a server's entry is. The model says that a root level that
+builds the routes has an entry that gives the unit to its users, of no kind of its own. The card of a unit, row
+"The root level", says that such an entry has no Presenter and imports the pages and their layout — child units
+— and the loaders and guards of the routes, parts in its logic folder that import tasks, stores, plain functions
+and types; no file lies beside the start file for it. The React file of the card names the data router: `App.tsx`
+builds it and renders `<RouterProvider>`, a guard is a `loader` that returns `redirect()`, and the layout, the
+root route's `element`, holds `<Outlet />` and the units over every page as its child units. The core names no
+router. `orders-sign-in-and-nav-bar` holds such a route table, with a loader and a guard, left alone.

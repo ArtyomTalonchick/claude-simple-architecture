@@ -22,7 +22,8 @@ A type has two variants, placed and imported as a type: a **schema**, a data sha
 data, in a file of its own; and a **constant**, a fixed value, in a constants file.
 
 A **unit** is a folder named as its entry: a View, its Presenter — none when it has no logic — and what only they
-use. In an app with no UI the entry is the file that gives the unit to its users.
+use. In an app with no UI, and at a root level that builds the routes, the entry is the file that gives the unit
+to its users.
 
 ## Places
 

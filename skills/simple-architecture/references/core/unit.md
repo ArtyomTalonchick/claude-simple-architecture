@@ -19,7 +19,7 @@ file and child units, each optional.
 | A part with a user outside its entry's folder | a violation: it moves to the nearest folder that covers its users |
 | A part of stateful logic or of a plain function that is a step of a business action | a [task](task.md), in the tasks folder: a task is a part only of a task |
 | The Presenter | imported only by its own View. From another unit's entry — a ui-kit component's too — a logic file imports only a type of that unit's API; from its own unit's, nothing ([Type](type.md)) |
-| The root level | need not be named as its entry (`app/` with `createApp`) |
+| The root level | need not be named as its entry (`app/` with `createApp`). Its entry may build the pages' routes, with no Presenter: it imports the pages and their layout — child units — and the routes' loaders and guards, parts in its logic folder that import tasks, stores, plain functions, types |
 | The start file (`main`) | lies beside the root level's folder. It imports the root entry, the child units of the root level it wraps the entry in, the tasks it calls on start — of the root unit's tasks folder, or of the app's that set up a [lib](lib.md) module — the base, types |
 | A test | lies beside its code or in a tests folder there: no part of the shape, its imports and length not checked |
 | The test infrastructure — the runner's setup, shared fixtures | one folder beside the start file, checked only by its place; app code importing it is a violation |

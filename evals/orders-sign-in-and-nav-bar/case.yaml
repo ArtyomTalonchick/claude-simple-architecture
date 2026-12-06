@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: orders-sign-in-and-nav-bar
+description: A React app whose root entry builds a data router - a layout with a nav bar over two pages, a loader that runs a task to load the orders and a guard that reads the session store and redirects a signed-in user away from the sign-in page; it must give no finding.
+execution:
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep]
+context:
+  add_dirs: [fixture]

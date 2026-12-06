@@ -52,6 +52,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   functions, which one other file uses, a violation. Budgets moved between groups: the card Type 442 → 475, the
   group of kinds 2,800 → 2,833, from the group of stacks, 3,500 → 3,467, whose files are given 3,435 — the new
   words do not fit the old budget, and the kinds had no words left in their group.
+- **A UI app's route table is its root entry.** A data router whose routes tie each page to a loader, or to a guard
+  that reads a store and redirects, had no place: the root View may not import a loader, the root Presenter may not
+  import the pages, the start file may not import them either, and the units over every page that hold links need
+  a parent inside the router. Now the model says that a root level that builds the routes has an entry of no kind
+  of its own, as an app with no UI has; the card of a unit, row "The root level", says that this entry has no
+  Presenter and imports the pages and their layout — child units — and the loaders and guards of the routes, parts
+  in its logic folder that import tasks, stores, plain functions and types; and the React file of the card names
+  the data router: `App.tsx` builds it and renders `<RouterProvider>`, a guard is a `loader` that returns
+  `redirect()`, and the layout, the root route's `element`, holds `<Outlet />` and the units over every page as its
+  child units, with a route table in its Good example and one beside `main.tsx` in its Bad. New eval case
+  `orders-sign-in-and-nav-bar`: such a route table with a loader and a guard, left alone. Budgets moved: the model
+  1,250 → 1,259 and the card of a unit 695 → 730, from the slack of the card of the ui-kit, 550 → 525, of the card
+  View, 360 → 350, and of the card Task, 455 → 446 — the group of model 1,250 → 1,259, of places 2,905 → 2,915, of
+  kinds 2,833 → 2,814, so what is read on every run stays at 6,988; in the stacks, the React file of a unit 150 →
+  265 and the React README 125 → 131, from the 32 words of the group no file had and the slack of the Zustand file
+  of the card Store, 525 → 475, and of the React files of the cards Stateful logic, 475 → 462, View, 500 → 488,
+  Task, 500 → 490, and Presenter, 250 → 246 — the new rows do not fit the old budgets, and neither the model nor the
+  cards had words left.
 
 ### Changed
 
