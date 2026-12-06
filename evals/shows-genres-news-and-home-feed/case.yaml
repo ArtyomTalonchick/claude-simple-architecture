@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: shows-genres-news-and-home-feed
+description: Four units over two business actions of the app's tasks folder, each called by two units that want another behaviour on a failure — one task takes an option named by what it does on a failure, the other an option whose values name the screens that call it.
+execution:
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep]
+context:
+  add_dirs: [fixture]

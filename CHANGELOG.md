@@ -33,6 +33,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   680 → 695, the group of places 2,890 → 2,905, from the group of additions, 3,310 → 3,295, whose files are given
   3,225 — the row does not fit the old budget, and the places had no words left in their group.
 
+- **An option is named by what the code does, never by who calls it.** A task called from several places, each
+  wanting another behaviour on a failure, took one option whose values named the screens that call it, and the
+  reviewer passed it: the task then knows its consumers, and a new caller changes it. Now law 4 of the model says
+  that options and props — of a task, a lib module, a ui-kit component, any code — name what the code does, never
+  a caller, a screen or a scenario, and the reviewer reports such an option. Stated once in the model, not in each
+  card, so it fits the model's budget with no budget moved. New eval case `shows-genres-news-and-home-feed`: a
+  task whose `scenario` option takes the screens that call it, a violation, and one whose `onFailure` option names
+  what a failure does, left alone.
+
 ### Changed
 
 - **The server module of lib may own the session's token and refresh.** The card Lib kept the session out of the

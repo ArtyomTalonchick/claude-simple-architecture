@@ -151,5 +151,7 @@ Code of the base counts as its kind. Lib is called by meaning: an action of the 
 lib; a value from outside with no business meaning — the window size — a Presenter or stateful logic takes
 directly.
 
+Options and props name what the code does, never who calls it: no caller, screen or scenario.
+
 **5. A file holds one thing.** One View, Presenter, piece of stateful logic, task, plain function, store or
 schema, with its own types and constants, in a file no longer than `maxFileLines` (default 120).

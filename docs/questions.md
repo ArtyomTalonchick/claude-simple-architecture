@@ -1513,3 +1513,24 @@ Written into the card of a task, rows "Who calls it" and "An effect or stateful 
 value changes", its React file, row "An effect that watches" and its Good example, and the card Lib, row "Who calls
 it". `catalog-admin-and-wishlist` holds an effect on a flag and one on the hash, left alone, and one on a store
 value a task wrote, a violation.
+
+## Q86. May an option of a task name who calls it?
+
+**Question.** A task that loads a list was called from three places, each wanting another behaviour on a failure
+and for a late answer. One version replaced two flags with one option whose values named the callers
+(`scenario: "browse"`, `scenario: "redesign"`). The reviewer passed it; the owner refused it and kept options
+named by what the task does (`onFailure: "keepShown"`).
+
+**Context.** Found in a project that follows the plugin, on the rules of 0.4.0 (#137). A new rule.
+
+**Status.** answered
+
+**Answer.** No. Code does not know its callers: with an option that names them, the task bends to its consumers,
+and a new caller changes the task. An option or a prop is named by what the code does; a name or a value of it
+that holds a caller's name, a screen or a scenario is a violation, and the reviewer says so in the finding when the
+call is a judgement. The same holds for all code with callers — a task, a lib module, a ui-kit component — so it is
+stated once, in law 4 of the model, next to "Lib is called by meaning", and no card repeats it. The finding is on
+the code that declares the option; a caller that passes such a value only follows it. The reviewer needs no new
+text: it reports what a rule text calls a violation, and says when the call is a judgement.
+`shows-genres-news-and-home-feed` holds a task with such an option, a violation, and one whose option names what a
+failure does, left alone.
