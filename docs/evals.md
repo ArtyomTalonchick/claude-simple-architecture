@@ -465,6 +465,7 @@ cases that fail are listed with the baseline above. A case that fails is kept as
 | `beta-banner-and-flags` | the card Lib: a lib module that calls the module of the app's server | clean: a module of feature flags whose hook polls the server through the `index` of the server module, and a Presenter that takes a flag through the `index` of the flags module; `quote-search-and-countdown` holds a Presenter that calls a request of the server module itself, a violation |
 | `greeting-and-location` | the card Lib: an adapter with no caller | clean: a module of the device's location whose adapter, stateful logic over the core's subscription, no file calls yet, beside a View that does not use it |
 | `search-results-and-scroll` | the card Lib: a general ability over an element | clean: a lib module whose core scrolls the element it is given to its start, respecting reduced motion, and a Presenter that keeps the reference to its own list and calls that core with it on a new page |
+| `note-and-checksum` | the cards Lib and Utils: a module that wraps a package and reaches nothing outside | clean: a function of utils that hashes a text over the runtime's crypto, and a Presenter that shows the checksum of a note on a click |
 
 Each addition is read by a condition, and has a case with it met and one with it not met. A case in bold grades
 the first line of the report: the addition is named there by its folder, or the line says `additions: none`.

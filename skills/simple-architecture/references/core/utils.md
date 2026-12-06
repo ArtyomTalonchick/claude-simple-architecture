@@ -15,7 +15,7 @@ utils, and it has no row of its own.
 | An import from the app — a level, the start file, another place, the types folder too | a violation |
 | A dependency by key: a text or a service looked up by a name defined outside utils | a violation, as an import is |
 | Code that knows the app by meaning — named after or shaped by a domain entity — with no import of the app | a violation: app code, placed by its users ([the model](../model.md), law 3) |
-| Code that reaches the world outside: a request, a storage access | not utils: it goes to [lib](lib.md) |
+| Code that reaches the world outside: a request, a storage access | not utils: it goes to [lib](lib.md). Wrapping a package — a hash over the runtime's crypto — is not reaching it |
 | Data that lives longer than one call | a violation: utils holds no store |
 | A type of an argument or a result | exported by the file it belongs to; utils has no types file |
 | Stateful logic that runs an action of the app | takes the [task](task.md) as an argument and runs it from a handler it returns or once on start, never because a value changed |

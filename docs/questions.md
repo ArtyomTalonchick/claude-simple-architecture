@@ -1323,3 +1323,21 @@ literally, the row leaves nothing that touches an element in lib.
 the UI, and the UI passes the element to the core. The test is the card's own: the code could move to another
 project as it is. Written into the card Lib, row "Acting on an element"; it narrows the same statement in Q65.
 `search-results-and-scroll` holds a Presenter that calls such a core with its own list.
+
+## Q76. Is a module that wraps a package a lib module?
+
+**Question.** The card Lib made lib the place of the modules that hide an integration with anything outside the
+app, the platform's API among them. The reviewer took any module that wraps a package — a password hash over the
+runtime's crypto, request checks over a web framework — for a lib module and asked it for `index`, `core/` and
+`adapters/`, though neither reaches anything outside the process.
+
+**Context.** Split from #135, point 3 (#140). The other half of that point — where a module heavy with a
+framework goes when it is neither lib nor simple enough for utils — stays in #135.
+
+**Status.** answered
+
+**Answer.** No. An integration reaches outside the process: the platform's devices and storage, the app's server,
+an outside service. Code that only computes in the process is not lib, whatever package it wraps, the runtime's
+own included. Written into the card Lib, **Place.** — "outside the app" is now "outside the process" — and into
+the card Utils, row "Code that reaches the world outside": wrapping a package is not reaching it.
+`note-and-checksum` holds a function of utils that hashes a text over the runtime's crypto.

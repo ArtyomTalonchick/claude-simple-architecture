@@ -1,9 +1,9 @@
 ## Lib
 
-**Place.** Modules that hide an integration with anything outside the app — the platform's API, the app's server,
-an outside service, an SDK — in the lib folder (default `lib/`) beside the root level. The test: the app needs the
-result, not how it is got. A module is a folder named by its subject, with `index` as its only entry, `core/` and
-`adapters/`.
+**Place.** Modules that hide an integration with anything outside the process — the platform's API, the app's
+server, an outside service, an SDK — in the lib folder (default `lib/`) beside the root level. The test: the app
+needs the result, not how it is got; code that reaches nothing outside is not lib, whatever package it wraps. A
+module is a folder named by its subject: `index`, its only entry, `core/` and `adapters/`.
 
 **Imports.** Types (in adapters only), utils — the row of lib in [the model](../model.md): no store, no task, no
 level.
@@ -22,7 +22,7 @@ level.
 | The module of the app's own server | functions only, one per request; the app's code calls them in tasks, a lib module through `index`. A step that reads a store or calls a task — refreshing a session on a refused request — stays with the tasks and passes the token in |
 | Getting a value from outside or sending one out — the network, a storage, geolocation, the window size, an SDK — outside lib | a violation |
 | Acting on an element | the call on the UI's own element — focus, selection, measuring, finding it — stays in the UI; a general ability over any element — scrolling to its start — may be a lib core called with the element, by the test of `core/` |
-| State that outlives a call: the last value of a subscription | a detail of the module, in its core or in an adapter that is stateful logic: not seen from outside, changed by the module only. It is no store; a value the app's code must change, a task puts into a store |
+| State that outlives a call: the last value of a subscription | a detail of the module, in its core or its stateful logic: not seen from outside, changed by the module only. It is no store; a value the app's code must change, a task puts into a store |
 
 **Good.**
 

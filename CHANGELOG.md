@@ -20,6 +20,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   lib core that the UI calls with its element, by the test of `core/`: it could move to another project as it is.
   Six other lines of the card are said in fewer words. New eval case `search-results-and-scroll`: a clean tree with
   such a core and a Presenter that calls it with its own list. No budget raised.
+- **A module that wraps a package is not lib by that.** The card Lib made lib the place of the modules that hide
+  an integration with anything outside the app, and the reviewer took any module that wraps a package — a hash
+  over the runtime's crypto, request checks over a framework — for a lib module and asked it for `index`, `core/`
+  and `adapters/`. Now **Place.** says an integration is with anything outside the process, and code that reaches
+  nothing outside is not lib, whatever package it wraps; the card Utils says wrapping a package is not reaching
+  the world outside. One other line of the card Lib is said in fewer words. New eval case `note-and-checksum`: a
+  clean tree with a function of utils that hashes a text over the runtime's crypto. No budget raised.
 
 ### Fixed
 
