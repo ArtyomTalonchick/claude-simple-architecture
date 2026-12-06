@@ -5,6 +5,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.4.1] — 2026-12-06
+
 ### Changed
 
 - **An adapter may come before its first caller.** The row `adapters/` of the card Lib said "code fitted to a need
