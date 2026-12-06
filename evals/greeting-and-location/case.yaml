@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: greeting-and-location
+description: A module of the device's location whose adapter no file calls yet, built as the base of later work, beside one View that does not use it, which must give no finding.
+execution:
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep]
+context:
+  add_dirs: [fixture]

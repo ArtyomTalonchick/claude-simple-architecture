@@ -5,6 +5,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- **An adapter may come before its first caller.** The row `adapters/` of the card Lib said "code fitted to a need
+  the app has, not ahead of one", and the reviewer reported an adapter with no caller yet — a module built as the
+  base of the next tasks. Now the row says an adapter may come before its first caller, and names what is ahead
+  of a need: a conversion no one asked for, a second shape of the same answer. Lib is not placed by its users
+  (law 3). Four rows of the card are said in fewer words. New eval case `greeting-and-location`: a clean tree with
+  a lib module whose adapter no file calls. No budget raised.
+
 ### Fixed
 
 - **A logic file's import of another unit's props type is settled.** The card of a unit said a logic file imports

@@ -1291,3 +1291,18 @@ module. The card Lib said the server module is "called by tasks", and the review
 the app's code: a Presenter that wants a request calls a task, not the server module. Written into the card Lib,
 row "The module of the app's own server". `beta-banner-and-flags` holds a flags module that polls the server
 through the server module's `index`; `quote-search-and-countdown` holds a Presenter that calls a request itself.
+
+## Q74. Is an adapter with no caller yet ahead of a need?
+
+**Question.** The row `adapters/` of the card Lib said "code fitted to a need the app has, not ahead of one".
+The reviewer read it as "an adapter with no caller is a finding", and flagged a module built as the base of the
+next tasks of the same release, whose callers came in later commits.
+
+**Context.** Found in a project that follows the plugin, on the rules of 0.4.0 (#131).
+
+**Status.** answered
+
+**Answer.** No. Lib is a base and is not placed by its users (law 3), so a caller still to come decides nothing.
+Ahead of a need is code fitted to a need the app does not have: a conversion no one asked for, a second shape of
+the same answer. Written into the card Lib, row `adapters/`: an adapter may come before its first caller, and
+never as such code. `greeting-and-location` holds a module whose adapter no file calls.
