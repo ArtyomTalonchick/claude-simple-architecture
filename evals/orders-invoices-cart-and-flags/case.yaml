@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: orders-invoices-cart-and-flags
+description: Three units whose tasks take an optional callback with a fixed default — one named beside the task, one written inline, one named and exported to a second task — and a lib module of feature flags whose hook passes a load function named beside it as an option of a polling call.
+execution:
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep]
+context:
+  add_dirs: [fixture]

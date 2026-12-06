@@ -1466,3 +1466,26 @@ concerns in one piece. A violation. An inner function that only closes over valu
 of its own, is still part of it. Written into the card of a unit, row "A second thing in a file".
 `flags-theme-and-position` holds a core of a module of the position with such a function beside one that only sets
 the value.
+
+## Q84. Is a function used as the value of one option a second thing in a file?
+
+**Question.** A task took an optional callback, `present`, whose default was a function named beside the task in
+its file — a fixed way to put the change into the store at once, typed by the option's type. The reviewer reported
+it as a second thing in the file, and called it a judgement: a constant runs nothing, and the function closed over
+nothing of a call. In another file a function named beside a hook was passed as the `load` option of a polling
+call: a finding when named, no finding when the same body was written inline. The owner keeps both functions in
+their files.
+
+**Context.** Found in a project that follows the plugin, on the rules of 0.4.0 (#136). A new rule, the other half
+of Q83.
+
+**Status.** answered
+
+**Answer.** It is part of the file's one thing, whether written inline or named in the file: a function with no
+other user that is the value of one option — a default of the thing's own option, or an option of a call it
+makes. It is no constant — it runs — but it is no second thing either: a name that helps the reader does not change
+what the code is. It becomes a second thing with a second user — another file that imports it — or with a concern
+of its own, the line Q83 draws: its own state and lifecycle, a timer or a listener. Written into the card of a
+unit, row "A second thing in a file"; the card Type and law 5 are unchanged. `orders-invoices-cart-and-flags`
+holds such a default named and inline, a load function named beside a hook, and a default that a second task
+imports.

@@ -22,6 +22,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   moved between groups: the card Lib 735 → 810 and the card of a unit 665 → 680, the group of places 2,800 →
   2,890, from the group of additions, 3,400 → 3,310, whose files are given 3,225 — the new rows do not fit the old
   budgets, and the places had no words left in their group.
+- **A function used as the value of one option is part of the file's one thing, inline or named.** A fixed default
+  of a task's own option, named beside the task, was reported as a second thing in the file, and a function named
+  beside a hook and passed as an option of a call was a finding where the same body written inline passed. Now
+  the row "A second thing in a file" of the card of a unit says that a function with no other user that is the
+  value of one option — a default, an option of a call the thing makes — is not a second thing, written inline or
+  named in the file; it is one with a second user, or with its own state and lifecycle, as an inner function is.
+  New eval case `orders-invoices-cart-and-flags`: such a default named and inline, a load function named beside a
+  hook, and a default that a second task imports, a violation. Budgets moved between groups: the card of a unit
+  680 → 695, the group of places 2,890 → 2,905, from the group of additions, 3,310 → 3,295, whose files are given
+  3,225 — the row does not fit the old budget, and the places had no words left in their group.
 
 ### Changed
 

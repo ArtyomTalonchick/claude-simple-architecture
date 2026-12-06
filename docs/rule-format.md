@@ -140,8 +140,8 @@ Every fix adds text, so the text is held short by two totals, a budget per file 
   |---|---|
   | `model` — `model.md` | 1,250 |
   | `kinds` — the seven cards of kinds, about 400 each | 2,800 |
-  | `places` — the cards of places | 2,890 |
-  | `additions` | 3,310 |
+  | `places` — the cards of places | 2,905 |
+  | `additions` | 3,295 |
   | `stacks` — the stack files and their READMEs | 3,500 |
   | `reviewer` — the reviewer agent | 1,500 |
   | `skill` — `SKILL.md` | 800 |
