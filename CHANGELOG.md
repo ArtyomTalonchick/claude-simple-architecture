@@ -71,6 +71,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   within their groups: the card of a task 400 → 455, from the card of stateful logic, 400 → 360, which uses 346,
   and the card View, 375 → 360, which uses 346; the React file of a task 475 → 500, from the words the group of
   stacks had left — the new rows do not fit the old budgets.
+- **A parent may hand its child units a handler they share.** A handler that several sibling child units use — it
+  calls a task and shows a message on a failure — had no place the rules allowed: the card Presenter let a parent
+  hand a child no handler, the app's logic folder may not import the ui-kit, and a logic folder is never shared, so
+  the only way left was a copy in each child, and the reviewer reported the handler handed down on every run. Now
+  the row "The props a parent gives its child unit" of the card Presenter allows a handler that does more than call
+  a task, shared by two or more child units, from the parent's logic folder; one that only calls a task stays a
+  violation. The card Type says the type of such a handler lies in the parent's types file, which the children
+  import, so no logic file imports a child's entry. New eval case `settings-flags-and-account-card`: a save handler
+  shared by two kinds of row and its type, left alone, and a handler that only calls a task handed to a child, a
+  violation. Budgets moved within the group of kinds: the card Presenter 400 → 419 and the card Type 425 → 438,
+  from the card Store, 400 → 380, which uses 374, and the card Plain function, 400 → 388, which uses 383 — the new
+  words do not fit the old budgets.
 
 ## [0.4.1] — 2026-12-06
 

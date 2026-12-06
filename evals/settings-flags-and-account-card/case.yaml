@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: settings-flags-and-account-card
+description: Two units over tasks of their own — a list of settings whose two kinds of row share a save handler from the list's logic folder that calls a task and shows a message on a failure, its type in the list's types file, and an account card that hands its header a handler that only calls a task.
+execution:
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep]
+context:
+  add_dirs: [fixture]

@@ -15,7 +15,7 @@
 | The type of a function's parameters or result: `OpenOrderOptions`, `OrderFiltersResult` | part of its API: declared in the function's file and imported from there, however many files do. A type it only uses — `OrderFilter` — goes to the types file. Its full type that another type is built from — a callback's — lies with that type: the function is only its user |
 | A constant a function uses in its own code and its callers need | part of its API, the same way; one it does not use itself goes to the constants file |
 | The type of a store's data | declared in the store file and imported from there |
-| A props type, a type that is part of it and the type of a key the Presenter returns | declared in the Presenter; its users import the props type from the View, which passes it on. A part a logic file needs is declared there, and the Presenter imports it |
+| A props type, a type that is part of it and the type of a key the Presenter returns | declared in the Presenter; its users import the props type from the View, which passes it on. A part a logic file needs is declared there, and the Presenter imports it. The type of a handler that child units share: their parent's types file |
 | A View with no Presenter | declares its own props type, or aliases its one child's when it passes all its props on; a unit with no props has none |
 
 **Good.**

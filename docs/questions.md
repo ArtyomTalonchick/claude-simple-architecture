@@ -1534,3 +1534,27 @@ the code that declares the option; a caller that passes such a value only follow
 text: it reports what a rule text calls a violation, and says when the call is a judgement.
 `shows-genres-news-and-home-feed` holds a task with such an option, a violation, and one whose option names what a
 failure does, left alone.
+
+## Q87. Where does a handler that sibling child units share lie?
+
+**Question.** Several child units of one parent — the rows of a list of settings, one per kind — each save a value
+by the same handler: it calls a task and shows a message of the ui-kit on a failure. The parent's root holds only
+its entry, types and constants; the card Presenter let a parent hand a child no handler; the app's logic folder may
+not import the ui-kit; a logic folder is never shared. The only way left was a copy in each child. The owner kept
+the handler in the parent's logic folder and handed it down as a prop, and the reviewer reported it on every run.
+Its type had no place either: declared in a child's Presenter, the parent's logic file would import the child's
+entry.
+
+**Context.** Found in a project that follows the plugin, on the rules of 0.4.0 (#133). A changed decision of the
+card Presenter.
+
+**Status.** answered
+
+**Answer.** The parent hands it down. A handler that two or more child units share and that does more than call a
+task lies in the parent's logic folder, and the parent's Presenter returns it for the View to pass as a prop; no new
+shared place is made. Its type lies in the parent's types file, which the children import as a types file of a
+level above, so no logic file imports a child's entry. A handler that only calls a task stays a violation: the
+child calls the task in its own Presenter. Written into the card Presenter, row "The props a parent gives its child
+unit", and the card Type, row "A props type". Law 3 and the card of a unit need no change: the handler's one user is
+the parent's Presenter, which imports it, and the children only get it. `settings-flags-and-account-card` holds such
+a handler and its type, left alone, and a handler that only calls a task handed to a child, a violation.
