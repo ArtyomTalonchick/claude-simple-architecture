@@ -466,6 +466,7 @@ cases that fail are listed with the baseline above. A case that fails is kept as
 | `greeting-and-location` | the card Lib: an adapter with no caller | clean: a module of the device's location whose adapter, stateful logic over the core's subscription, no file calls yet, beside a View that does not use it |
 | `search-results-and-scroll` | the card Lib: a general ability over an element | clean: a lib module whose core scrolls the element it is given to its start, respecting reduced motion, and a Presenter that keeps the reference to its own list and calls that core with it on a new page |
 | `note-and-checksum` | the cards Lib and Utils: a module that wraps a package and reaches nothing outside | clean: a function of utils that hashes a text over the runtime's crypto, and a Presenter that shows the checksum of a note on a click |
+| `event-form-checks` | the addition of schemas: a schema built inline for one call | clean: plain functions of a form that check data by a schema derived from the form's schema, by an array of a schema of their own unit and by a primitive, each built in the one call with no name and no type taken from it |
 
 Each addition is read by a condition, and has a case with it met and one with it not met. A case in bold grades
 the first line of the report: the addition is named there by its folder, or the line says `additions: none`.
@@ -475,7 +476,7 @@ the first line of the report: the addition is named there by its folder, or the 
 | an app with no UI | **`tickets-server`**, **`notes-server`**, **`polls-client-and-server`**, **`sign-in-client-and-server`**, `orders-and-notes-server` | **`counter-and-name-field`** |
 | several apps and the shared package | **`polls-client-and-server`**, **`sign-in-client-and-server`**, `shop-and-admin-apps` | **`counter-and-name-field`** |
 | closed store access | **`help-panel-two`**, **`photo-grid-and-share-link`**, `theme-sidebar-and-text-size`, `zoom-feedback-and-density`, `faq-and-open-counter` | **`help-panel-one`**, **`counter-and-name-field`** |
-| schemas | **`sign-up-help-panel-and-notices`**, `nickname-and-comment-fields`, `tickets-server`, `sign-in-client-and-server` | **`counter-and-name-field`** |
+| schemas | **`sign-up-help-panel-and-notices`**, `nickname-and-comment-fields`, `tickets-server`, `sign-in-client-and-server`, `event-form-checks` | **`counter-and-name-field`** |
 | translation texts | **`sign-up-help-panel-and-notices`** | **`counter-and-name-field`** |
 | a library's state in the ui-kit | **`sign-up-help-panel-and-notices`**, `pagination-toasts-tickets-and-report` | **`counter-and-name-field`** |
 

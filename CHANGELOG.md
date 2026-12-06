@@ -27,6 +27,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   nothing outside is not lib, whatever package it wraps; the card Utils says wrapping a package is not reaching
   the world outside. One other line of the card Lib is said in fewer words. New eval case `note-and-checksum`: a
   clean tree with a function of utils that hashes a text over the runtime's crypto. No budget raised.
+- **A schema built inline for one call is part of that call.** The addition of schemas gave every schema a file of
+  its own with its inferred type, and the reviewer called a judgement each schema built in a call and used there
+  once: one derived from another, a combinator over one, a primitive. Now a row says such a schema is part of that
+  call until it gets a name, a second user or a type, a hand-written one included. The row "Where the file lies" is
+  said in fewer words. New eval case `event-form-checks`: a clean tree with the three shapes. No budget raised.
 
 ### Fixed
 

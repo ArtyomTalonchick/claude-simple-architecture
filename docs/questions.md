@@ -1341,3 +1341,20 @@ an outside service. Code that only computes in the process is not lib, whatever 
 own included. Written into the card Lib, **Place.** — "outside the app" is now "outside the process" — and into
 the card Utils, row "Code that reaches the world outside": wrapping a package is not reaching it.
 `note-and-checksum` holds a function of utils that hashes a text over the runtime's crypto.
+
+## Q77. Is a schema built inline and used once a schema of its own?
+
+**Question.** The addition of schemas gives every schema a file of its own with its inferred type, and did not say
+whether a schema built in a call and used there once is one. The reviewer met three shapes and called each a
+judgement: one derived from another schema — a field left out, picked, added or made optional — checked once in a
+body; a combinator over one, an array of it, passed once as an argument; a primitive, the schema of an answer with no
+body, passed the same way.
+
+**Context.** Found in a project that follows the plugin, on the rules of 0.4.0 (#129).
+
+**Status.** answered
+
+**Answer.** No: it is part of that call, whatever its shape. It becomes a schema of its own, with a file and its
+inferred type, once it gets a name, a second user or a type — a type written by hand for its result counts, for it
+is the inferred one written twice. Written into the addition of schemas, a row beside "A schema"; the row "Where
+the file lies" was shortened to make room, with no change of meaning. `event-form-checks` holds the three shapes.

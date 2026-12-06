@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: event-form-checks
+description: A form whose plain functions check data by schemas built inline for one call — one derived from the form's schema, a combinator over a schema of its own file, a primitive — none with a name or a type taken from it. It must give no finding.
+execution:
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep]
+context:
+  add_dirs: [fixture]
