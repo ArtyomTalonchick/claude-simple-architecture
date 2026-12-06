@@ -11,5 +11,5 @@ export const usePresenter = () => {
     if (listRef.current) scrollToStart(listRef.current);
   };
 
-  return { listRef, results, page, showNext };
+  return { listRef, listLabel: `Results, page ${page}`, results, showNext };
 };

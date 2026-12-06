@@ -1,10 +1,10 @@
 import { usePresenter } from './_logic/usePresenter';
 
 export const SearchResults = () => {
-  const { listRef, results, page, showNext } = usePresenter();
+  const { listRef, listLabel, results, showNext } = usePresenter();
   return (
     <section>
-      <ol ref={listRef} aria-label={`Results, page ${page}`}>
+      <ol ref={listRef} aria-label={listLabel}>
         {results.map((result) => (
           <li key={result}>{result}</li>
         ))}
