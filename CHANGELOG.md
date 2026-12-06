@@ -5,6 +5,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- **The server module of lib may own the session's token and refresh.** The card Lib kept the session out of the
+  module of the app's own server: a task read the token and passed it in, so every task of the user needed a
+  wrapper, and two requests refused at once each sent a refresh. Now any lib module may be set up on start by a
+  task of the app's tasks folder with functions of the app — the server module with a read of the token and a
+  refresh — and still imports no store and no task; its core reads the token at each request and shares one
+  running refresh, a state of the module. A step the core runs that knows one endpoint's answer — a refresh request
+  that turns a refused token into nothing — comes to the core as a function and lies with the adapter or the task
+  that passes it. The card of a unit lets the start file call such a task, and the card Type says that a
+  function's full type that another type is built from — a callback's — lies with that type. Two other lines of
+  the card Lib are said in fewer words. New eval case `profile-session-and-analytics`: the design left alone,
+  beside a core of another module that imports a store. Budgets moved within their groups: the card Lib 650 → 735
+  and the card of a unit 650 → 665, from the card of the ui-kit, 650 → 550, which uses 525; the card Type 400 →
+  425, from the card View, 400 → 375, which uses 346 — the new rows do not fit the old budgets.
+
 ## [0.4.1] — 2026-12-06
 
 ### Changed

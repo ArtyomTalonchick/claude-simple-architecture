@@ -139,7 +139,7 @@ Every fix adds text, so the text is held short by two totals, a budget per file 
   | Group | Words |
   |---|---|
   | `model` — `model.md` | 1,250 |
-  | `kinds` — the seven cards of kinds, 400 each | 2,800 |
+  | `kinds` — the seven cards of kinds, about 400 each | 2,800 |
   | `places` — the cards of places | 2,800 |
   | `additions` | 3,400 |
   | `stacks` — the stack files and their READMEs | 3,500 |

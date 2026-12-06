@@ -1373,3 +1373,43 @@ no file that names the type: the framework gives it where the checked value is r
 the schema's file as before; a schema no file takes a type from needs none, and its lack is not a finding. Written
 into the addition of schemas, row "A schema". `nickname-and-comment-fields` and `sign-up-help-panel-and-notices`
 hold schemas with no inferred type; `tickets-server` holds one whose type a task names.
+
+## Q79. May the module of the app's server keep the session's token and refresh?
+
+**Question.** The card Lib kept the session out of the module of the app's own server: a step that reads a store
+or calls a task — refreshing a session on a refused request — stayed with the tasks, which passed the token in.
+Every task of the user then had to remember a wrapper, and two requests refused at once each sent a refresh, for
+the wrapper had no place to keep the one that runs. A project chose another design: a task gives the module the
+session once on start, as functions — a read of the token and a refresh; the core reads the token at each request
+and shares one running refresh. The reviewer reported every part of it: the setup as "not a request function",
+the start file that calls a task of the app's tasks folder, and the function that sends the refresh request and
+turns a refused token into nothing, which the core runs, as the app's knowledge in `core/`.
+
+**Context.** Found in a project that follows the plugin, on the rules of 0.4.0 (#130). A changed decision of
+0.4.0, not a wording fix. The point of one lib module that calls the server module is Q73.
+
+**Status.** answered
+
+**Answer.** Yes. Any lib module may be set up on start by a task of the app's tasks folder, with functions of the
+app; it still imports no store and no task. The server module, given the session that way, reads the token at
+each request and keeps one running refresh, a state of the module. The start file may call such a task. A step
+the core runs that knows one endpoint's answer comes to the core as a function — an argument or a part of the
+setup — and lies with the one that passes it, an adapter or a task: it cannot be an adapter the core imports.
+Written into the card Lib — the row "The module of the app's own server", two new rows and the row "State that
+outlives a call" — and into the card of a unit, row "The start file". `profile-session-and-analytics` holds the
+design, beside a core of another module that imports a store.
+
+## Q80. Where does a function's full type lie when another type is built from it?
+
+**Question.** A type was at once the full type of a function — the one that sends the refresh request — and the
+type that the type of a module's setup, in the same file, is built from. The card Type has a row for each: the
+type of a function's parameters or result is declared in the function's file, and a type another type of the same
+file is built from stays with it. The reviewer could not say which row wins.
+
+**Context.** Found in a project that follows the plugin, on the rules of 0.4.0 (#130).
+
+**Status.** answered
+
+**Answer.** The type built from it. It is the type of a callback, part of the API of the one that receives it; the
+function that fills it is only its user. Written into the card Type, row "The type of a function's parameters or
+result". `profile-session-and-analytics` holds the type of the refresh request next to the type of the setup.

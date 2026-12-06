@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: profile-session-and-analytics
+description: A module of the app's server that a task of the app's tasks folder sets up on start with a read of the token and a refresh, whose core shares one running refresh and gets the refresh request from an adapter, beside a module whose general code imports a store.
+execution:
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep]
+context:
+  add_dirs: [fixture]
