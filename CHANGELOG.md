@@ -13,6 +13,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   of a need: a conversion no one asked for, a second shape of the same answer. Lib is not placed by its users
   (law 3). Four rows of the card are said in fewer words. New eval case `greeting-and-location`: a clean tree with
   a lib module whose adapter no file calls. No budget raised.
+- **A general ability over an element may be a lib core.** The row of the card Lib "Acting on an element the UI
+  itself owns … the UI's work" made the reviewer report a lib core that scrolls to the start of the element it is
+  given, with reduced motion respected, as the UI's work. Now the row says the call on the UI's own element — its
+  focus, its selection, measuring it, finding it — stays in the UI, and a general ability over any element may be a
+  lib core that the UI calls with its element, by the test of `core/`: it could move to another project as it is.
+  Six other lines of the card are said in fewer words. New eval case `search-results-and-scroll`: a clean tree with
+  such a core and a Presenter that calls it with its own list. No budget raised.
 
 ### Fixed
 

@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: search-results-and-scroll
+description: A lib module whose core scrolls any element it is given to its start, respecting reduced motion, and a Presenter that keeps the reference to its own list and calls that core with it, which must give no finding.
+execution:
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep]
+context:
+  add_dirs: [fixture]

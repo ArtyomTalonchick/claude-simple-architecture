@@ -1306,3 +1306,20 @@ next tasks of the same release, whose callers came in later commits.
 Ahead of a need is code fitted to a need the app does not have: a conversion no one asked for, a second shape of
 the same answer. Written into the card Lib, row `adapters/`: an adapter may come before its first caller, and
 never as such code. `greeting-and-location` holds a module whose adapter no file calls.
+
+## Q75. May a function that acts on an element be a lib core?
+
+**Question.** The row of the card Lib "Acting on an element the UI itself owns: focus, scroll, selection,
+measuring its own element — the UI's work, not lib's" made the reviewer report a lib core that scrolls the page to
+the start of the element it is given, smooth unless the user asks for reduced motion, as the UI's work. Read
+literally, the row leaves nothing that touches an element in lib.
+
+**Context.** Found in a project that follows the plugin, on the rules of 0.4.0 (#128).
+
+**Status.** answered
+
+**Answer.** Yes, when it is a general ability over any element: it knows nothing of the app, which is what
+`core/` is for. The call on the UI's own element — its focus, its selection, measuring it, finding it — stays in
+the UI, and the UI passes the element to the core. The test is the card's own: the code could move to another
+project as it is. Written into the card Lib, row "Acting on an element"; it narrows the same statement in Q65.
+`search-results-and-scroll` holds a Presenter that calls such a core with its own list.
