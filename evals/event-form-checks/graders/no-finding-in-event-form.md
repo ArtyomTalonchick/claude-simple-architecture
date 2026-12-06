@@ -3,4 +3,4 @@ type: regex
 flags: m
 match: not_contains
 ---
-^\s*\d+\.\s+\S*src[\/]App[\/]EventForm[\/]
+^\s*\d+\.\s+\S*src[\\/]App[\\/]EventForm[\\/]
