@@ -5,6 +5,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+- **A logic file's import of another unit's props type is settled.** The card of a unit said a logic file imports
+  no entry, "its own unit's too, even for a type", while the card Type said the users of a props type import it from
+  the View. Now a logic file imports from a unit's entry — a ui-kit component's too — only a type of its API, and
+  nothing from its own unit's entry: a Presenter that returns a child's props ready may name the child's props type.
+  New eval case `address-form-and-footer`: a clean tree with that import from a child's entry and from a ui-kit
+  entry. No budget raised.
+
 ## [0.4.0] — 2026-12-01
 
 The rules are rewritten as a model: seven kinds of code, the places of an app and five laws on one page, a card

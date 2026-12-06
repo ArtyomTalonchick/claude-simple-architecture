@@ -1257,3 +1257,21 @@ which the reviewer's wording, and which the fixture's?
 **Context.** #115; the runs and their numbers are in `docs/evals.md`, "The baseline of 2026-12-01".
 
 **Status.** answered
+
+## Q72. May a logic file import another unit's props type from that unit's entry?
+
+**Question.** A Presenter that returns a child's props ready names the child's props type. The card of a unit
+said a logic file imports no entry, its own unit's too, even for a type; the card Type said the users of a props
+type import it from the View, which passes it on. The reviewer flagged the import under the first and doubted it
+under the second, and left the same import from a ui-kit component's entry alone.
+
+**Context.** Found in a project that follows the plugin, on the rules of 0.4.0 (#138).
+
+**Status.** answered
+
+**Answer.** Yes. A type of a unit's API — its props type, and the types that are part of it — stays with that
+API (law 3) and is imported from the unit's entry, which passes it on; a ui-kit component is a unit, so its entry
+is the same case. From a unit's entry a logic file imports nothing else, and from its own unit's nothing at all:
+its own Presenter declares the props type the View passes on. Written into the card of a unit, row "The
+Presenter"; the card Type is unchanged. `address-form-and-footer` holds the allowed import from a child's entry
+and from a ui-kit entry; `price-list-cart-and-inbox` holds the import from the own unit's entry.

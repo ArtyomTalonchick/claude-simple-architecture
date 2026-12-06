@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: address-form-and-footer
+description: A form whose Presenter returns the props of a child unit and of two ui-kit fields ready, typed by the props types it imports from their entries, which must give no finding.
+execution:
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep]
+context:
+  add_dirs: [fixture]
