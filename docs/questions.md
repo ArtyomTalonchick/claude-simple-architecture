@@ -1358,3 +1358,18 @@ body, passed the same way.
 inferred type, once it gets a name, a second user or a type — a type written by hand for its result counts, for it
 is the inferred one written twice. Written into the addition of schemas, a row beside "A schema"; the row "Where
 the file lies" was shortened to make room, with no change of meaning. `event-form-checks` holds the three shapes.
+
+## Q78. Does every schema need its inferred type?
+
+**Question.** The addition of schemas declares the type inferred from a schema in the schema's file, and the
+reviewer reported a schema with no such type, unsure itself. A schema a server handler only checks a request by has
+no file that names the type: the framework gives it where the checked value is read.
+
+**Context.** Split from #135, point 4 (#141).
+
+**Status.** answered
+
+**Answer.** No. The inferred type is part of the schema's API only once a file names it, and then it is declared in
+the schema's file as before; a schema no file takes a type from needs none, and its lack is not a finding. Written
+into the addition of schemas, row "A schema". `nickname-and-comment-fields` and `sign-up-help-panel-and-notices`
+hold schemas with no inferred type; `tickets-server` holds one whose type a task names.

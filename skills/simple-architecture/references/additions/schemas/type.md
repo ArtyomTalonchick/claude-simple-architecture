@@ -9,7 +9,7 @@
 
 | Case | Answer |
 |---|---|
-| A schema | a file of its own, named as the schema, with the type inferred from it declared there: the two are one thing, and the type is part of the schema's API |
+| A schema | a file of its own, named as the schema; the type inferred from it is part of its API, needed only once a file names it, and then declared there |
 | A schema built inline for one call: derived, a combinator over one, a primitive | part of that call until it gets a name, a second user or a type, even by hand |
 | A schema that is only a part of another and has no other user | stays in that schema's file |
 | Two schemas with users of their own in one file | a violation, whatever subject they share |

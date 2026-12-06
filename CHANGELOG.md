@@ -32,6 +32,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   once: one derived from another, a combinator over one, a primitive. Now a row says such a schema is part of that
   call until it gets a name, a second user or a type, a hand-written one included. The row "Where the file lies" is
   said in fewer words. New eval case `event-form-checks`: a clean tree with the three shapes. No budget raised.
+- **A schema's inferred type only when a file names it.** The addition of schemas said a schema's file declares the
+  type inferred from it, and the reviewer reported a schema with no such type — one a server handler only checks a
+  request by, where nothing names the type. Now the type is asked for only once a file names it, and is then
+  declared in the schema's file as before; a schema no file takes a type from needs none. No budget raised.
 
 ### Fixed
 
