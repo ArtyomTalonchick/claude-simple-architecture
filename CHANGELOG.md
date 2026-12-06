@@ -41,6 +41,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   card, so it fits the model's budget with no budget moved. New eval case `shows-genres-news-and-home-feed`: a
   task whose `scenario` option takes the screens that call it, a violation, and one whose `onFailure` option names
   what a failure does, left alone.
+- **A type derived from a constant lies with it; a union of several functions' results is placed by its users.**
+  The type of a registry's keys, declared next to the registry, could be read as a plain type that must move to
+  its one user file, and a union of the result types of sibling functions — the result type of none of them — had
+  no row of its own. Now the card Type says a type derived from a constant's keys or elements is part of the
+  constant's API and lies with it, and the row "The type of a function's parameters or result" says a union of
+  several functions' result types is the API of none, placed by its users. New eval case
+  `status-legend-fields-and-badges`: the type of a constant's keys beside it in a constants file with one user,
+  and a union in a types file with two users, left alone, and a union declared in the file of one of its
+  functions, which one other file uses, a violation. Budgets moved between groups: the card Type 442 → 475, the
+  group of kinds 2,800 → 2,833, from the group of stacks, 3,500 → 3,467, whose files are given 3,435 — the new
+  words do not fit the old budget, and the kinds had no words left in their group.
 
 ### Changed
 

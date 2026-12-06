@@ -1582,3 +1582,25 @@ reaches nothing outside is placed by its kind — a middleware is a task, the re
 Utils and the task addition. `flags-and-favorites-server` holds the routing handler, the middleware's type and a
 middleware over the framework and a schema library, left alone, and a handler that joins two tasks by a condition
 on the app's data, a violation.
+
+## Q89. Where does a type derived from a constant lie, and where does a union of the result types of several functions?
+
+**Question.** Two judgement calls the reviewer made on a shared package and said so in its report. The type of
+a registry's keys, derived from the registry and declared next to it, has one user file: read as a plain type, it
+would have to move there. A union of the result types of three sibling functions is the result type of none of
+them, so no row of the card Type gave it a home. A third point, whether a constant object that groups plain
+functions can be an entry, is no longer in the code where it was found.
+
+**Context.** Found in a project that follows the plugin, on the rules of 0.3.4, and checked against the cards of
+0.4.0 (#127). Decided by the owner.
+
+**Status.** answered
+
+**Answer.** A type derived from a constant — the type of its keys, of its elements — is part of the constant's
+API, as the type of a function's parameters is of the function's: it lies with the constant, however many files
+use it. A union of the result types of several functions is the API of none of them: a plain type, placed by its
+users — in its one user file, or in the types file when there are more. Written into the card Type, a row of its
+own and the row "The type of a function's parameters or result"; law 5 needs no change. The third point is left
+open until it comes up again. `status-legend-fields-and-badges` holds the type of a constant's keys beside the
+constant and a union in a types file with two users, left alone, and a union declared in the file of one of its
+functions with one other user, a violation.

@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: status-legend-fields-and-badges
+description: Three units. A constants file holds a constant two files use and the type of its keys, which one file uses; a types file holds the union of the result types of two functions, which two files use; and a function's file declares the union of its own result type and a sibling function's, which one file uses.
+execution:
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep]
+context:
+  add_dirs: [fixture]
