@@ -9,5 +9,5 @@ export const usePresenter = () => {
   useEffect(() => {
     loadFirstPage(compactCards);
   }, [compactCards]);
-  return { shows, isCompact: compactCards };
+  return { shows, listClassName: compactCards ? 'cards cards-compact' : 'cards' };
 };

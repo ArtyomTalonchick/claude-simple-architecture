@@ -1,9 +1,9 @@
 import { usePresenter } from './_logic/usePresenter';
 
 export const Catalog = () => {
-  const { shows, isCompact } = usePresenter();
+  const { shows, listClassName } = usePresenter();
   return (
-    <ul className={isCompact ? 'cards cards-compact' : 'cards'}>
+    <ul className={listClassName}>
       {shows.map((show) => (
         <li key={show}>{show}</li>
       ))}
