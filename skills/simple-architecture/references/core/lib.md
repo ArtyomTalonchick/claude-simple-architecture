@@ -17,9 +17,9 @@ level.
 | A core with no name, type or value of its module's subject, that does not reach that subject either — polling while the page is visible, in a module of feature flags | a **warning**: a lib module of its own, the subject's module adapters over it; a function reaching nothing outside, [utils](utils.md) |
 | `adapters/` | code fitted to a need the app has, even before its first caller: stateful logic (loading, the error, a subscription), a function that joins core steps, a conversion of the raw answer to the app's shape — never a conversion no one asked for or a second shape of the same answer |
 | An import between the two | adapters import the core; the core imports no adapter |
-| A file beside `index` | a violation: the code lies in `core/` or `adapters/`, even one function. No empty folder: a module with no adapters is `index` and `core/` |
-| What a module imports | also other lib modules, through their `index` |
-| Who calls it | the meaning, not the I/O: an action of the app is a [task](task.md), which calls lib; a value from outside with no business meaning — the window size, a feature flag — a Presenter or stateful logic takes through an adapter, with no task |
+| A file beside `index` | a violation: the code lies in `core/` or `adapters/`. No empty folder: a module with no adapters is `index` and `core/` |
+| What a module imports | also other lib modules, through `index` |
+| Who calls it | the meaning, not the I/O: an action of the app is a [task](task.md), which calls lib; a value from outside with no business meaning — the window size, a feature flag — a Presenter or stateful logic takes through an adapter, with no task; an effect on its change may call one |
 | The module of the app's own server | functions, one per request, called by tasks or by a lib module through `index`. Given the session on start, its core reads the token per request and shares one refresh among the requests refused meanwhile |
 | A module set up on start | by a task of the app's tasks folder that the start file calls, with functions of the app — a read of the token, a refresh. It still imports no store and no task |
 | A step the core runs that knows one endpoint's answer — a refused refresh turned into nothing | comes to the core as a function, an argument or part of the setup, and lies with who passes it: an adapter or a task |

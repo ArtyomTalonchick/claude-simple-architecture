@@ -1489,3 +1489,27 @@ of its own, the line Q83 draws: its own state and lifecycle, a timer or a listen
 unit, row "A second thing in a file"; the card Type and law 5 are unchanged. `orders-invoices-cart-and-flags`
 holds such a default named and inline, a load function named beside a hook, and a default that a second task
 imports.
+
+## Q85. May an effect run a task when a value from outside the app changes?
+
+**Question.** The card of a task forbade every effect that watches a value and calls a task. Two effects had no
+handler of the app where the change happens: an admin page that checks a token read from the hash of its link,
+again when another link opens in the same tab, and a page of results that asks the first page again in a new size
+when a feature flag that lib polls from the server changes. The owner keeps both.
+
+**Context.** Found in a project that follows the plugin, on the rules of 0.4.0 (#134). A changed decision of the
+card of a task.
+
+**Status.** answered
+
+**Answer.** It is told by where the value comes from. The rule is about the app's own cycles: state, props or a
+store value that a handler of the app changed — or a task wrote — watched to run the next task; that handler calls
+the task, and an effect on such a value stays a violation. A prop that changes while the unit stays mounted is the
+app's own data too, and the advice of a `key` from the parent stands. A value from outside the app — the address
+(a param, the query, the hash), a value a lib adapter keeps up to date (a feature flag, a server event) — changes
+with no handler of the app, so an effect on it that runs a task is allowed. Writing state into the address is
+navigation, the Presenter's; the handler that writes the address does not call the task the effect on it runs.
+Written into the card of a task, rows "Who calls it" and "An effect or stateful logic that calls a task when a
+value changes", its React file, row "An effect that watches" and its Good example, and the card Lib, row "Who calls
+it". `catalog-admin-and-wishlist` holds an effect on a flag and one on the hash, left alone, and one on a store
+value a task wrote, a violation.

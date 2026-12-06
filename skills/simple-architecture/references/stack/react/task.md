@@ -12,7 +12,7 @@ do not hold it, and it runs anywhere — in a handler, in a test, in an app with
 | The UI framework, for a task and for the plain functions it imports | `react`, `react-dom` (`flushSync`), a router, a UI library; and the DOM: `document`, `focus()`, `setSelectionRange` |
 | Navigation | `navigate`, `router.push`, a redirect: the Presenter's, after it awaits the task |
 | An effect on mount | a `useEffect` with an empty dependency list |
-| An effect that watches | a `useEffect` with dependencies that calls a task — `useEffect(() => { loadShows(genre) }, [genre])` — whatever they are: state, props, a store value, params built with `useMemo`. Also a generic hook that fetches whenever its params change: `useRequest(fn, params)`, `useShows(genre)`. Advice, not checked: a unit that loads by a prop that changes while it stays mounted can get `key` from its parent, so a new value is a new mount |
+| An effect that watches | a `useEffect` with dependencies that calls a task — `useEffect(() => { loadShows(genre) }, [genre])` — on the app's own data: state, props, a store value, params built with `useMemo`. Also a generic hook that fetches whenever its params change: `useRequest(fn, params)`, `useShows(genre)`. Allowed on a value from outside: a route param, the query, the hash, a value of a lib hook. Advice, not checked: a unit that loads by a prop that changes while it stays mounted can get `key` from its parent, so a new value is a new mount |
 | A debounce made once | `useMemo(() => debounce(searchShows, 300), [])`, or a ref, called from the handler. `useDebouncedValue(text)` followed by an effect that calls the task is a violation |
 | Loading and the error kept by the caller | a `useState` of the Presenter or of the hook whose handler awaits the task |
 
@@ -39,9 +39,10 @@ export const usePresenter = () => {
 
 // ShowsPage/_logic/usePresenter.ts
 export const usePresenter = () => {
+  const { pageSize } = useFlags(); // lib/flags, kept up to date: from outside the app
   useEffect(() => {
-    loadShows();
-  }, []);
+    loadShows(pageSize);
+  }, [pageSize]);
   const search = useMemo(() => debounce(searchShows, 300), []);
   const [query, setQuery] = useState('');
   const onQueryChange = (text: string) => {

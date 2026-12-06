@@ -48,6 +48,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   beside a core of another module that imports a store. Budgets moved within their groups: the card Lib 650 → 735
   and the card of a unit 650 → 665, from the card of the ui-kit, 650 → 550, which uses 525; the card Type 400 →
   425, from the card View, 400 → 375, which uses 346 — the new rows do not fit the old budgets.
+- **An effect may run a task when a value from outside the app changes.** The card of a task called every effect
+  that watches a value and calls a task a violation, whatever the value, and the reviewer reported an effect that
+  checks a token read from the hash of the address again when another link opens in the same tab, and one that
+  asks the first page again when a polled feature flag changes the page size. Now the card tells the two apart by
+  where the value comes from: on the app's own data — state, props, a store — the effect stays a violation, and the
+  handler that changed it calls the task; on a value from outside — the address, a value a lib adapter keeps up to
+  date — it is allowed, as no handler of the app sees the change, and a handler that writes the address leaves the
+  task to that effect. The React file names a route param, the query, the hash and a value of a lib hook, and its
+  Good example loads by a flag; the row "Who calls it" of the card Lib says an effect on such a value may call a
+  task, and two lines of that card are said in fewer words. New eval case `catalog-admin-and-wishlist`: an effect
+  on a flag and one on the hash left alone, and one on a store value that a task wrote, a violation. Budgets moved
+  within their groups: the card of a task 400 → 455, from the card of stateful logic, 400 → 360, which uses 346,
+  and the card View, 375 → 360, which uses 346; the React file of a task 475 → 500, from the words the group of
+  stacks had left — the new rows do not fit the old budgets.
 
 ## [0.4.1] — 2026-12-06
 

@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: catalog-admin-and-wishlist
+description: Three units whose Presenters run a task in an effect with dependencies — on a feature flag that a lib module polls, on a token read from the hash of the address through a lib module, and on a store value that another task wrote.
+execution:
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep]
+context:
+  add_dirs: [fixture]
