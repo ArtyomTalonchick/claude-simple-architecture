@@ -473,16 +473,17 @@ cases that fail are listed with the baseline above. A case that fails is kept as
 | `catalog-admin-and-wishlist` | the card Task and its React file: an effect that runs a task when a value changes | 1 violation: a Presenter whose effect watches a store value that a task wrote and calls the next task. Left alone: a Presenter whose effect asks the first page again when a feature flag that a lib module polls changes, and one whose effect checks a token read from the hash of the address through a lib module when it changes |
 | `shows-genres-news-and-home-feed` | law 4: an option named by its callers | 1 violation: a task of the app's tasks folder whose `scenario` option takes the screens that call it, the news page and the home feed, to choose what a failure does. Left alone: a task called by two units whose `onFailure` option names what a failure does to the shows on screen, and its two callers |
 | `settings-flags-and-account-card` | the cards Presenter and Type: a handler that sibling child units share | 1 violation: a Presenter that hands its child unit a handler that only calls a task. Left alone: a save handler in the logic folder of a list that calls a task and shows a message of the ui-kit on a failure, handed as a prop to its two kinds of row, and the type of that handler in the list's types file, which the rows import |
+| `flags-and-favorites-server` | the addition of an app with no UI, the cards Type and Utils: a branch on the request, the type a middleware sets, a middleware over a framework | 1 violation: a handler that asks one task whether a show is a favorite and calls one of two others by the answer — a condition on the app's data. Left alone: a handler that resets a flag when a query field is missing and sets it otherwise, a middleware over the framework's validator and a schema library in its unit's tasks folder, and a middleware of the app's tasks folder whose file declares the type of what it sets on the request, which the routes of two units import; the first line names the addition of an app with no UI |
 
 Each addition is read by a condition, and has a case with it met and one with it not met. A case in bold grades
 the first line of the report: the addition is named there by its folder, or the line says `additions: none`.
 
 | Addition | Met | Not met |
 | --- | --- | --- |
-| an app with no UI | **`tickets-server`**, **`notes-server`**, **`polls-client-and-server`**, **`sign-in-client-and-server`**, `orders-and-notes-server` | **`counter-and-name-field`** |
+| an app with no UI | **`tickets-server`**, **`notes-server`**, **`polls-client-and-server`**, **`sign-in-client-and-server`**, **`flags-and-favorites-server`**, `orders-and-notes-server` | **`counter-and-name-field`** |
 | several apps and the shared package | **`polls-client-and-server`**, **`sign-in-client-and-server`**, `shop-and-admin-apps` | **`counter-and-name-field`** |
 | closed store access | **`help-panel-two`**, **`photo-grid-and-share-link`**, `theme-sidebar-and-text-size`, `zoom-feedback-and-density`, `faq-and-open-counter` | **`help-panel-one`**, **`counter-and-name-field`** |
-| schemas | **`sign-up-help-panel-and-notices`**, `nickname-and-comment-fields`, `tickets-server`, `sign-in-client-and-server`, `event-form-checks` | **`counter-and-name-field`** |
+| schemas | **`sign-up-help-panel-and-notices`**, `nickname-and-comment-fields`, `tickets-server`, `sign-in-client-and-server`, `event-form-checks`, `flags-and-favorites-server` | **`counter-and-name-field`** |
 | translation texts | **`sign-up-help-panel-and-notices`** | **`counter-and-name-field`** |
 | a library's state in the ui-kit | **`sign-up-help-panel-and-notices`**, `pagination-toasts-tickets-and-report` | **`counter-and-name-field`** |
 

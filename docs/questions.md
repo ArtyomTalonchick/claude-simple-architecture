@@ -1558,3 +1558,27 @@ child calls the task in its own Presenter. Written into the card Presenter, row 
 unit", and the card Type, row "A props type". Law 3 and the card of a unit need no change: the handler's one user is
 the parent's Presenter, which imports it, and the children only get it. `settings-flags-and-account-card` holds such
 a handler and its type, left alone, and a handler that only calls a task handed to a child, a violation.
+
+## Q88. What does a server's handler decide, where does the type a middleware sets lie, and where does a module heavy with a framework go?
+
+**Question.** Three points from bringing a server in line with the rules. A handler of one URL resets a value when
+a query field is missing and sets it otherwise: two tasks, one chosen by the handler, and the reviewer reported an
+order of business steps. The type of what a middleware puts on the request, read by the routes of two units, was
+asked for in the app's types folder on one run and accepted in the middleware's file on another. A middleware over
+a web framework and a schema library is not lib — it reaches nothing outside — and was taken for too heavy for
+utils.
+
+**Context.** Found in a project that follows the plugin, on the rules of 0.4.0 (#135). Decided by the owner.
+
+**Status.** answered
+
+**Answer.** The choice made by what the request holds — which field came, which method — is the handler's
+routing: it only routes one URL to writes other routes already have, and a condition on the data stays what joins
+tasks into a task. Written into the row "An order of business steps in a handler" of the addition of an app with
+no UI. The type a middleware sets is its result: declared in its file, however many units read it — the row "The
+type of a function's parameters or result" of the card Type, and the task addition of an app with no UI. The
+weight of a package has no test, and "utils is for simple code" is not a rule: code that wraps a package and
+reaches nothing outside is placed by its kind — a middleware is a task, the rest is utils. Written into the card
+Utils and the task addition. `flags-and-favorites-server` holds the routing handler, the middleware's type and a
+middleware over the framework and a schema library, left alone, and a handler that joins two tasks by a condition
+on the app's data, a violation.

@@ -12,7 +12,7 @@ its users ([the model](../../model.md)), such as the one that builds a server's 
 | The entry of a unit with no UI | imports child units, tasks, plain functions, types and the error classes of the base it answers with |
 | A route's handler | no kind of its own and no Presenter: it is that entry, or a part of it — a function the entry calls, in its file or in the logic folder — with the entry's imports |
 | What a handler does | turns the request into the task's arguments, calls the task, and turns its result or its error into the answer. It may check the request by a [schema](../schemas/type.md) and answer a refusal |
-| An order of business steps in a handler: two or more tasks joined by a condition on the data, a store reached directly, I/O | a violation: it is a [task](task.md) |
+| An order of business steps in a handler: two or more tasks joined by a condition on the data, a store reached directly, I/O | a violation: it is a [task](task.md). Calling one task or another by what the request holds — which field came, which method — is the handler's routing, not such a condition |
 | The start file | one per runtime: a server started locally and as a cloud function has two, each running the same entry. A second start file for one runtime is a violation |
 | The places | every place but the ui-kit; the client of an outside service is a [lib](../../core/lib.md) module |
 

@@ -83,6 +83,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   violation. Budgets moved within the group of kinds: the card Presenter 400 → 419 and the card Type 425 → 438,
   from the card Store, 400 → 380, which uses 374, and the card Plain function, 400 → 388, which uses 383 — the new
   words do not fit the old budgets.
+- **Server rules: a branch on the request, the type a middleware sets, a module heavy with a framework.** A handler
+  that resets a value when a query field is missing and sets it otherwise was reported as an order of business
+  steps; the type of what a middleware puts on the request, read by the routes of two units, was asked for in the
+  app's types folder on one run and accepted in the middleware's file on another; and a middleware over a framework
+  and a schema library fitted neither lib nor utils. Now the row "An order of business steps in a handler" of the
+  addition of an app with no UI says that calling one task or another by what the request holds — which field
+  came, which method — is the handler's routing, not a condition that makes a task. The row
+  "The type of a function's parameters or result" of the card Type says it lies in the function's file however
+  many units read it, and the task addition of an app with no UI says what a middleware sets on the request is its
+  result, its type declared in its file. The card Utils says that wrapping a package, however heavy, is not
+  reaching the world outside: such code is placed by its kind — the weight of a package is not checked — and the
+  task addition says a middleware is a task however much of a framework it wraps. New eval case
+  `flags-and-favorites-server`: a handler that calls one of two tasks by whether a query field came, a middleware
+  over the framework and a schema library in its unit's tasks folder, and a middleware of the app's tasks folder
+  whose file declares the type the routes of two units read, left alone, and a handler that joins two tasks by a
+  condition on the app's data, a violation. Budgets moved: the addition of a unit with no UI 400 → 410 and that
+  of a task 200 → 230, from the words the group of additions had left; the card Type 438 → 442, from the card of
+  stateful logic, 360 → 356, which uses 346 — the new words do not fit the old budgets, and the card Type keeps
+  the words it had left for the next change.
 
 ## [0.4.1] — 2026-12-06
 
