@@ -5,6 +5,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.4.2] — 2026-12-07
+
 ### Added
 
 - **A general core is a lib module of its own; an adapter reaches outside only through a core; an inner function
