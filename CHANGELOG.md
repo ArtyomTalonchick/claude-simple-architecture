@@ -152,6 +152,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   by its entry, lies in its logic folder — a violation — and its graders take both kinds of slash in a path.
   Budget raised: the addition of schemas 375 → 400, from the words the group of additions had left — the row does
   not fit the old budget.
+- **The example of an app with no UI keeps its schema beside its one user.** The Good example of the addition kept
+  `orderSchema` at the root of its unit while the handler in the logic folder checked the body by it, against the
+  row "Where the file lies" of the addition of schemas. Now the entry that builds the route checks the body by it,
+  and the handler gets the checked body.
 - **The card of a unit names a function with its own timer or listener as a second thing first.** The row "A
   second thing in a file" gave the exemptions first — a function that closes over values of its call, or one
   option's value — and the violation only after them, so in `flags-theme-and-position` an inner function with a

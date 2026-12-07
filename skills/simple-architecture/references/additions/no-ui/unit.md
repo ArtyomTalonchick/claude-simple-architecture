@@ -30,10 +30,10 @@ server/src/
   app/
     createApp           the root entry: builds the app with its route modules
     orders/
-      orders            the entry: builds the routes of /orders
-      orderSchema       the schema its handler checks the request by
+      orders            the entry: builds the routes of /orders; a body failing orderSchema — 400
+      orderSchema       the schema the entry checks the body by
       _logic/
-        postOrder       a handler: the body fails orderSchema — 400; placeOrder(body); NotFoundError — 404
+        postOrder       a handler: placeOrder(checked body); NotFoundError — 404
 ```
 
 **Bad.**
