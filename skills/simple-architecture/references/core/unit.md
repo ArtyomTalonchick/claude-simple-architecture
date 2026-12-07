@@ -23,7 +23,7 @@ file and child units, each optional.
 | The start file (`main`) | lies beside the root level's folder. It imports the root entry, the child units of the root level it wraps the entry in, the tasks it calls on start — of the root unit's tasks folder, or of the app's that set up a [lib](lib.md) module — the base, types |
 | A test | lies beside its code or in a tests folder there: no part of the shape, its imports and length not checked |
 | The test infrastructure — the runner's setup, shared fixtures | one folder beside the start file, checked only by its place; app code importing it is a violation |
-| A second thing in a file, exported or not | a violation. Not one: a store's own reads, and a function with no other user that closes over values of its call or is one option's value — a default, an option of a call it makes — inline or named. It is one with its own state and lifecycle — a timer, a listener — when it could take what it needs as arguments |
+| A second thing in a file, exported or not | a violation. A function with its own state and lifecycle — a timer, a listener — is a second thing even declared inside another, with no other user, closing over its call or as an option's value: it can take what it needs as arguments. Not a second thing: a store's own reads, and a function with no state of its own and no other user that closes over its call or is an option's value — a default, an option of a call it makes — inline or named |
 | A file over `maxFileLines` | a violation by the whole file; a file written by a tool is not checked |
 | A relative path or an alias | judged the same |
 

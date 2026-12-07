@@ -152,6 +152,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   by its entry, lies in its logic folder — a violation — and its graders take both kinds of slash in a path.
   Budget raised: the addition of schemas 375 → 400, from the words the group of additions had left — the row does
   not fit the old budget.
+- **The card of a unit names a function with its own timer or listener as a second thing first.** The row "A
+  second thing in a file" gave the exemptions first — a function that closes over values of its call, or one
+  option's value — and the violation only after them, so in `flags-theme-and-position` an inner function with a
+  timer and a listener of the page's visibility passed in two runs of three and was a judgement in the third. Now
+  the row says first that a function with its own state and lifecycle — a timer, a listener — is a second thing
+  even declared inside another, with no other user, closing over its call or as an option's value, since it can
+  take what it needs as arguments; and then that a store's own reads, and a function with no state of its own and
+  no other user that closes over its call or is an option's value, are not. Budgets moved to the card of a unit, 730 → 755: from the
+  card Logic, 400 → 395, and from the group of kinds, 2,814 → 2,794 — the cards Stateful logic 356 → 346, Store
+  380 → 375 and Task 446 → 441, the words they had left — to the group of places, 2,915 → 2,935.
 
 ## [0.4.1] — 2026-12-06
 
