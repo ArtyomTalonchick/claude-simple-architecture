@@ -43,8 +43,12 @@ heading is skipped. Content may be in any language.
   `docs/rule-format.md`.
 - After a large change to the rules or to the reviewer, and before every release, run the eval suite and compare
   the result with the kept baseline: `node evals/compare.mjs evals/baseline.json <new>.json` — see "Run the
-  suite" and "Compare two runs" in `docs/evals.md`. A case that regressed is run twice more before it is taken as
-  a regression; a regression that stays is fixed or goes back to the owner before the version bump.
+  suite" and "Compare two runs" in `docs/evals.md`. The suite runs once, with `--keep-temp`; each case that failed
+  its run is run twice more, and `--keep` joins the runs before the comparison. What stops the release is a case
+  below the baseline by more than the noise after its extra runs — `REGRESSION` by the count of runs passed; a
+  case `below` within the noise is named, not a stop. A regression is fixed or goes back to the owner before the
+  version bump. The raw results, with the reports of every failing run, are kept outside the repository until
+  the release is done. Three runs of every case only when the owner asks.
 - Set `version` in `.claude-plugin/plugin.json` to X.Y.Z of the milestone; the file goes into the release commit.
 - In `CHANGELOG.md`, add `## [X.Y.Z] — YYYY-MM-DD` right under `## [Unreleased]` and move its entries there;
   `[Unreleased]` stays empty. The file goes into the release commit.

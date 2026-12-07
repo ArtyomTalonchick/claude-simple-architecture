@@ -9,7 +9,16 @@ import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { reduce, keep, stringifyKept, normalize, compare, formatComparison, hasRegression } from '../evals/compare.mjs';
+import {
+  reduce,
+  keep,
+  stringifyKept,
+  normalize,
+  compare,
+  formatComparison,
+  hasRegression,
+  hasCaseToRunAgain,
+} from '../evals/compare.mjs';
 
 const script = join(dirname(fileURLToPath(import.meta.url)), '..', 'evals', 'compare.mjs');
 
@@ -94,6 +103,7 @@ test('reduce: a run keeps its score, its graders, the findings its report stated
   assert.deepEqual(kept.invocations, [{ cases: 'all', runs: 2, concurrency: 8, durationSeconds: 60, costUsd: 0.4, judgeCostUsd: 0.002 }]);
   assert.deepEqual(kept.cases[0], {
     name: 'a',
+    passed: 0,
     runs: [
       {
         score: 0.67,
@@ -127,10 +137,10 @@ test('keep: the runs of later results are added to their cases, with the commit 
   );
   assert.equal(kept.commit, 'abc1234');
   assert.deepEqual(
-    kept.cases.map((c) => [c.name, c.runs.map((run) => run.passed)]),
+    kept.cases.map((c) => [c.name, c.passed, c.runs.map((run) => run.passed)]),
     [
-      ['a', [false, true, false]],
-      ['b', [true]],
+      ['a', 1, [false, true, false]],
+      ['b', 1, [true]],
     ],
   );
   assert.deepEqual(
@@ -139,6 +149,22 @@ test('keep: the runs of later results are added to their cases, with the commit 
       ['all', 2],
       ['a', 2],
     ],
+  );
+});
+
+test('keep: a run that ended on an error is left out and counted in its invocation', () => {
+  const broken = { ...failing(), score: 0, error: 'API Error: usage limit' };
+  const kept = keep([raw({ a: [passing(), broken], b: [passing()] }), raw({ a: [passing()] }, { caseFilter: 'a' })], 'abc1234');
+  assert.deepEqual(
+    kept.cases.map((c) => [c.name, c.passed, c.runs.length]),
+    [
+      ['a', 2, 2],
+      ['b', 1, 1],
+    ],
+  );
+  assert.deepEqual(
+    kept.invocations.map((i) => i.errors),
+    [1, undefined],
   );
 });
 
@@ -159,21 +185,56 @@ test('normalize: an object that is no result is refused', () => {
   assert.throws(() => normalize(null), /neither/);
 });
 
-test('compare: passed → failed is a regression, with the findings and the graders that changed', () => {
-  const comparison = compare(reduce(raw({ a: [passing()], b: [clean()] })), reduce(raw({ a: [failing()], b: [clean()] })));
+// Three runs of a case: the given ones of the suite and two more, as `--keep` joins them.
+const threeRuns = (name, runs, rest = {}) =>
+  keep([raw({ [name]: [runs[0]], ...rest }), raw({ [name]: runs.slice(1) }, { caseFilter: name })], 'abc1234');
+
+test('compare: passed → failed in three runs of three is a regression, with the findings and the graders', () => {
+  const comparison = compare(
+    threeRuns('a', [passing(), passing(), passing()], { b: [clean()] }),
+    threeRuns('a', [failing(), failing(), failing()], { b: [clean()] }),
+  );
   assert.equal(hasRegression(comparison), true);
+  assert.equal(hasCaseToRunAgain(comparison), false);
   assert.deepEqual(comparison.cases[0], {
     name: 'a',
     change: 'regression',
     states: ['passed', 'failed'],
     findings: ['4', '8'],
     graders: ['findings-count: passed → failed'],
+    failed: ['findings-count in 3 of 3'],
   });
   assert.equal(comparison.cases[1].change, 'same');
   const text = formatComparison(comparison);
-  assert.match(text, /^REGRESSION  a: passed → failed; findings 4 → 8; findings-count: passed → failed$/m);
+  assert.match(text, /^REGRESSION  a: passed → failed; findings 4 → 8; findings-count: passed → failed; failed: findings-count in 3 of 3$/m);
   assert.doesNotMatch(text, /^\S+\s+b:/m);
-  assert.match(text, /^2 cases in both: 1 regression, 0 fixed, 0 changed in another way, 1 the same; 0 only in the first, 0 only in the second\.$/m);
+  assert.match(
+    text,
+    /^2 cases in both: 1 regression, 0 to run again, 0 below within the noise, 0 fixed, 0 changed in another way, 1 the same; 0 only in the first, 0 only in the second\.$/m,
+  );
+});
+
+test('compare: one run below by more than the noise is a case to run again, not yet a regression', () => {
+  const comparison = compare(threeRuns('a', [passing(), passing(), passing()]), reduce(raw({ a: [failing()] })));
+  assert.equal(hasRegression(comparison), false);
+  assert.equal(hasCaseToRunAgain(comparison), true);
+  assert.equal(comparison.cases[0].change, 'run again');
+  assert.match(formatComparison(comparison), /^RUN AGAIN   a: passed → failed; .*; failed: findings-count in 1 of 1$/m);
+});
+
+test('compare: one run of three fewer is the noise — below, named, and no regression', () => {
+  const comparison = compare(threeRuns('a', [passing(), passing(), passing()]), threeRuns('a', [failing(), passing(), passing()]));
+  assert.equal(hasRegression(comparison), false);
+  assert.equal(hasCaseToRunAgain(comparison), false);
+  assert.equal(comparison.cases[0].change, 'below');
+  assert.match(
+    formatComparison(comparison),
+    /^below       a: passed → passed in 2 of 3 runs; findings 4 → 4, 8; findings-count: passed → passed in 2 of 3 runs; failed: findings-count in 1 of 3$/m,
+  );
+  const twoOfThree = threeRuns('a', [failing(), passing(), passing()]);
+  assert.equal(compare(twoOfThree, threeRuns('a', [failing(), failing(), passing()])).cases[0].change, 'below');
+  assert.equal(compare(twoOfThree, threeRuns('a', [failing(), failing(), failing()])).cases[0].change, 'regression');
+  assert.equal(compare(twoOfThree, reduce(raw({ a: [failing()] }))).cases[0].change, 'run again');
 });
 
 test('compare: failed → passed is fixed and is no regression', () => {
@@ -181,29 +242,36 @@ test('compare: failed → passed is fixed and is no regression', () => {
   assert.equal(hasRegression(comparison), false);
   assert.equal(comparison.cases[0].change, 'fixed');
   assert.match(formatComparison(comparison), /^fixed       a: failed → passed; findings 8 → 4; findings-count: failed → passed$/m);
-  assert.match(formatComparison(comparison), /^1 case in both: 0 regressions, 1 fixed/m);
+  assert.match(formatComparison(comparison), /^1 case in both: 0 regressions, 0 to run again, 0 below within the noise, 1 fixed/m);
 });
 
 test('compare: a case that fails in both with another number of findings is changed, not a regression', () => {
   const comparison = compare(reduce(raw({ a: [failing()] })), reduce(raw({ a: [rawRun(eight, '5 findings.')] })));
   assert.equal(hasRegression(comparison), false);
   assert.equal(comparison.cases[0].change, 'changed');
-  assert.match(formatComparison(comparison), /^changed     a: failed, as before; findings 8 → 5$/m);
+  assert.match(formatComparison(comparison), /^changed     a: failed, as before; findings 8 → 5; failed: findings-count in 1 of 1$/m);
+});
+
+test('compare: a case that fails as before is named with the graders that failed', () => {
+  const comparison = compare(reduce(raw({ a: [failing()] })), reduce(raw({ a: [failing()] })));
+  assert.equal(comparison.cases[0].change, 'same');
+  assert.match(formatComparison(comparison), /^as before   a: failed, as before; failed: findings-count in 1 of 1$/m);
 });
 
 test('compare: with several runs the share of passed runs decides', () => {
-  const three = keep([raw({ a: [failing()] }), raw({ a: [passing(), failing()] }, { caseFilter: 'a' })], 'abc1234');
+  const three = threeRuns('a', [failing(), passing(), failing()]);
   const down = compare(three, reduce(raw({ a: [failing()] })));
-  assert.equal(down.cases[0].change, 'regression');
+  assert.equal(down.cases[0].change, 'below');
   assert.deepEqual(down.cases[0].states, ['passed in 1 of 3 runs', 'failed']);
   assert.deepEqual(down.cases[0].findings, ['4, 8', '8']);
   const up = compare(three, reduce(raw({ a: [passing()] })));
   assert.equal(up.cases[0].change, 'fixed');
   assert.deepEqual(up.cases[0].graders, ['findings-count: passed in 1 of 3 runs → passed']);
+  assert.deepEqual(up.cases[0].failed, []);
 });
 
 test('compare: the same result three times against once is the same', () => {
-  const three = keep([raw({ a: [failing()] }), raw({ a: [failing(), failing()] }, { caseFilter: 'a' })], 'abc1234');
+  const three = threeRuns('a', [failing(), failing(), failing()]);
   assert.equal(compare(three, reduce(raw({ a: [failing()] }))).cases[0].change, 'same');
 });
 
@@ -234,10 +302,10 @@ test('compare: with twoModels the results of two models are compared, and the co
   const b = reduce(raw({ a: [failing()], b: [clean()] }, { model: 'model-b' }));
   const comparison = compare(a, b, { twoModels: true });
   assert.deepEqual(comparison.models, ['model-a', 'model-b']);
-  assert.equal(comparison.cases[0].change, 'regression');
+  assert.equal(comparison.cases[0].change, 'run again');
   const text = formatComparison(comparison);
   assert.match(text, /^Two models: model-a → model-b. /);
-  assert.match(text, /^REGRESSION  a: passed → failed; findings 4 → 8; findings-count: passed → failed$/m);
+  assert.match(text, /^RUN AGAIN   a: passed → failed; findings 4 → 8; findings-count: passed → failed; failed: findings-count in 1 of 1$/m);
   const same = compare(a, reduce(raw({ a: [passing()], b: [clean()] })), { twoModels: true });
   assert.equal(same.models, null);
   assert.doesNotMatch(formatComparison(same), /Two models/);
@@ -257,18 +325,26 @@ test('the script: --keep writes the kept form, and a raw result is compared with
     const kept = runScript(['--keep', '--commit', 'abc1234', '--out', keptPath, suite, more]);
     assert.equal(kept.status, 0, kept.stderr);
     assert.match(kept.stdout, /commit abc1234, model-a, 2030-01-02, 2 cases, 4 runs/);
-    assert.equal(JSON.parse(readFileSync(keptPath, 'utf8')).cases[0].runs.length, 3);
+    const keptCase = JSON.parse(readFileSync(keptPath, 'utf8')).cases[0];
+    assert.equal(keptCase.runs.length, 3);
+    assert.equal(keptCase.passed, 0);
 
     const same = runScript([keptPath, suite]);
     assert.equal(same.status, 0, same.stderr);
-    assert.match(same.stdout, /2 cases in both: 0 regressions, 0 fixed, 0 changed in another way, 2 the same/);
+    assert.match(same.stdout, /2 cases in both: 0 regressions, 0 to run again, 0 below within the noise, 0 fixed, 0 changed in another way, 2 the same/);
     assert.match(same.stdout, /^second: .* — commit not recorded, model-a, 2030-01-02, 2 cases, 2 runs$/m);
 
     // A file with a byte order mark, as a redirect of some shells writes it.
     const worse = file('worse.json', '\uFEFF' + JSON.stringify(raw({ a: [failing()], b: [clean(false)] })));
     const regression = runScript([keptPath, worse]);
     assert.equal(regression.status, 1, regression.stderr);
-    assert.match(regression.stdout, /^REGRESSION  b: passed → failed; findings 0 → \?; no-findings: passed → failed$/m);
+    assert.match(regression.stdout, /^RUN AGAIN   b: passed → failed; findings 0 → \?; no-findings: passed → failed; failed: no-findings in 1 of 1$/m);
+
+    // Three runs of three failed: a regression, also with an exit code of 1.
+    const worse3 = file('worse3.json', raw({ a: [failing()], b: [clean(false), clean(false), clean(false)] }));
+    const regression3 = runScript([keptPath, worse3]);
+    assert.equal(regression3.status, 1, regression3.stderr);
+    assert.match(regression3.stdout, /^REGRESSION  b: passed → failed; /m);
 
     const otherModel = runScript([keptPath, file('other.json', raw({ a: [failing()] }, { model: 'model-b' }))]);
     assert.equal(otherModel.status, 2);

@@ -131,6 +131,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   of a task 200 → 230, from the words the group of additions had left; the card Type 438 → 442, from the card of
   stateful logic, 360 → 356, which uses 346 — the new words do not fit the old budgets, and the card Type keeps
   the words it had left for the next change.
+- **The eval suite is compared by the runs a case passed, so one run's noise stops no release.** The baseline
+  kept one run of most cases, so a case that passes two runs of three read as a regression whenever its one run
+  failed. Now `evals/baseline.json` keeps how many runs of each case passed, and `evals/compare.mjs` takes one
+  run of three as the noise: a case below the baseline by no more is named `below`, by more on fewer than three
+  runs is `RUN AGAIN`, and only by more on three runs a `REGRESSION`. Each case that failed a run is named with
+  the graders that failed and in how many runs, and `--keep` leaves out a run that ended on an API error.
+  `docs/evals.md` lists the known noise of a run. The baseline itself is not recorded anew yet: it still keeps
+  the runs of 0.3.4, and three runs of every case follow in #151.
 
 ### Fixed
 

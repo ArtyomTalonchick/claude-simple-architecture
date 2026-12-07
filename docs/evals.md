@@ -212,8 +212,9 @@ and a score of 0, and is run again after the limit is lifted.
 
 `evals/baseline.json` is the kept result of the suite: what a later run is compared with. It names the commit it
 was run on, the model, the date, the version of `claude` and of the plugin, and for each invocation the number
-of runs, the time and the cost — the cost of a baseline says how often the suite can be run. For each run of a
-case it keeps the score, each grader's result, the number of findings the report stated, the time and the cost.
+of runs, the time and the cost — the cost of a baseline says how often the suite can be run. For each case it
+keeps how many of its runs passed, and for each run the score, each grader's result, the number of findings the
+report stated, the time and the cost.
 
 It is not the raw result of `--json`: that one holds full paths of the machine it was run on and the whole text
 of every report. `evals/compare.mjs --keep` writes the kept form from it.
@@ -222,21 +223,24 @@ To make a baseline:
 
 1. Commit first: the working tree has no change in `skills/`, `agents/` or `evals/`, so that the result belongs
    to one commit.
-2. Run the suite as above, on `claude-sonnet-5-5`, with `--json <suite>.json` outside the repository.
-3. Run each case that failed twice more, each into a file of its own:
+2. Run the suite three times — `--runs 3`, with `--keep-temp` — on `claude-sonnet-5-5`, with `--json <suite>.json`
+   outside the repository. A run that ended on an API error is no result: run its case again, into a file of its
+   own (`--case` takes one case):
 
    ```
-   claude plugin eval . --case <name> --ablation none --runs 2 -j 2 --model <model> --no-publish --json <name>.json
+   claude plugin eval . --case <name> --ablation none --runs <n> -j <n> --model <model> --no-publish --json <name>.json
    ```
 
-4. Write the kept form — the suite's result first, then the others, whose runs are added to their cases:
+3. Write the kept form — the suite's result first, then the others, whose runs are added to their cases. The
+   commit is the one the suite ran on, the one before the commit that adds the baseline:
 
    ```
    node evals/compare.mjs --keep --commit <sha> --out evals/baseline.json <suite>.json <name>.json ...
    ```
 
-5. Read the report of every run that failed — `evidence` of an LLM grader in the raw result — and rewrite the
-   list below: each case that failed, with its three results and the reason.
+4. Keep the raw results outside the repository until the next release. Read the report of every run that failed
+   — `evidence` of an LLM grader in the raw result, the trace of `--keep-temp` for a clean case — and rewrite the
+   list below: each case that failed a run, with its runs and the reason.
 
 The number of findings of a run is read from the report an LLM grader was given. A clean case has no such grader:
 its number is 0 when `no-findings` passed and is not known when it failed — `null` in the file, `?` in a
@@ -396,21 +400,31 @@ violation was found with the right reason, but for one vote of the judge named b
 node evals/compare.mjs evals/baseline.json <new>.json
 ```
 
-Each file is a raw result of `--json` or a kept one. The script prints one line for each case that changed and
-a summary line:
+Each file is a raw result of `--json` or a kept one. The script prints one line for each case that changed or
+failed a run, and a summary line:
 
 ```
-REGRESSION  order-board: passed → failed; findings 0 → ?; no-findings: passed → failed
+REGRESSION  order-board: passed → failed; findings 0 → ?; no-findings: passed → failed; failed: no-findings in 3 of 3
+RUN AGAIN   markup-units: passed → failed; findings 4 → 5; findings-count: passed → failed; failed: findings-count in 1 of 1
+below       topic-tabs: passed → passed in 2 of 3 runs; findings 0 → 0, ?; no-findings: passed → passed in 2 of 3 runs; failed: no-findings in 1 of 3
 fixed       zustand-stores: failed → passed; findings 5, 6 → 3; findings-count: failed → passed
-changed     help-panel-two: failed, as before; findings 4, 8 → 6
-32 cases in both: 1 regression, 1 fixed, 1 changed in another way, 29 the same; 0 only in the first, 0 only in the second.
+changed     help-panel-two: failed, as before; findings 4, 8 → 6; failed: findings-count in 1 of 1
+as before   welcome-banner: failed, as before; failed: set-key-store-access in 1 of 1
+66 cases in both: 1 regression, 1 to run again, 1 below within the noise, 1 fixed, 1 changed in another way, 61 the same; 0 only in the first, 0 only in the second.
 ```
 
-- A case regressed when a smaller share of its runs passed than in the first result, and is fixed when a larger
-  share did. After the state come the numbers of findings of the runs, when they differ, and each grader whose
-  result changed.
+- Cases are compared by the share of their runs that passed. **The noise of the suite is one run of three**:
+  a case that passed 3 of 3 and now passes 2 of 3, or 2 of 3 and now 1 of 3, is `below` — named, and no
+  regression.
+- A case whose share fell by more than that is a `REGRESSION` when the second result has three runs of it or
+  more, and `RUN AGAIN` when it has fewer: one failed run of a case that passed 3 of 3 says nothing yet. It is run
+  twice more, and `--keep` joins the runs into one result to compare again.
+- A case is `fixed` when a larger share passed.
+- After the state come the numbers of findings of the runs, when they differ, each grader whose result changed,
+  and, for a case that failed a run, every grader that failed and in how many runs — so a grader that fails a
+  right report is seen without opening the result.
 - A case of one result only is named, and is no regression.
-- The exit code is 0 with no regression, 1 with one, and 2 when nothing was compared.
+- The exit code is 0 with no regression and no case to run again, 1 with one, and 2 when nothing was compared.
 - Two results that name two models are not compared. A raw result names its model only when the run had
   `--model`; with a result that names none the script warns and compares.
 - `--two-models` compares them all the same, for the control run before a release — the suite once on another
@@ -423,13 +437,38 @@ changed     help-panel-two: failed, as before; findings 4, 8 → 6
   The first line of the output names both models, and what differs is then a difference of the models, not of
   the rules. The exit code is as without the option.
 
-A case the baseline has as "passed in 2 of 3 runs" differs from run to run: one run of it that fails reads as a
-regression, and one that passes as fixed. So each case that regressed, or that is fixed, is run twice more
-before it is taken as one — `--keep` joins the three runs into one result to compare.
+The baseline is to have three runs of every case; the one kept now is still that of 0.3.4, mostly one run of a
+case, until #151 records the new one. Before a release the suite is run once, with `--keep-temp`; each case
+that failed its run is run twice more, and the three runs are compared by the count:
+
+```
+node evals/compare.mjs --keep --commit <sha> --out <release>.json <suite>.json <name>.json ...
+node evals/compare.mjs evals/baseline.json <release>.json
+```
+
+A case still below the baseline by more than the noise after its extra runs stops the release. The raw results —
+the reports of every run that failed — are kept outside the repository until the release is done. Three runs of
+every case at a release only when the owner asks for them.
 
 The suite is run and compared with the baseline after a large change to the rules or to the reviewer, and before
 a release. A new baseline is made when the rules it was run on are no longer the ones to compare with: after a
 release, or after a rewrite whose result was accepted.
+
+### The noise
+
+What fails a run of a case and is not the rules, as seen in the runs of 0.4.2. None of it misses a violation; a
+case it fails passes its other runs.
+
+- **A vote of the judge.** An LLM grader votes three times; two votes, now and then all three, go against a
+  finding with the right reason — `reason-format-time` of `clock-rating-and-gallery` by three to none.
+- **The count line.** The report ends with no `N findings.` line — `orders-invoices-cart-and-flags`, "No other
+  file breaks a rule." in its place — or with a wrong number: `2 findings.` under one entry, `6` for five, `4`
+  for three. `findings-count` fails, and the comparison shows `?` or the wrong number.
+- **A finding the report calls partly a judgement.** In `flags-theme-and-position` a comparison of objects in
+  the core of the flags module, a warning of the case, was listed as a finding "partly a judgement", which fails
+  the count, the list and the warning graders together.
+- **A path the grader does not take.** A path written as `src\App\Drawer\..\_data\useDrawerStore.ts` failed a
+  path regex once.
 
 ## The cases
 

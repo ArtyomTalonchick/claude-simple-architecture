@@ -4,7 +4,8 @@
 //   node evals/compare.mjs <first>.json <second>.json
 //     Prints, per case, what changed from the first result to the second. Each file is either the raw result of
 //     `claude plugin eval --json` or the kept form this script writes.
-//     Exit code: 0 no regression, 1 a regression, 2 not compared (usage, a file that is no result, two models).
+//     Exit code: 0 no regression, 1 a regression or a case to run again, 2 not compared (usage, a file that is no
+//     result, two models).
 //
 //   node evals/compare.mjs --two-models <first>.json <second>.json
 //     The same comparison for two results that name two models: the control run before a release, on another
@@ -13,12 +14,18 @@
 //   node evals/compare.mjs --keep --commit <sha> --out <kept>.json <suite>.json [<more runs>.json ...]
 //     Writes the kept form of a raw result: what a comparison needs and nothing of the machine it was run on.
 //     The raw result holds absolute paths and the whole text of every report. The files after the first add
-//     their runs to the cases they hold: the two more runs of a case that failed.
+//     their runs to the cases they hold: the two more runs of a case that failed, or the runs again of a case
+//     that ended on an API error. A run that ended on an error is left out.
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
 export const KEPT_FORMAT = 1;
+
+// The noise of the suite, as docs/evals.md states it: one run of three. A case regressed when the share of its
+// runs that passed fell by more than that, on at least RUNS runs; with fewer runs it is run again.
+export const NOISE = 1 / 3;
+export const RUNS = 3;
 
 const round = (n, digits) => (typeof n === 'number' ? Number(n.toFixed(digits)) : null);
 
@@ -51,6 +58,9 @@ function reduceRun(run) {
   return reduced;
 }
 
+// A case of the kept form: its name, how many of its runs passed, and the runs.
+const withPassed = (name, runs) => ({ name, passed: runs.filter((run) => run.passed).length, runs });
+
 export function isRaw(result) {
   return Boolean(result) && Array.isArray(result.cases) && result.suite !== undefined;
 }
@@ -64,7 +74,7 @@ export function reduce(raw) {
   if (!isRaw(raw)) throw new Error('not a result of `claude plugin eval --json`');
   const plugin = raw.suite.plugins?.[0];
   const runs = raw.cases.flatMap((c) => c.arms?.with ?? []);
-  const cases = raw.cases.map((c) => ({ name: c.name, runs: (c.arms?.with ?? []).map(reduceRun) }));
+  const cases = raw.cases.map((c) => withPassed(c.name, (c.arms?.with ?? []).map(reduceRun)));
   return {
     keptFormat: KEPT_FORMAT,
     commit: null,
@@ -80,13 +90,15 @@ export function reduce(raw) {
         durationSeconds: raw.durationSeconds ?? null,
         costUsd: round(raw.costUsd, 4),
         judgeCostUsd: round(runs.reduce((sum, run) => sum + (run.judgeCostUsd ?? 0), 0), 4),
+        ...(runs.some((run) => run.error) ? { errors: runs.filter((run) => run.error).length } : {}),
       },
     ],
     cases,
   };
 }
 
-// The kept form of a suite run and of the runs made after it. Every result must name the same model.
+// The kept form of a suite run and of the runs made after it. Every result must name the same model. A run that
+// ended on an error — an API error, the usage limit — is no result: it is left out, and its case is run again.
 export function keep(raws, commit) {
   const [suite, ...more] = raws.map(reduce);
   suite.commit = commit;
@@ -96,11 +108,12 @@ export function keep(raws, commit) {
     }
     suite.invocations.push(...extra.invocations);
     for (const c of extra.cases) {
-      const known = suite.cases.find((k) => k.name === c.name);
-      if (known) known.runs.push(...c.runs);
+      const i = suite.cases.findIndex((k) => k.name === c.name);
+      if (i >= 0) suite.cases[i] = withPassed(c.name, [...suite.cases[i].runs, ...c.runs]);
       else suite.cases.push(c);
     }
   }
+  suite.cases = suite.cases.map((c) => withPassed(c.name, c.runs.filter((run) => !run.error)));
   return suite;
 }
 
@@ -111,7 +124,7 @@ export function stringifyKept(kept) {
   lines[lines.length - 1] += ',';
   lines.push('  "cases": [');
   cases.forEach((c, i) => {
-    lines.push(`    { "name": ${JSON.stringify(c.name)}, "runs": [`);
+    lines.push(`    { "name": ${JSON.stringify(c.name)}, "passed": ${c.passed}, "runs": [`);
     c.runs.forEach((run, j) => lines.push(`      ${JSON.stringify(run)}${j < c.runs.length - 1 ? ',' : ''}`));
     lines.push(`    ] }${i < cases.length - 1 ? ',' : ''}`);
   });
@@ -171,19 +184,27 @@ function compareCase(name, first, second) {
       graders.push(`${grader}: ${state(a.passed, a.total)} → ${state(b.passed, b.total)}`);
     }
   }
+  const failed = [...countsSecond]
+    .filter(([, count]) => count.passed < count.total)
+    .map(([grader, count]) => `${grader} in ${count.total - count.passed} of ${count.total}`);
   const findings = [findingsText(first), findingsText(second)];
-  const change = after < before ? 'regression' : after > before ? 'fixed' : null;
+  let change = null;
+  if (before - after > NOISE + 1e-9) change = second.length >= RUNS ? 'regression' : 'run again';
+  else if (after < before) change = 'below';
+  else if (after > before) change = 'fixed';
   return {
     name,
     change: change ?? (graders.length > 0 || findings[0] !== findings[1] ? 'changed' : 'same'),
     states: [state(passedFirst, first.length), state(passedSecond, second.length)],
     findings,
     graders,
+    failed,
   };
 }
 
-// What changed from the first result to the second, both in the kept form. A case regressed when a smaller
-// share of its runs passed, and is fixed when a larger share did. Results of two models are compared only when
+// What changed from the first result to the second, both in the kept form. A case regressed when the share of
+// its runs that passed fell by more than NOISE on at least RUNS runs, is to be run again when it fell so on fewer,
+// is below when it fell by no more, and is fixed when a larger share passed. Results of two models are compared only when
 // `twoModels` asks for it.
 export function compare(first, second, { twoModels = false } = {}) {
   const differ = Boolean(first.model && second.model && first.model !== second.model);
@@ -207,7 +228,14 @@ export function compare(first, second, { twoModels = false } = {}) {
 
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
-const LABELS = { regression: 'REGRESSION', fixed: 'fixed', changed: 'changed' };
+const LABELS = {
+  regression: 'REGRESSION',
+  'run again': 'RUN AGAIN',
+  below: 'below',
+  fixed: 'fixed',
+  changed: 'changed',
+  same: 'as before',
+};
 
 export function describe(result) {
   const runs = result.cases.reduce((sum, c) => sum + c.runs.length, 0);
@@ -228,10 +256,11 @@ export function formatComparison(comparison) {
     lines.push('Warning: a result does not record its model. The comparison holds only if both ran on one model.');
   }
   for (const c of comparison.cases) {
-    if (c.change === 'same') continue;
+    if (c.change === 'same' && c.failed.length === 0) continue;
     const parts = [c.states[0] === c.states[1] ? `${c.states[0]}, as before` : `${c.states[0]} → ${c.states[1]}`];
     if (c.findings[0] !== c.findings[1]) parts.push(`findings ${c.findings[0]} → ${c.findings[1]}`);
     parts.push(...c.graders);
+    if (c.failed.length > 0) parts.push(`failed: ${c.failed.join(', ')}`);
     lines.push(`${LABELS[c.change].padEnd(10)}  ${c.name}: ${parts.join('; ')}`);
   }
   if (comparison.onlyFirst.length > 0) lines.push(`only in the first: ${comparison.onlyFirst.join(', ')}`);
@@ -239,6 +268,7 @@ export function formatComparison(comparison) {
   const count = (change) => comparison.cases.filter((c) => c.change === change).length;
   lines.push(
     `${plural(comparison.cases.length, 'case')} in both: ${plural(count('regression'), 'regression')}, ` +
+      `${count('run again')} to run again, ${count('below')} below within the noise, ` +
       `${count('fixed')} fixed, ${count('changed')} changed in another way, ${count('same')} the same; ` +
       `${comparison.onlyFirst.length} only in the first, ${comparison.onlySecond.length} only in the second.`,
   );
@@ -247,6 +277,11 @@ export function formatComparison(comparison) {
 
 export function hasRegression(comparison) {
   return comparison.cases.some((c) => c.change === 'regression');
+}
+
+// A case that fell by more than the noise on too few runs to tell: it is run again before the comparison holds.
+export function hasCaseToRunAgain(comparison) {
+  return comparison.cases.some((c) => c.change === 'run again');
 }
 
 function readResult(file) {
@@ -295,7 +330,8 @@ function main(argv) {
         args.commit,
       );
       writeFileSync(args.out, stringifyKept(kept));
-      console.log(`${args.out}: ${describe(kept)}`);
+      const errors = kept.invocations.reduce((sum, i) => sum + (i.errors ?? 0), 0);
+      console.log(`${args.out}: ${describe(kept)}${errors > 0 ? `; ${plural(errors, 'run')} with an error left out` : ''}`);
       return 0;
     }
     if (args.files.length !== 2 || args.commit || args.out) throw new Error(USAGE);
@@ -310,7 +346,7 @@ function main(argv) {
     console.log(`second: ${args.files[1]} — ${describe(second)}`);
     const comparison = compare(first, second, { twoModels: args.twoModels });
     console.log(formatComparison(comparison));
-    return hasRegression(comparison) ? 1 : 0;
+    return hasRegression(comparison) || hasCaseToRunAgain(comparison) ? 1 : 0;
   } catch (error) {
     console.error(error.message);
     return 2;
