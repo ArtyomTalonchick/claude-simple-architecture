@@ -172,6 +172,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   Now the line "One finding per violation" of the agent file says that a finding about where a file lies gives
   that file's path, not its importer's. The line "Cannot review" names its cases as the stops of sections 1–3,
   so the agent stays at its budget of 1,500.
+- **The reviewer starts a finding about a place with the unit that has to move.** The line above spoke of "a
+  file", and a unit is a folder: in one run of three of `clock-rating-and-gallery` the shared component with one
+  user was still listed at the import line of its user. Now the format of a finding says that a finding about a
+  place starts with the path of what has to move — a file, or a unit by its entry — never with a user's, which is
+  named only in Why; the clause about a file leaves the line "One finding per violation". The heads of Findings and
+  Warnings and the line "Cannot review" are said in fewer words, so the agent stays at its budget of 1,500.
 
 ## [0.4.1] — 2026-12-06
 

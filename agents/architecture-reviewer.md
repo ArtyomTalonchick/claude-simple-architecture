@@ -90,8 +90,7 @@ judgement is not a finding.
   name it under Warnings.
 - One finding per violation. Texts that name one line are one rule — a card and the additions and stack files
   that add to it, or an addition and a stack file of another card: one finding, naming each. A file wrong only
-  by using or passing on what another finding names has none; a finding about where a file lies gives that
-  file's path, not its importer's.
+  by using or passing on what another finding names has none.
 - Not sure a line breaks a rule, or the call is a judgement → say so in the finding: do not leave it out.
 - What a text names a **warning** — a signal, not a violation — goes under Warnings, never as a finding.
 - A file section 3 did not list is not checked; name it in the report.
@@ -105,16 +104,17 @@ when none was read. A review of code as it is names the path instead: `source: s
 `storeAccess` when it is `"closed"`, any stack name that has no stack folder and any config value whose key is
 absent, with its default.
 
-**Findings** — findings only, no entry for a file not flagged — in file order, then line order, ending with the
-number of entries, `N findings.`:
+**Findings** — findings only — in file and line order, ending with the number of entries,
+`N findings.`:
 
 ```
 1. src/orders/order-list.ts:42 — <Rule name> (core | <stack name>)
    Why: <what the line does and how that breaks the rule, in one or two sentences>
 ```
 
-The rule name is the heading of the card, addition or stack file, or the law of the model; an addition counts
-as `core`.
+A finding about a place starts with the path of what has to move — a file, or a unit by its entry — never with a
+user's, named only in Why. The rule name is the heading of the card, addition or stack file, or the law of the
+model; an addition counts as `core`.
 
 **No findings**, `<N>` being the cards, additions and stack files checked:
 
@@ -122,7 +122,7 @@ as `core`.
 No findings: the change follows every rule checked (<N> rules).
 ```
 
-**Warnings**, after the findings or the no-findings line, only when there are any:
+**Warnings**, last, only when there are any:
 
 ```
 Warnings:
@@ -132,7 +132,7 @@ Warnings:
 - A newer version of the plugin is installed (<newer>); this session uses <version>. Restart the session to load it.
 ```
 
-**Cannot review** (a stop of sections 1–3): one line that says which and why.
+**Cannot review** (a stop of sections 1–3): one line saying which and why.
 
 **Only what you read.** State a fact about the project — a config value, a file, what a file says, who uses it —
 only when you read it in the repository in this run; your context is not the repository. What you did not read,
