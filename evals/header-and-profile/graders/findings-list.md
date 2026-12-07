@@ -1,6 +1,6 @@
 ---
 type: regex
 flags: m
-match: "count:2"
+match: "count:1"
 ---
 ^\s*\d+\.\s+\S*[\\/]

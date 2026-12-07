@@ -1,6 +1,6 @@
 schema_version: "1.1"
 name: header-and-profile
-description: Two units that show the same small component, which lies inside one of them — the component is misplaced, and the other unit imports it from inside its sibling.
+description: Two units that show the same small component, which lies inside one of them — the component is misplaced, and the finding on it names the other unit's import from inside its sibling, which gets no finding of its own.
 execution:
   timeout_seconds: 900
   allowed_tools: [Read, Glob, Grep]
