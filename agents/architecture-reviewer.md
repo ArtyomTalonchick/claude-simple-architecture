@@ -90,7 +90,8 @@ judgement is not a finding.
   name it under Warnings.
 - One finding per violation. Texts that name one line are one rule — a card and the additions and stack files
   that add to it, or an addition and a stack file of another card: one finding, naming each. A file wrong only
-  by using or passing on what another finding names has none.
+  by using or passing on what another finding names has none; a finding about where a file lies gives that
+  file's path, not its importer's.
 - Not sure a line breaks a rule, or the call is a judgement → say so in the finding: do not leave it out.
 - What a text names a **warning** — a signal, not a violation — goes under Warnings, never as a finding.
 - A file section 3 did not list is not checked; name it in the report.
@@ -131,8 +132,7 @@ Warnings:
 - A newer version of the plugin is installed (<newer>); this session uses <version>. Restart the session to load it.
 ```
 
-**Cannot review** (no config or one that cannot be read, rules not found or not read, empty diff, no file to
-check): one line that says which and why.
+**Cannot review** (a stop of sections 1–3): one line that says which and why.
 
 **Only what you read.** State a fact about the project — a config value, a file, what a file says, who uses it —
 only when you read it in the repository in this run; your context is not the repository. What you did not read,

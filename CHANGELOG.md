@@ -166,6 +166,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   no other user that closes over its call or is an option's value, are not. Budgets moved to the card of a unit, 730 → 755: from the
   card Logic, 400 → 395, and from the group of kinds, 2,814 → 2,794 — the cards Stateful logic 356 → 346, Store
   380 → 375 and Task 446 → 441, the words they had left — to the group of places, 2,915 → 2,935.
+- **The reviewer lists a misplaced file at that file, not at its importer.** In `clock-rating-and-gallery` every
+  run found all five misplaced files, but one run listed the shared component with one user at the import line of
+  its user, and another the store above its only user at the task that imports it, so the path graders failed.
+  Now the line "One finding per violation" of the agent file says that a finding about where a file lies gives
+  that file's path, not its importer's. The line "Cannot review" names its cases as the stops of sections 1–3,
+  so the agent stays at its budget of 1,500.
 
 ## [0.4.1] — 2026-12-06
 
