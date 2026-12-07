@@ -375,9 +375,13 @@ hold it?
 case was not decided. A candidate answer, if a case appears: an app-wide `logic/` folder next to `tasks/`, which may
 import tasks and which tasks may not import.
 
-**Status.** open
+**Status.** answered
 
-**Answer.**
+**Answer.** In the app's logic folder, beside the tasks folder (#105), or in utils when it knows nothing of the
+app. A level still shares no logic folder of its own: a function or stateful logic with users in two or more units
+goes to the app's places by law 3 of the model (#112). Unlike the candidate above, the logic folder imports no task
+and no store: stateful logic that runs a task takes it as an argument. Written into `references/model.md` and the
+cards "The app's logic folder" and "Utils" in 0.4.0.
 
 ## Q25. Where does "the latest call wins" live?
 
