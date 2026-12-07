@@ -178,6 +178,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   place starts with the path of what has to move — a file, or a unit by its entry — never with a user's, which is
   named only in Why; the clause about a file leaves the line "One finding per violation". The heads of Findings and
   Warnings and the line "Cannot review" are said in fewer words, so the agent stays at its budget of 1,500.
+- **A View may negate a ready flag.** The React file of the card View named no `!`, so in one run of six of
+  `event-form-checks` the reviewer reported `disabled={!canSave}` in the form's View as a judgement, while other
+  clean cases pass the same `!`. Now the row "Markup, in JSX" names `disabled={!flag}` beside `{flag && <A />}`.
+  `docs/evals.md` gives the runs of `event-form-checks` and the reported line.
 
 ## [0.4.1] — 2026-12-06
 

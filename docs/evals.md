@@ -314,6 +314,23 @@ all, $2.94. Every report gave `Rules 0.4.1`, the version read.
 | `help-panel-two` | passed, passed: `3` and `4 findings` — one run split the store file by its two wrongs, which the case does not grade | the version: the agent file now names the manifest's path from the rules folder the caller gives and says to copy its `version`, never one from the context or the caller. `Additions:` with a capital is not the agent's form: the report of 2026-12-01 was most likely rewritten by the caller, as in its other failed run. Not seen again |
 | `flags-and-favorites-server` | failed, failed, then passed, passed: every report found both violations, but its path graders took `/` only, so a report with `\` failed them — and its `no-finding-on-…` graders passed whatever the report said. Fixed to `[\\/]` | a weak case: the graders. The schema of an entry left in the logic folder, the case of the comment on #126, was found in all four runs |
 
+#### `event-form-checks`, run again with the reports kept
+
+The suite run before the release of 0.4.2 failed this clean case in two runs of three, its reports not kept. On
+2026-12-07, the rules of 0.4.1 with the changes of 0.4.2 in a working copy: six runs with `--keep-temp`, on
+`claude-sonnet-5-5`, $1.13. Five gave `No findings`. One gave one finding, as a judgement, at
+`src/App/EventForm/EventForm.tsx:12-13`, under "View (core, react)": "`disabled={!canSave}` and
+`disabled={!isValid}` negate a flag inside the View. […] The card and the React file do not name `!`, so this is a
+judgement." No run reported a schema: the rows "A schema" and "A schema built inline for one call" were not the
+cause, and no function of the fixture declares its result type by hand.
+
+The cause was a gap of the React file of the card View: its row "Markup, in JSX" named no negated flag, though
+`sign-up-help-panel-and-notices` and `nickname-and-comment-fields` hold the same `!` in Views and pass. The row now
+names `disabled={!flag}`. After it, three runs of `event-form-checks` and three of `nickname-and-comment-fields`
+passed; `sign-up-help-panel-and-notices` found its three violations in three runs, with no finding on its
+`disabled={!canSubmit}`, and one run failed `findings-count` by `4 findings.` under three entries — the known
+wrong count. $1.78.
+
 ### The baseline of 2026-11-29
 
 The baseline before the rewrite, kept here for comparison; its file is `evals/baseline.json` of commit
