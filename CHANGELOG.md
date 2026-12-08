@@ -5,6 +5,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.5.1] — 2026-12-08
+
 ### Changed
 
 - **A lib module of one kind may hold any kind, error classes among them.** The card Lib let a module that
