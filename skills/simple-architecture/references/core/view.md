@@ -14,7 +14,7 @@ markup.
 | A style of the design system: by name, a theme value, a value per screen size | markup |
 | A row of the View's own literal table, read by a ready key: `STYLES[p.size]`, `CONTENTS[p.content]` | markup; the key's default, or a key chosen by a condition, is a computation |
 | A part shown or hidden, or one of two chosen | by a ready flag, or by a ready value that is there or not |
-| One of three or more parts | by the table; a ready key compared to a literal is a violation |
+| One of three or more parts | by the table, where a key that shows no part is an empty row; a ready key compared to a literal is a violation |
 | A part repeated for each item of a ready list | markup |
 | A handler | passed ready, or wrapped only to pass it an argument: `select(item.id)`; one that does more than call one Presenter handler is a violation |
 | A constant in the file | a plain value written out — a list of labels, a size; a computed one — a list mapped from another — is a computation |

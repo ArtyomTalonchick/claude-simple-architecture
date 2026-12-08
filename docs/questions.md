@@ -1811,3 +1811,29 @@ and the session-start hook state none of these rules and are unchanged. The READ
 an older version keeps loading it until restarted. `wake-lock-clock-and-forecast` and
 `battery-storage-cards-and-tokens` hold the allowed cases, clean; `orientation-lock-and-hourly-forecast` holds
 a one-off act called from a Presenter and an adapter's part lying flat.
+
+## Q98. Where does a type derived from a constant lie when one file uses it, is a prop that names a place a caller, and how does a table show no part?
+
+**Question.** A project's review met three cases the rules left open. A type derived from a constant, declared
+in the one file that uses it and not exported, fit two rows of the card Type: "a type one file uses — in that
+file" and "a type derived from a constant — it lies with the constant". A shared component took one prop that
+says where it sits, a card or a list, and derived from it both its look and what a click does; law 4 was read as
+a ban on it, and three props were proposed instead — a look and two flags — which together can be set to a
+combination no place has. A View showed one of four state parts, or none while the list is on screen, by a
+table whose row for the list was empty; the rules had no example of such a row.
+
+**Context.** #152. Decided by the owner. Amends Q89: a type derived from a constant lies with the constant only
+when other files import it.
+
+**Status.** answered
+
+**Answer.** A type derived from a constant that other files import is part of the constant's API and lies with
+it; one that only the file declaring it uses stays in that file. Law 4 bans naming an option by its caller
+(`fromTap`, `forCheckout`); a closed set of places a shared component supports, each with its own look and
+behaviour, is a variant, not a caller — the model shows one as its Good example. In a table of parts, a key that
+shows no part is an empty row: in React, a `null` row read as `{State && <State />}`, in the React stack's View.
+Rows that repeated the model were removed to make room: the card Lib's on an import of the app, the card The
+ui-kit's on where a component that knows the app goes and its sentence on a value from outside, the model's
+sentence on types and logic going up the picture, and the React stack's words on where a `hooks/` folder is a
+violation. The reviewer agent and the session-start hook state none of these rules and are unchanged.
+`recipe-search-saved-and-save-toggle` holds the three cases, clean.

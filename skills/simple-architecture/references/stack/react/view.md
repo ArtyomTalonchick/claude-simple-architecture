@@ -12,7 +12,7 @@ folder (`OrderList/OrderList.tsx`). The rows below say how the cases of the card
 | A hook called in a View | its own `usePresenter(props)`, a styling hook and a translation hook only. Any other — `useState`, `useEffect`, `useMemo`, `useCallback`, a store or a query hook, a custom hook — is a violation |
 | A styling hook | one of the project's UI or styling library that only returns style values: a style recipe or slot recipe, a theme token, a style value picked by screen size. A hook whose result the View uses for anything but a style prop — a condition, text, a handler's argument — is not one |
 | A translation hook | `t` and `<Trans>` read a text by a key ([translation texts](../../additions/translation-texts/view.md)); `i18n.language` and `changeLanguage` read and change the language |
-| Markup, in JSX | `{flag && <A />}`, `{flag ? <A /> : <B />}` and `disabled={!flag}`; `{pagination && <Pagination {...pagination} />}` on ready props or `null`; `{rows.map((row) => <Row key={row.id} … />)}` on a ready array; `<Content />` for `Content = CONTENTS[content]`; `onClick={onSave}`, `onClick={() => onSelect(item.id)}`; style props, `className`, `style` |
+| Markup, in JSX | `{flag && <A />}`, `{flag ? <A /> : <B />}` and `disabled={!flag}`; `{pagination && <Pagination {...pagination} />}` on ready props or `null`; `{rows.map((row) => <Row key={row.id} … />)}` on a ready array; `<Content />` for `Content = CONTENTS[content]`, `{Content && <Content />}` for a `null` row; `onClick={onSave}`, `onClick={() => onSelect(item.id)}`; style props, `className`, `style` |
 | A computation, in JSX or in a constant of the file | `.filter`, `.sort`, `.reduce`, `.find` on data, and `.map` or `.flatMap` that builds a constant; `.toFixed`, `toLocaleString`, a template string built from data; a comparison (`a > b`, `status === 'paid'`, `content === 'empty'`); an arrow with more than one call or with a condition; `??`, `\|\|` or `?:` that picks a value (`src={image ?? undefined}`, `title={name \|\| 'Untitled'}`, `label={isOpen ? 'Hide' : 'Show'}`); an optional read `a?.b` |
 
 **Good.**
@@ -30,13 +30,18 @@ export const OrderList = (props: OrderListProps) => {
   );
 };
 
-// CartPage/CartPage.tsx — one of three parts, by a literal table read by a ready key
-const CONTENTS = { guest: CartGuest, empty: EmptyCart, list: CartList } satisfies Record<CartContent, FC>;
+// CartPage/CartPage.tsx — one of three parts or none, by a table and a ready key
+const CONTENTS = {
+  guest: CartGuest,
+  empty: EmptyCart,
+  list: CartList,
+  loading: null,
+} satisfies Record<CartContent, FC | null>;
 
 export const CartPage = () => {
   const { content } = usePresenter();
   const Content = CONTENTS[content];
-  return <Content />;
+  return <CartLayout>{Content && <Content />}</CartLayout>;
 };
 ```
 

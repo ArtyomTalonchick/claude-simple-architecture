@@ -127,8 +127,8 @@ lib ◄─────────────┘
 types
 ```
 
-Imports only go down the picture, skipping steps only as a row says; types go up only to a lib module that
-reaches nothing outside, and logic takes types of the ui-kit. Inside a place, the table of kinds decides.
+Imports only go down the picture, skipping steps or going up only as a row says. Inside a place, the table of
+kinds decides.
 
 Among the levels, a file imports its own child units, its own unit's logic folder, and the stores, types file,
 constants file and components of its own level and of the levels above — never a parent's entry, another unit's
@@ -150,7 +150,9 @@ Code of the base counts as its kind. Lib is called by meaning: an action of the 
 lib; a value from outside with no business meaning — the window size — a Presenter or stateful logic takes
 directly.
 
-Options and props name what the code does, never who calls it: no caller, screen or scenario.
+Options and props name what the code does, never who calls it: no caller, screen or scenario (`fromTap`,
+`forCheckout`). A closed set of places a shared component supports, each with its own look and behaviour, is a
+variant, not a caller. Good: a `place`, card or row — a toast on a card, an undo link in a row.
 
 **5. A file holds one thing.** One View, Presenter, piece of stateful logic, task, plain function, store or
 schema, with its own types and constants and the plain functions only it uses, in a file no longer than

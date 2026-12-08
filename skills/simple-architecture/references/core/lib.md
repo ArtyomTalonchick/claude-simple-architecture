@@ -16,7 +16,6 @@ their `index`; no store, no task, no level.
 | A core with no name, type or value of its module's subject, that does not reach that subject either — polling while the page is visible, in a module of feature flags | a **warning**: a lib module of its own, the subject's module adapters over it |
 | `adapters/` | code fitted to a need the app has, even before its first caller: stateful logic (loading, the error, a subscription), a function that joins core steps, a conversion of the raw answer to the app's shape — never a conversion no one asked for or a second shape of the same answer |
 | A file in `adapters/` with parts only it uses | an entry folder, by law 2 of [the model](../model.md); flat while it has none |
-| An import of the app — a level, the start file, another place but lib; a type outside `adapters/` | a violation |
 | A dependency by key: a text or a service looked up by a name defined outside lib | a violation, as an import is |
 | Code outside `adapters/` that knows the app by meaning — named after or shaped by a domain entity — with no import of the app | a violation: app code, placed by its users ([the model](../model.md), law 3) |
 | Who calls it | the meaning, not the I/O ([the model](../model.md), law 4); a value from outside — the window size — comes through an adapter, with no task; an effect on its change may call one. An act on the platform that returns nothing — a screen wake lock — is called through an adapter of stateful logic when tied to a screen's lifetime, by a task when one-off |

@@ -107,6 +107,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   the core and the adapters and on an import past `index`; the card The ui-kit's on a value from outside; the card
   The app's logic folder's on stateful logic that runs a task and on a call of lib; the model's list of a unit's
   parts, which its map shows.
+- **A local type derived from a constant stays local; a prop that names a place is a variant; a table may show
+  no part.** Two rows of the card Type fit a type derived from a constant that only its own file uses, law 4 was
+  read as a ban on a shared component's one prop that says where it sits, and the card View had no example of a
+  table where a key shows nothing. Now the card Type says a type derived from a constant lies with the constant
+  when other files import it, and one only the file declaring it uses stays there. Law 4 of the model names the
+  options it bans — `fromTap`, `forCheckout` — and says a closed set of places a shared component supports, each
+  with its own look and behaviour, is a variant, not a caller, with a Good example: a `place`, card or row. The
+  card View says a key that shows no part is an empty row of the table, and the React stack's View shows it as a
+  `null` row read as `{Content && <Content />}`. New eval case `recipe-search-saved-and-save-toggle` (Q98).
+  Budgets: the model 1,291 → 1,316, and the cards Type 475 → 488 and View 368 → 379 with the group of kinds
+  2,844 → 2,868, from the cards Lib 1,088 → 1,065 and The ui-kit 544 → 518 with the group of places 2,865 →
+  2,816; the React stack's View 488 → 501, from its README 131 → 130 and A unit 265 → 253, within the group of
+  stacks — the new words do not fit the old budgets. Text that repeated the model was removed to make room: the
+  card Lib's row on an import of the app, the card The ui-kit's row on where a component that knows the app goes
+  and its sentence on a value from outside, the model's sentence on types and logic going up the picture, and the
+  React stack's words on where a `hooks/` folder is a violation.
 
 ## [0.4.2] — 2026-12-07
 

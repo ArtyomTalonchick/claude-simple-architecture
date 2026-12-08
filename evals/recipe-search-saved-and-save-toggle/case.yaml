@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: recipe-search-saved-and-save-toggle
+description: A Presenter that declares a type derived from a constant of the app's types folder and is the only file that uses it, beside the type of the constant's keys that other files import; a shared toggle whose one place prop, card or row, gives it its look and what a click does; and a View that shows one of three state parts or none by a table with a null row — that must give no finding.
+execution:
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep]
+context:
+  add_dirs: [fixture]

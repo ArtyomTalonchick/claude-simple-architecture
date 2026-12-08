@@ -11,8 +11,7 @@
   it renders `<RouterProvider>`. A guard is a `loader` that returns `redirect()`. The layout, the root route's
   `element`, holds `<Outlet />` and, as child units, the units over every page that hold a link — a nav bar, a
   drawer.
-- A folder named `hooks/` is a folder named by the kind of code: a violation at a unit's root and in every place
-  whose card forbids such a folder.
+- A folder named `hooks/` is a folder named by the kind of code, wherever a card forbids one.
 
 **Good.**
 
