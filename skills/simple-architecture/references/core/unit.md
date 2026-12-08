@@ -26,7 +26,6 @@ part of the View.
 | The test infrastructure — the runner's setup, shared fixtures | one folder beside the start file, checked only by its place; app code importing it is a violation |
 | A second thing in a file, exported or not | a violation: a second View, Presenter, piece of stateful logic, task, store or schema; a function another file imports that is not what the file is named for; a file of unrelated functions (`helpers`); a function with its own state and lifecycle — a timer, a listener — even declared inside another or as an option's value: it can take what it needs as arguments |
 | A plain function with no other user, above or inside the one that uses it, an option's value among them | part of that thing, inline or named; so are a store's own reads |
-| Functions of one purpose — `getToken` and `setToken` | one thing, in a file named by their common noun (`token`) |
 | A file over `maxFileLines` | a violation by the whole file: its functions move out, and the thing becomes an entry folder with its parts; a file written by a tool is not checked |
 | A relative path or an alias | judged the same |
 

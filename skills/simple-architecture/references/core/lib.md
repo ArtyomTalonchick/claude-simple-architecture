@@ -3,8 +3,8 @@
 **Place.** Modules by subject — dates, the window size, the app's server — in the lib folder (default `lib/`)
 beside the root level, each a folder with `index`, its only entry.
 
-**Imports.** Lib, types (in adapters only) — the row of lib in [the model](../model.md): other modules through
-their `index`; no store, no task, no level.
+**Imports.** Lib, types (in adapters only) — the row of lib in [the model](../model.md): no store, no task,
+no level.
 
 **Cases.**
 

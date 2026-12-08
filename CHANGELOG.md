@@ -5,6 +5,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.4.3] — 2026-12-08
+
 ### Changed
 
 - **There is no `utils` place: its code is lib modules by subject.** The line between utils and lib moved with
@@ -123,6 +125,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   card Lib's row on an import of the app, the card The ui-kit's row on where a component that knows the app goes
   and its sentence on a value from outside, the model's sentence on types and logic going up the picture, and the
   React stack's words on where a `hooks/` folder is a violation.
+- **Two older rows agree with this release.** The card Presenter allows a value read from a store for a child
+  with no Presenter, as the card View does, and the card Stateful logic puts a listener free of the UI framework
+  in a lib core, as the React stack does.
 
 ## [0.4.2] — 2026-12-07
 
