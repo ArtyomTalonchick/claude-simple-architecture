@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: reviews-ratings-and-comments
+description: Four units whose business actions send requests to the app's server — one with the function of its one request above it over the core's request from the server module's index, two that call one request of the module's adapters, and one whose function of its request above it calls the network itself — under a clean entry.
+execution:
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep]
+context:
+  add_dirs: [fixture]

@@ -24,7 +24,7 @@ their `index`; no store, no task, no level.
 | Code outside `adapters/` that knows the app by meaning — named after or shaped by a domain entity — with no import of the app | a violation: app code, placed by its users ([the model](../model.md), law 3) |
 | Who calls it | the meaning, not the I/O: an action of the app is a [task](task.md), which calls lib; a value from outside with no business meaning — the window size, a feature flag — a Presenter or stateful logic takes through an adapter, with no task; an effect on its change may call one |
 | Stateful logic that runs an action of the app | takes the [task](task.md) as an argument and runs it from a handler it returns or once on start, never because a value changed |
-| The module of the app's own server | functions, one per request, called by tasks or by a lib module through `index`. Given the session on start, its core reads the token per request and shares one refresh among the requests refused meanwhile |
+| The module of the app's own server | its core's `request` — the token, a refresh, a retry — and a function per request over it: in `adapters/`, called by tasks or by a lib module through `index`, fit for a request with many callers; or, with one caller, above that [task](task.md), over `request` from `index`, which then exports it. Only the endpoint, the params and the answer's shape move; the core stays. Given the session on start, its core reads the token per request and shares one refresh among the requests refused meanwhile |
 | A module set up on start | by a task of the app's tasks folder that the start file calls, with functions of the app — a read of the token, a refresh. It still imports no store and no task |
 | A step the core runs that knows one endpoint's answer — a refused refresh turned into nothing | comes to the core as a function, an argument or part of the setup, and lies with who passes it: an adapter or a task |
 | Reaching outside — the network, a storage, geolocation, the window size, an SDK | only in a core, of its own module or another's: in an adapter or outside lib, a violation. Wrapping a package, however heavy — a hash over the runtime's crypto, a framework — is not reaching outside |
@@ -46,7 +46,7 @@ src/
       adapters/
         windowSize      stateful logic: the size, kept up to date
     api/                the app's server
-      index
+      index             re-exports request and the adapters
       core/
         request         sends a request, returns the raw answer
       adapters/
@@ -56,6 +56,8 @@ src/
   tasks/
     favourites/
       addToFavourites   a task: calls postFavourite of lib/api, changes the store
+    reviews/
+      submitReview      postReview above it, over request: its one caller
   App/
     Sidebar/
       _logic/

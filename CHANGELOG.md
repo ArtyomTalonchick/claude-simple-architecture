@@ -35,6 +35,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   function imported by another file, and `toolbar-about-and-notes` leaves the function inside a task alone (Q92).
   Budgets: the model 1,265 → 1,295 and the card of a unit 755 → 830, from the group of places, 2,929 → 2,899 —
   the new rows do not fit the old budgets.
+- **A request with one caller may lie in its task's file.** The card Lib said the module of the app's server is
+  functions, one per request, so a request that only one task sends lived in `lib/api/adapters/`, and deleting the
+  task left it behind. Now the card Lib says the module holds its core's `request` — the token, a
+  refresh, a retry — and a function per request over it: in `adapters/`, fit for a request with many callers, or,
+  with one caller, above that task, over `request` from `index`, which then exports it. Only the endpoint, the
+  params and the answer's shape move; the core stays in lib either way. The card Task says such a function is part
+  of the task, as a plain function only it uses (law 5). The choice is free per request, with no key of the
+  config. New eval case `reviews-ratings-and-comments` (Q93). Budgets: the card Lib 1,035 → 1,096, and the card
+  Task 441 → 479 with the group of kinds 2,794 → 2,832, from the group of places, 2,899 → 2,861 — the new rows do
+  not fit the old budgets.
 
 ## [0.4.2] — 2026-12-07
 

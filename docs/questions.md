@@ -1683,3 +1683,23 @@ function with no other user and for functions of one purpose, the row of a file 
 and Bad examples. The reviewer agent states no such rule and is unchanged. `quiz-page-size-reports-and-invites`
 holds such a task and such a pair, a file of unrelated functions and a task whose functions take it past the
 limit; `four-small-units` and `toolbar-about-and-notes` changed with it.
+
+## Q93. May a request to the app's server lie in the file of the task that calls it?
+
+**Question.** The card Lib said the module of the app's own server is functions, one per request, called by tasks.
+A team may prefer a request with one caller to live with its task, so that deleting the task deletes the request.
+Is a function of one request above its task allowed, and what stays in lib?
+
+**Context.** #156. Decided by the owner. It builds on Q92: a function only its thing uses is part of that thing.
+
+**Status.** answered
+
+**Answer.** Both are allowed, free per request, with no key of the config. A function per request in `adapters/`
+of the server's module fits a request with many callers; a function of a request with one caller may instead lie
+above its task, over the core's `request` imported from the module's `index`, which then exports it. Only the
+endpoint, the params and the answer's shape move: the core — the token, a refresh, a retry — stays in lib either
+way, and a request function that reaches the network itself is still a violation, as reaching outside outside a
+core is. Such a function is part of the task, as a plain function only it uses, by law 5; law 5 itself is
+unchanged. Written into the row of the server's module and the Good example of the card Lib, and into a row of
+the card Task. The reviewer agent states no such rule and is unchanged. `reviews-ratings-and-comments` holds such a
+task, two tasks over one adapter, and a request above its task that calls `fetch` itself.
