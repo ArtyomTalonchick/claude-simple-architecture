@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: wake-lock-clock-and-forecast
+description: A screen that keeps a wake lock through a lib adapter and shares a link through a task, a clock with its style file at the unit's root that reads the device clock through a ticking timer of lib and pauses on a framework-free visibility subscription in a lib core, and a forecast whose View passes the condition its Presenter read from a store to an icon with no Presenter, over a lib adapter that is an entry folder with its part — that must give no finding.
+execution:
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep]
+context:
+  add_dirs: [fixture]

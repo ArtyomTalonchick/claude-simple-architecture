@@ -4,7 +4,8 @@
 more units, or among the app's tasks and stores, in the logic folder (default `logic/`) beside the root level. It
 holds no task and no store.
 
-**Imports.** Lib, types — the row of logic in [the model](../model.md): no store, no task, no level.
+**Imports.** Lib, types, types of the ui-kit — the row of logic in [the model](../model.md): a type of a ui-kit prop the
+logic builds; no store, no task, no level.
 
 **Cases.**
 
@@ -15,8 +16,6 @@ holds no task and no store.
 | A function in the app's tasks folder that more than one task or unit uses | a violation: that folder holds tasks and the parts of tasks only |
 | An import of a store or a task | a violation: the data, or the task to run, comes as an argument |
 | A subscription to a store | not here: it lies with the store's reads ([Store](store.md)) |
-| Stateful logic that runs a task | takes the [task](task.md) as an argument, as in [Lib](lib.md) |
-| A call of [lib](lib.md) | by meaning ([the model](../model.md), law 4): a business request is a task's |
 
 **Good.**
 

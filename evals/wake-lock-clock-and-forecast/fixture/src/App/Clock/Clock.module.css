@@ -1,0 +1,10 @@
+.clock {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.time {
+  font-size: 32px;
+  font-variant-numeric: tabular-nums;
+}

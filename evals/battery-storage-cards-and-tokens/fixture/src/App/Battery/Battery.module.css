@@ -1,0 +1,5 @@
+.battery {
+  --card-background: var(--color-surface-raised);
+  --card-border: var(--color-battery-low);
+  --card-radius: 12px;
+}

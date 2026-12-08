@@ -53,9 +53,8 @@ src/
 shared/                 the shared package
 ```
 
-**A unit and its parts.** Every unit folder is a level; the app's root is the root level. The parts, each
-optional: the entry, the logic folder with its tasks folder, the stores folder, the components folder, the types
-file, the constants file, child units.
+**A unit and its parts.** Every unit folder is a level; the app's root is the root level. Its parts, each
+optional, are those of the map.
 
 **The app's folders** lie beside the root level's folder, outside every level, and hold code that knows the app:
 
@@ -107,7 +106,7 @@ By place — a place imports only what its row names:
 | levels | every place below |
 | tasks | stores, logic, lib, types |
 | stores | logic, lib modules that reach nothing outside, types |
-| logic | lib, types |
+| logic | lib, types, types of the ui-kit |
 | lib | lib, types (in adapters only) |
 | the ui-kit | lib modules that reach nothing outside |
 | types | types, lib modules that reach nothing outside, the shared package |
@@ -129,7 +128,7 @@ types
 ```
 
 Imports only go down the picture, skipping steps only as a row says; types go up only to a lib module that
-reaches nothing outside. Inside a place, the table of kinds decides.
+reaches nothing outside, and logic takes types of the ui-kit. Inside a place, the table of kinds decides.
 
 Among the levels, a file imports its own child units, its own unit's logic folder, and the stores, types file,
 constants file and components of its own level and of the levels above — never a parent's entry, another unit's

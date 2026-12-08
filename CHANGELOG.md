@@ -82,6 +82,31 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   the Zustand stack's README 110 → 104, Store 475 → 472 and closed store access 500 → 494, within the group of
   stacks — the new rows do not fit the old budgets; the card Lib, the card View and the React stack's Task were
   shortened to fit.
+- **Nine cases the cards left open are settled.** A project's reviews met cases where the cards were silent or
+  disagreed. Now the card Lib says an act on the platform that returns nothing — taking a screen wake lock — is
+  called through an adapter of stateful logic when tied to a screen's lifetime, and by a task when it is a one-off
+  action; a subscription to the platform lies in a core, the stateful logic over it is its adapter; reading the
+  device clock is not reaching outside, and a ticking timer is stateful logic; a file in `adapters/` with parts
+  only it uses is an entry folder by law 2, a flat file stays fine until it has parts. The React stack's Stateful
+  logic no longer calls a function that keeps a listener with no hook a hook: it is a lib core, and the hook over
+  it its adapter. The card of a unit says the View's style file at the unit's root (`Clock.module.css`) is part of
+  the View. The card The ui-kit says a component may read style variables with fallbacks of its own — CSS custom
+  properties — as a styling API when they change only the look, while a value that changes meaning or behaviour
+  is a prop, and that a theme token named by a domain is advice to rename it by its look, not a violation. The
+  app's logic folder may import the types of the ui-kit — a shared function that builds a ui-kit prop takes its
+  type instead of repeating its union: the model's row of logic, the card The app's logic folder and the card The
+  ui-kit say so. The card View says a value the Presenter read from a store, passed to a child with no Presenter,
+  is a plain data prop. The README says a session started on an older version keeps loading it until restarted.
+  New eval cases `wake-lock-clock-and-forecast`, `battery-storage-cards-and-tokens` and
+  `orientation-lock-and-hourly-forecast` (Q97). Budgets: the card View 346 → 368, with the group of kinds
+  2,822 → 2,844, and the cards A unit 883 → 894 and The ui-kit 533 → 544, from the model 1,298 → 1,291 and the
+  cards Lib 1,099 → 1,088 and The app's logic folder 363 → 339, with the group of places 2,880 → 2,865; the React stack's Stateful
+  logic 462 → 469, with the group of stacks 3,467 → 3,474, from the addition of several apps 368 → 361, with the
+  group of additions 3,283 → 3,276 — the new rows do not fit the old budgets. Rows that repeated the model or
+  another row were removed to make room: the card Lib's on a module named by the kind of code, on imports between
+  the core and the adapters and on an import past `index`; the card The ui-kit's on a value from outside; the card
+  The app's logic folder's on stateful logic that runs a task and on a call of lib; the model's list of a unit's
+  parts, which its map shows.
 
 ## [0.4.2] — 2026-12-07
 

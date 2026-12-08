@@ -19,8 +19,8 @@ Add the marketplace and install the plugin:
 /plugin marketplace update simple-architecture
 ```
 
-Then restart Claude Code, or run `/reload-plugins`: until then a running session keeps the version it loaded. Changes between
-versions, and how to move a project to a new one: [CHANGELOG.md](CHANGELOG.md).
+Then restart Claude Code: a session started on an older version keeps loading that version until restarted.
+Changes between versions, and how to move a project to a new one: [CHANGELOG.md](CHANGELOG.md).
 
 ## Develop locally
 

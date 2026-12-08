@@ -1,0 +1,18 @@
+.card {
+  padding: 16px;
+  background: var(--card-background, #ffffff);
+  border: 1px solid var(--card-border, #dddddd);
+  border-radius: var(--card-radius, 4px);
+}
+
+.card[data-status='dim'] {
+  opacity: 0.7;
+}
+
+.card[data-status='warning'] {
+  outline: 2px solid var(--color-warning);
+}
+
+.card[data-status='critical'] {
+  outline: 2px solid var(--color-critical);
+}

@@ -19,6 +19,7 @@ markup.
 | A handler | passed ready, or wrapped only to pass it an argument: `select(item.id)`; one that does more than call one Presenter handler is a violation |
 | A constant in the file | a plain value written out — a list of labels, a size; a computed one — a list mapped from another — is a computation |
 | A fallback or a default for a missing value, a read of a field that may be missing, one "no value" turned into another | computations, for a table key too |
+| A value the Presenter read from a store, passed to a child with no Presenter | a plain data prop |
 | State, effects, lifecycle; data or a store read directly; filtering, sorting, comparing, rounding, joining text | violations: the [Presenter](presenter.md)'s work |
 
 **Good.**

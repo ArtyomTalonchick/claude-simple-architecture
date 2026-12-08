@@ -1,0 +1,6 @@
+:root {
+  --color-surface-raised: #f6f7f9;
+  --color-warning: #d98c00;
+  --color-critical: #c62828;
+  --color-battery-low: #c62828;
+}

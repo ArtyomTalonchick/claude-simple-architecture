@@ -1776,3 +1776,38 @@ into the card Lib — the row of the app's data a module needs, which replaces t
 — the row of its own Presenter of the card View, and a row of the React stack's Task. The card of a unit needs no
 change: the listener is a child unit as any other. The reviewer agent states no such rule and is unchanged.
 `token-listener-header-and-orders` holds a listener with an empty View beside two plain units, clean.
+
+## Q97. What do the cards say of nine cases they left open?
+
+**Question.** A project's tasks met nine cases the cards did not settle: a lib function that only acts on the
+platform and returns nothing, such as taking a screen wake lock; a function that keeps a listener with no
+stateful logic, which the React file called stateful logic and the card Lib let lie in a core; a unit's style
+file at its root, where law 1 lets nothing else lie; reading the device clock; a ui-kit component that reads
+style variables with fallbacks of its own, set by the app; a theme token named by a domain; shared logic that
+builds a ui-kit prop and may not import its type; an entry folder inside `adapters/`; and a value the Presenter
+read from a store that the View passes to a child that only shows it.
+
+**Context.** #153. Decided by the owner. After Q91 (lib) and Q94 (an entry folder's entry).
+
+**Status.** answered
+
+**Answer.** An act on the platform that returns nothing is called through an adapter of stateful logic when it
+is tied to a screen's lifetime, and by a task when it is a one-off action. A subscription free of the UI
+framework lies in the module's `core/`, and the stateful logic over it is its adapter; the React file of
+Stateful logic points at Lib instead of calling such a function stateful logic. The View's style file beside it
+at the unit's root is part of the View. Reading the device clock is not reaching outside; a ticking timer is
+stateful logic. A ui-kit component may read style variables with fallbacks of its own as a styling API when
+they change only the look; a value that changes meaning or behaviour is a prop. A theme token is named by its
+meaning of look; a domain-named token is advice to rename, not a violation. The app's logic folder may import
+the types of the ui-kit: the row of logic in the model, the card The app's logic folder and the Imports of the
+card The ui-kit say so. Law 2 holds inside `adapters/` too: a file there with parts only it uses is an entry
+folder, a flat file stays fine until it has parts. A value the Presenter read from a store and the View passes
+to a child with no Presenter is a plain data prop; only a View that reads a store itself is a violation. Rows
+that repeated the model or another row were removed to make room: the card Lib's rows on a module named by the
+kind of code and on imports between the core and the adapters, and the sentence on an import past `index`; the
+card The ui-kit's row on a value from outside; the card The app's logic folder's rows on stateful logic that
+runs a task and on a call of lib; the model's list of a unit's parts, which the map shows. The reviewer agent
+and the session-start hook state none of these rules and are unchanged. The README says a session started on
+an older version keeps loading it until restarted. `wake-lock-clock-and-forecast` and
+`battery-storage-cards-and-tokens` hold the allowed cases, clean; `orientation-lock-and-hourly-forecast` holds
+a one-off act called from a Presenter and an adapter's part lying flat.

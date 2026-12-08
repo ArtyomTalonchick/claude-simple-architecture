@@ -14,7 +14,7 @@ such function to its rules of hooks.
 | A function named `use…` that calls no hook, and that no hook library creates | a violation: renamed, and a task or a [plain function](../../core/plain-function.md) by meaning, whether or not it reaches a store |
 | A function not named `use…` that calls a hook | a violation |
 | `usePresenter`, and a store a store library makes and names `use…` | a Presenter and a store, whatever they call |
-| The DOM outside React — `document.activeElement`, `focus()`, `setSelectionRange`, `document.startViewTransition` — and what of React DOM is no hook: `flushSync` | no hooks: a function that uses them and calls no hook is not named `use…`. One that keeps a ref or a listener between calls is a hook |
+| The DOM outside React — `document.activeElement`, `focus()`, `setSelectionRange`, `document.startViewTransition` — and what of React DOM is no hook: `flushSync` | no hooks: a function that uses them and calls no hook is not named `use…`. A listener kept between calls with no hook is a subscription of a [lib](../../core/lib.md) core; the hook over it is its adapter |
 | `debounce`, `throttle` | call no hook; `useDebouncedValue(text)` is a hook |
 | A state update during render that resets state when an input changes: `if (query !== shownQuery)`, then `setShownQuery(query)` and `setPage(1)` | allowed. One that follows a value to call a task is a violation ([Task](task.md)). Advice, not checked: a value kept together with the input it was chosen for — `{ query, page }` — needs no reset |
 

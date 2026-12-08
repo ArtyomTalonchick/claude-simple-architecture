@@ -2,7 +2,8 @@
 
 **Place.** A unit's folder holds its entry, the logic folder (default `_logic/`) with its tasks folder
 (`_tasks/`) and plain functions folder (`utils/`), the stores folder (`_stores/`), the components folder
-(`_components/`), the types and constants files and child units, each optional.
+(`_components/`), the types and constants files and child units, each optional. The View's style file beside it is
+part of the View.
 
 **Imports.** Every place below — the row of levels in [the model](../model.md); its law 4 decides the rest.
 

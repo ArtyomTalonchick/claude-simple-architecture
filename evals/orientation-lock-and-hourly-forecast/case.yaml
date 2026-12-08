@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: orientation-lock-and-hourly-forecast
+description: Two violations of the card Lib — a Presenter whose handler calls a one-off act on the platform of a lib module itself, with no task, and an adapter whose part lies flat beside it in `adapters/` — under a clean unit that loads the hourly forecast through a task.
+execution:
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep]
+context:
+  add_dirs: [fixture]

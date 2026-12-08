@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: battery-storage-cards-and-tokens
+description: A ui-kit card that reads style variables with fallbacks of its own, which one app unit sets from its style file, a theme token of the ui-kit named by a domain, and a function of the app's logic folder, shared by two units, that imports the type of the card's status from the ui-kit — that must give no finding.
+execution:
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep]
+context:
+  add_dirs: [fixture]
