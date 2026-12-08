@@ -1749,3 +1749,30 @@ folder. The reviewer agent needs no change: what a text calls allowed is not a f
 of the card The app's logic folder repeated the model and is removed. `price-list-and-tag-filter` holds both
 layouts, clean; `search-box-reviews-and-cart-badge` holds a unit with both layouts at once, a `hooks/` folder in a
 logic folder and stateful logic in the folder.
+
+## Q96. May a unit that renders nothing hand the app's data to a lib module?
+
+**Question.** The card Lib named one way for a module to get the app's data — an access token, the current user:
+a task of the app's tasks folder sets the module up on start with functions of the app, and the core reads the
+value when it needs it. Another common design is a listener: a unit of the app that renders nothing
+(`TokenListener`) subscribes to the store and, in an effect, pushes the value into the module through a setter
+(`setAccessToken(token)`). The reviewer would likely report it: an effect on a store value that calls lib, and a
+module set up outside a start task. Is it allowed, and how does a value the module changes itself — a refreshed
+token — get back to the app?
+
+**Context.** #155. Decided by the owner. It builds on Q79: the module keeps the session in its core and imports
+no store and no task.
+
+**Status.** answered
+
+**Answer.** Both ways are allowed: the start task stays recommended, the listener is an allowed alternative. The
+listener is a unit — a View and a Presenter — whose View shows nothing; its Presenter's effect only hands the
+store value to the module's setter, and the module keeps it in its core. A value the module changes itself
+returns to the app through a callback the app passed in — a store action, or a function of a start task. Lib
+still imports no store and no task. The effect is allowed because it calls no task: the rule against an effect
+that watches the app's own data is about calling a task. It belongs in a unit of its own, not in the Presenter of
+a unit that shows something, so the store's changes re-render only the listener — advice, not checked. Written
+into the card Lib — the row of the app's data a module needs, which replaces the row of a module set up on start
+— the row of its own Presenter of the card View, and a row of the React stack's Task. The card of a unit needs no
+change: the listener is a child unit as any other. The reviewer agent states no such rule and is unchanged.
+`token-listener-header-and-orders` holds a listener with an empty View beside two plain units, clean.

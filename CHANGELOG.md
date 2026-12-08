@@ -68,6 +68,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   (Q95). Budgets: the card of a unit 849 → 883, from the cards The app's logic folder 395 → 363 — its row on
   folder names repeated the model's — and The ui-kit 535 → 533, within the group of places; the cards A unit and
   Plain function and `config.md` were shortened to fit.
+- **A unit that renders nothing may hand the app's data to a lib module.** The card Lib named one way for a
+  module to get the app's data — an access token, the current user: a task the start file calls sets the module
+  up with functions of the app. A listener — a unit such as `TokenListener` whose View shows nothing, and whose
+  Presenter's effect hands a store value to the module's setter (`setAccessToken(token)`) — would have been
+  reported as an effect on a store value and a module set up outside a start task. Now the card Lib names both:
+  the start task recommended, the listener allowed. A value the module changes itself — a refreshed token —
+  returns through a callback the app passed in, and lib still imports no store and no task. The React stack's
+  Task allows an effect that only hands a store value to a lib setter, as it calls no task, and advises a unit of
+  its own for it, so the store's changes re-render only that unit; the card View says a View may show nothing.
+  New eval case `token-listener-header-and-orders` (Q96). Budgets: the card Lib 1,096 → 1,099, within the group
+  of places; the React stack's Task 490 → 516, from the React stack's Presenter 246 → 238 and Type 300 → 297 and
+  the Zustand stack's README 110 → 104, Store 475 → 472 and closed store access 500 → 494, within the group of
+  stacks — the new rows do not fit the old budgets; the card Lib, the card View and the React stack's Task were
+  shortened to fit.
 
 ## [0.4.2] — 2026-12-07
 

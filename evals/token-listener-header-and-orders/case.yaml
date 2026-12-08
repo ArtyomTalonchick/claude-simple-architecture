@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: token-listener-header-and-orders
+description: A unit that renders nothing, whose Presenter hands the store's access token to a setter of the server's lib module in an effect and passes a store action as the callback that gets the token the module refreshed, beside two plain units — that must give no finding.
+execution:
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep]
+context:
+  add_dirs: [fixture]
