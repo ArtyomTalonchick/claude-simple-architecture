@@ -45,6 +45,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   config. New eval case `reviews-ratings-and-comments` (Q93). Budgets: the card Lib 1,035 → 1,096, and the card
   Task 441 → 479 with the group of kinds 2,794 → 2,832, from the group of places, 2,899 → 2,861 — the new rows do
   not fit the old budgets.
+- **An entry folder's entry may be named `index`.** Law 2 fixed the entry of an entry folder — a logic file, a task
+  or a store with parts only it uses — as the file named as the folder, so `loadBooks/index` was a violation,
+  though it is as common and as clear as `loadBooks/loadBooks`. Now law 2 and the card of a unit allow either
+  name for an entry folder's entry, both side by side in one project, with no key of the config; a folder with
+  both files has two entries and is a violation, and from outside only the entry is imported. A unit's entry is
+  still the file named as its folder, and a closed store and a lib module still have `index`. New eval case
+  `book-list-tags-cart-and-footer` (Q94). Budgets: the model 1,295 → 1,298 and the card of a unit 830 → 849, with
+  the group of places 2,861 → 2,880, from the cards Plain function 388 → 383, Store 375 → 374 and View 350 → 346,
+  with the group of kinds 2,832 → 2,822, and from the addition of several apps 375 → 368, with the group of
+  additions 3,295 → 3,283 — the new words do not fit the old budgets.
 
 ## [0.4.2] — 2026-12-07
 

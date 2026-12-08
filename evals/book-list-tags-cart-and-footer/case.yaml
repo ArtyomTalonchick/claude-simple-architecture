@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: book-list-tags-cart-and-footer
+description: Four units over entry folders and entries — a business action as an entry folder whose entry is named index, a function as an entry folder whose entry is named as the folder, a function as an entry folder that holds both files, and a unit whose entry is named index — under a clean entry.
+execution:
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep]
+context:
+  add_dirs: [fixture]

@@ -14,7 +14,7 @@ file and child units, each optional.
 | The tasks folder | the tasks only this unit calls, with the plain functions only they use; a function the Presenter or stateful logic also uses lies outside it |
 | A store, a types file or a constants file in the logic folder | a violation: a store lies in the stores folder, even with one user; the two files, at the unit's root |
 | Anything else at a unit's root — a logic file, a folder named by the kind of code (`helpers/`), a folder named as a place (`lib/`) — or an empty folder of the shape | a violation |
-| An entry folder | its entry, the parts, their own entry folders and tests — no other folder. Required at any size, but in a tasks folder, where parts may lie flat; the Presenter has none |
+| An entry folder | its entry — named as the folder or `index`, never both — the parts, their own entry folders and tests — no other folder. Required at any size, but in a tasks folder, where parts may lie flat; the Presenter has none |
 | An entry folder with only its entry | a violation: it is a file |
 | A part with a user outside its entry's folder | a violation: it moves to the nearest folder that covers its users |
 | A part of stateful logic or of a plain function that is a step of a business action | a [task](task.md), in the tasks folder: a task is a part only of a task |
@@ -45,7 +45,7 @@ src/
       _logic/
         presenter
         orderSearch/      an entry folder
-          orderSearch
+          orderSearch     its entry — or index
           toSearchView    a part: only orderSearch uses it
         pageSize          getPageSize and setPageSize
         _tasks/
@@ -74,6 +74,10 @@ src/
         toSearchView
         filters/
           filters         only its entry — a file
+        statuses/
+          statuses        beside index — two entries
+          index
+          toLabel
         formatTotal       imported by OrderTable's presenter — a parent's logic folder
         helpers           unrelated functions
         sortOrders        also exports byDate, which orderSearch imports

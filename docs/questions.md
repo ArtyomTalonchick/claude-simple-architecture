@@ -1703,3 +1703,24 @@ core is. Such a function is part of the task, as a plain function only it uses, 
 unchanged. Written into the row of the server's module and the Good example of the card Lib, and into a row of
 the card Task. The reviewer agent states no such rule and is unchanged. `reviews-ratings-and-comments` holds such a
 task, two tasks over one adapter, and a request above its task that calls `fetch` itself.
+
+## Q94. May an entry folder's entry be named `index`?
+
+**Question.** Law 2 fixed an entry's name by the folder's type: a unit and an entry folder — the file named as the
+folder; a closed store and a lib module — `index`. For an entry folder — a logic file, a task or a store with
+parts only it uses — both `loadBooks/loadBooks` and `loadBooks/index` are common and clear. Is `index` allowed
+there?
+
+**Context.** #160. Decided by the owner. It leaves Q23 and Q29 as they are: what an entry folder holds and who
+imports it do not change. Configurable file names are #10; entry folders inside a lib module's `adapters/` are
+#153.
+
+**Status.** answered
+
+**Answer.** Both names are allowed for an entry folder's entry, side by side in one project, with no key of the
+config. A folder with both files has two entries and is a violation; from outside only the entry is imported. The
+choice does not open for a unit: its entry is still the file named as its folder. A closed store and a lib module
+keep `index`. Written into law 2 of `references/model.md` and the card of a unit — the row of an entry folder and
+the Good and Bad examples. The reviewer agent and the session-start hook state no entry's name and are unchanged.
+`book-list-tags-cart-and-footer` holds an entry folder with each name, one with both, and a unit whose entry is
+named `index`.

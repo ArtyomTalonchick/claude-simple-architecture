@@ -87,7 +87,8 @@ and nothing else lies at a unit's root.
 
 **2. A folder that is a module has one entry.** From outside the folder, only the entry is imported:
 
-- a unit, and an entry folder — a logic file or a store with parts only it uses — the file named as the folder;
+- a unit — the file named as the folder; an entry folder — a logic file or a store with parts only it uses —
+  that file or `index`, never both;
 - a closed store — a store as a folder of named reads and writes — and a lib module — `index`.
 
 **3. Code lies at the lowest place that covers its users.** A unit's own code counts as one user, each child unit
