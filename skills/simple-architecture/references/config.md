@@ -8,20 +8,20 @@ In every case the user is told what was not used and why.
 
 ## The places of an app
 
-`utils`, `uiKit`, `lib`, `types`, `logic`, `stores` and `tasks` — at the top level, and in each app of `apps` —
-each name the folder of one place, relative to the project root: utils, the ui-kit, lib, and the app's types,
-logic, stores and tasks folders. A place lies beside the root level: in the folder that holds the root level's
-folder, never inside a level. Its default is that folder with the key's name, `ui-kit` for `uiKit` — `src/utils`
-for the root `src/App`.
+`uiKit`, `lib`, `types`, `logic`, `stores` and `tasks` — at the top level, and in each app of `apps` — each
+name the folder of one place, relative to the project root: the ui-kit, lib, and the app's types, logic, stores and
+tasks folders. A place lies beside the root level: in the folder that holds the root level's folder, never inside
+a level. Its default is that folder with the key's name, `ui-kit` for `uiKit` — `src/lib` for the root `src/App`.
 
 ## Keys of older versions
 
 Each is a config error that names the new key; no default stands in for the old value.
 
-- `folders.lib` — the pure zone is now three places: set `utils`, `uiKit` and `lib`.
+- `folders.lib` — the pure zone is now two places: set `uiKit` and `lib`.
 - `folders.uiKit` — set `uiKit`: the ui-kit lies beside the root level, outside lib.
 - `lib` in its old meaning, the whole pure zone — the folder it names, or its default, holds a `ui-kit` folder:
-  the ui-kit moves to the folder of `uiKit`, the code that knows nothing of the app to the folder of `utils`.
+  the ui-kit moves to the folder of `uiKit`.
+- `utils` — the place is gone: its code moves to `lib`, as modules by subject.
 
 A root level that is the source folder itself (`"root": "src"`, the old default) moves its root unit into a
 folder of its own, by default `src/App`: the places lie beside it.

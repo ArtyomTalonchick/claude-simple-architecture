@@ -1,4 +1,4 @@
-import { formatDay } from '../../../admin-utils/dates/formatDay';
+import { formatDay } from '../../../admin-lib/dates';
 
 const STOCK = { name: 'Tea', checkedAt: new Date(2024, 0, 15) };
 

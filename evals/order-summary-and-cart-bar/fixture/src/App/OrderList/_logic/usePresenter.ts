@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { isPaidOrder } from '../../../logic/orders/isPaidOrder';
 import { useOrdersStore } from '../../../stores/useOrdersStore';
 import { loadOrders } from '../../../tasks/orders/loadOrders';
-import { formatMoney } from '../../../utils/money/formatMoney';
+import { formatMoney } from '../../../lib/money';
 
 export const usePresenter = () => {
   const orders = useOrdersStore((state) => state.orders);

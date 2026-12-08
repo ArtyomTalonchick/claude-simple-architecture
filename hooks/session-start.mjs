@@ -18,7 +18,6 @@ const DEFAULT_FOLDERS = {
 
 // The places of an app outside its levels: the config key, the default folder name and the name in the output.
 const PLACES = [
-  { key: 'utils', folder: 'utils', name: 'utils' },
   { key: 'uiKit', folder: 'ui-kit', name: 'the ui-kit' },
   { key: 'lib', folder: 'lib', name: 'lib' },
   { key: 'types', folder: 'types', name: 'the types folder' },
@@ -43,8 +42,13 @@ const DEFAULTS = {
 // The keys of `folders` that older versions had, each with what takes its place.
 const REMOVED_FOLDERS = {
   lib:
-    'the pure zone is now three places beside the root level, each set by a key of its own - "utils", "uiKit" and "lib" - as a path relative to the project root',
+    'the pure zone is now two places beside the root level, each set by a key of its own - "uiKit" and "lib" - as a path relative to the project root',
   uiKit: 'the ui-kit is set by the key "uiKit", a path relative to the project root, and lies beside the root level, outside lib',
+};
+
+// The keys of an app that older versions had, at the top level and in an app of `apps`, each with what takes its place.
+const REMOVED_KEYS = {
+  utils: 'the place is gone: its code moves to the folder of the key "lib", as modules by subject, each imported through its index',
 };
 
 function readStdinJson() {
@@ -148,7 +152,7 @@ function isFolder(path) {
   }
 }
 
-// The places of one app outside its levels (keys `utils`, `uiKit`, `lib`, `types`, `logic`, `stores`, `tasks`),
+// The places of one app outside its levels (keys `uiKit`, `lib`, `types`, `logic`, `stores`, `tasks`),
 // relative to the project root. Each lies beside the root level: in the folder that holds the root level's
 // folder. A bad value is named in `problems` and the default is used.
 function resolvePlaces(raw, prefix, root, problems) {
@@ -188,8 +192,7 @@ function oldLib(raw, label, places, project, errors) {
     if (!isFolder(join(project, folder, 'ui-kit'))) continue;
     errors.push(
       `"${label}" is used in its old meaning: ${folder}/ holds a ui-kit folder, as the pure zone did. ` +
-        'lib is now the place of the modules that hide an integration only: the ui-kit is set by the key "uiKit" and ' +
-        'the code that knows nothing of the app by the key "utils", each a folder beside the root level, outside lib'
+        'lib now holds the modules by subject only: the ui-kit is set by the key "uiKit", a folder beside the root level, outside lib'
     );
   }
 }
@@ -232,7 +235,8 @@ function resolveApps(raw, project, problems, errors) {
     oldLib(app, `apps.${name}.lib`, places, project, errors);
     const access = storeAccess(app, `apps.${name}.storeAccess`, problems);
     for (const key of Object.keys(app)) {
-      if (!APP_KEYS.includes(key)) problems.push(`"apps.${name}.${key}" is not a known key`);
+      if (Object.hasOwn(REMOVED_KEYS, key)) errors.push(`"apps.${name}.${key}" is a removed key: ${REMOVED_KEYS[key]}`);
+      else if (!APP_KEYS.includes(key)) problems.push(`"apps.${name}.${key}" is not a known key`);
     }
     apps.push({ name, root, stack, places, storeAccess: access });
   }
@@ -316,7 +320,8 @@ function resolveConfig(raw, project) {
     else problems.push('"shared" is not a folder name');
   }
   for (const key of Object.keys(raw)) {
-    if (!Object.hasOwn(DEFAULTS, key)) problems.push(`"${key}" is not a known key`);
+    if (Object.hasOwn(REMOVED_KEYS, key)) errors.push(`"${key}" is a removed key: ${REMOVED_KEYS[key]}`);
+    else if (!Object.hasOwn(DEFAULTS, key)) problems.push(`"${key}" is not a known key`);
   }
   return { config, problems, errors };
 }
@@ -382,7 +387,7 @@ function main() {
   lines.push(
     `On every level: the own unit's non-UI code in ${f.logic}/ next to its entry - only the unit itself imports from it - and the tasks only it calls in ${f.logic}/${f.tasks}/; its stores in ${f.stores}/, never in ${f.logic}/; its types and constants files at the level root; shared child units in ${f.components}/.`,
     "Tasks that two or more units call, and the stores those tasks reach, live in the app's tasks folder and stores folder; the types the places and the units share, in its types folder.",
-    'Utils and the ui-kit know nothing of the app - by import, by key or by meaning; lib holds the modules that hide an integration. What each place imports is the table of places of the model (references/model.md); no place imports a level.',
+    'The ui-kit knows nothing of the app - by import, by key or by meaning; lib holds modules by subject, each imported through its index, and only the core of a module reaches outside the process. What each place imports is the table of places of the model (references/model.md); no place imports a level.',
     `File size limit: ${config.maxFileLines} lines; a longer file is a violation (test files and generated files are not checked).`
   );
   for (const error of errors) {

@@ -281,7 +281,7 @@ test('countSentences counts sentence ends outside code spans', () => {
 
 const sampleModel = {
   questions: ['Is it markup and styles only, every value and handler taken ready?'],
-  imports: ['its own Presenter, child units and components, types', 'utils'],
+  imports: ['its own Presenter, child units and components, types', 'lib'],
 };
 
 const card = `## View
@@ -334,11 +334,11 @@ bad
 
 test('modelTables reads the questions of the kinds and the rows of both import tables', () => {
   const questions = '| Kind | The question that decides it |\n|---|---|\n| View | Is it markup? |\n';
-  const places = '| Place | Imports |\n|---|---|\n| the ui-kit | utils |\n';
+  const places = '| Place | Imports |\n|---|---|\n| the ui-kit | lib |\n';
   const kinds = '| Kind | Imports |\n|---|---|\n| type | types |\n';
   assert.deepEqual(modelTables(`${questions}\ntext\n\n${places}\n${kinds}`), {
     questions: ['Is it markup?'],
-    imports: ['utils', 'types'],
+    imports: ['lib', 'types'],
   });
 });
 
@@ -347,7 +347,7 @@ test('cardProblems accepts a card, with or without its table of cases', () => {
   assert.deepEqual(cardProblems(card.replace(/\*\*Cases\.\*\*[^]*?\n\n\*\*Good/, '**Good'), sampleModel), []);
   const place = card
     .replace(/\*\*Kind\.\*\*[^]*?\n\n/, '**Place.** Generic components.\n\n')
-    .replace(/Its own[^]*?types —/, 'Utils —');
+    .replace(/Its own[^]*?types —/, 'Lib —');
   assert.deepEqual(cardProblems(place, sampleModel), []);
 });
 

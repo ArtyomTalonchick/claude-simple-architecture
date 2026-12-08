@@ -1,7 +1,7 @@
 import type { ChangeEvent } from 'react';
 import { useFilterStore } from '../../_data/useFilterStore';
 import { loadItems } from '../../../actions/items/loadItems';
-import { formatCount } from '../../../base/numbers/formatCount';
+import { formatCount } from '../../../remote/numbers';
 import { useItemsStore } from '../../../state/useItemsStore';
 import { exportItems } from './_jobs/exportItems';
 

@@ -1,4 +1,4 @@
-import { HttpError } from '../../../utils/errors/HttpError';
+import { HttpError } from '../../errors';
 
 export const request = async (path: string, init?: RequestInit) => {
   const response = await fetch(path, init);

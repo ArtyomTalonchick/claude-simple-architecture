@@ -22,8 +22,9 @@ its users ([the model](../../model.md)), such as the one that builds a server's 
 server/src/
   index                 the start file: starts createApp locally
   function              the start file of a second runtime: wraps createApp as a cloud function
-  utils/
+  lib/
     errors/
+      index
       NotFoundError     an error class of the base
   tasks/
     placeOrder

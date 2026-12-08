@@ -1,4 +1,4 @@
-import { formatPrice } from '../../utils/money/formatPrice';
+import { formatPrice } from '../../lib/money';
 
 export type PriceTagProps = { amount: number };
 

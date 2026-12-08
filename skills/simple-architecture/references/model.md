@@ -48,8 +48,8 @@ src/
   types/
   lib/                  the base
     http/               a lib module
+    dates/
   ui-kit/
-  utils/
 shared/                 the shared package
 ```
 
@@ -68,17 +68,17 @@ file, the constants file, child units.
 
 **The base** lies there too:
 
-- **utils** — functions and stateful logic that know nothing of the app: by import, by key or by meaning;
 - **the ui-kit** — components that know nothing of the app; a value from outside comes as a prop;
-- **lib** — modules that hide an integration: the platform's API, the app's server, an outside service. The
-  app needs the result, not the way it is got. A module is a folder with `index`, `core/` (general abilities)
-  and `adapters/` (code fitted to a need of the app); adapters import the core, never the reverse.
+- **lib** — modules by subject: dates, debounce, the app's server. Callers import a module's `index` and do not
+  learn whether it reaches outside, wraps a package or only computes. A module may have `core/` (general
+  abilities; the only code that reaches outside the process) and `adapters/` (code fitted to a need of the app);
+  adapters import the core, never the reverse.
 
-Folders inside the app's folders, utils and lib are named by subject (`dates/`), never by the kind of code
+Folders inside the app's folders and lib are named by subject (`dates/`), never by the kind of code
 (`helpers/`).
 
 **The shared package** holds the types and code that two or more apps use. Every app imports it; it imports no
-app. Its code counts as the utils, types or lib of the app that imports it.
+app. Its code counts as the types or lib of the app that imports it.
 
 ## Laws
 
@@ -104,12 +104,12 @@ By place — a place imports only what its row names:
 | Place | Imports |
 |---|---|
 | levels | every place below |
-| tasks | stores, logic, lib, types, utils |
-| stores | logic, types, utils |
-| logic | lib, types, utils |
-| lib | types (in adapters only), utils |
-| the ui-kit | utils |
-| types | types, utils, the shared package |
+| tasks | stores, logic, lib, types |
+| stores | logic, lib modules that reach nothing outside, types |
+| logic | lib, types |
+| lib | lib, types (in adapters only) |
+| the ui-kit | lib modules that reach nothing outside |
+| types | types, lib modules that reach nothing outside, the shared package |
 
 ```
 levels
@@ -122,15 +122,13 @@ stores            │
   ▼               │
 logic             │
   ▼               │
-lib               │
-  ▼               │
-types             │
-  ▼               │
-utils ◄───────────┘
+lib ◄─────────────┘
+  ▼
+types
 ```
 
-Imports only go down the picture, skipping steps only as a row says: tasks import lib, stores do not. Inside a
-place, the table of kinds decides.
+Imports only go down the picture, skipping steps only as a row says; types go up only to a lib module that
+reaches nothing outside. Inside a place, the table of kinds decides.
 
 Among the levels, a file imports its own child units, its own unit's logic folder, and the stores, types file,
 constants file and components of its own level and of the levels above — never a parent's entry, another unit's

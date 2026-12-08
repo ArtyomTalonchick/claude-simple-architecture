@@ -1,4 +1,4 @@
-import { useDisclosure } from '../../../utils/hooks/useDisclosure';
+import { useDisclosure } from '../../../lib/hooks';
 
 export const usePresenter = () => {
   const { isOpen, toggle } = useDisclosure();

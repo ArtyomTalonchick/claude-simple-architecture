@@ -5,6 +5,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- **There is no `utils` place: its code is lib modules by subject.** The line between utils and lib moved with
+  the implementation — date formatting that wraps a package tomorrow, a helper that gains a storage read, changed
+  its place and every import of it. Now lib holds modules by subject — `lib/dates`, `lib/debounce` beside
+  `lib/api` — whose callers import `index` and do not learn whether the module reaches outside, wraps a package or
+  only computes; reaching outside happens only in a core. A module may have `core/` and `adapters/`, neither
+  required, and one that reaches nothing outside may be `index` and files of one kind. The cases of the card Utils
+  that still hold — no import of the app, no dependency by key, no knowledge of the app by meaning outside
+  `adapters/`, no store, a type exported by its file, stateful logic that takes the task as an argument — moved to
+  the card Lib, and the card Utils is removed. In the model every row that ended at utils ends at lib: the ui-kit,
+  the types and the stores import only lib modules that reach nothing outside. The shared package counts as the
+  types or lib of the app that imports it. A `utils` key of the config, at the top level or in an app, is a config
+  error that names `lib`: move each subject of `utils/` into `lib/` as a module with `index`, import it through
+  `index`, and drop the key. The eval fixtures moved their `utils/` into lib modules, with their path graders and
+  rubrics (Q91). Budgets: the card Lib 810 → 1,035 and the card The ui-kit 525 → 535, from the 450 of the removed
+  card Utils; the model 1,259 → 1,265, from the group of places, 2,935 → 2,929 — the model's new rows do not fit
+  its old budget.
+
 ## [0.4.2] — 2026-12-07
 
 ### Added

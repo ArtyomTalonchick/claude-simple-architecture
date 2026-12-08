@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { sha256Hex } from '../../../utils/checksum/sha256Hex';
+import { sha256Hex } from '../../../lib/checksum';
 
 export const usePresenter = () => {
   const [text, setText] = useState('');

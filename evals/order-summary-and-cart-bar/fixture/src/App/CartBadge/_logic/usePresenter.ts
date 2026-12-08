@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useCartStore, useCartTotal } from '../../../stores/useCartStore';
 import { loadCart } from '../../../tasks/cart/loadCart';
-import { formatMoney } from '../../../utils/money/formatMoney';
+import { formatMoney } from '../../../lib/money';
 
 export const usePresenter = () => {
   const count = useCartStore((state) => state.items.length);

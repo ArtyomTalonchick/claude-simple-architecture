@@ -32,7 +32,7 @@ package.
      [plain function](references/core/plain-function.md), [store](references/core/store.md),
      [type](references/core/type.md);
    - the places: [a unit](references/core/unit.md), [the app's logic folder](references/core/logic.md),
-     [utils](references/core/utils.md), [the ui-kit](references/core/ui-kit.md), [lib](references/core/lib.md).
+     [the ui-kit](references/core/ui-kit.md), [lib](references/core/lib.md).
      The app's tasks, stores and types folders and the shared package have no card: the model defines them.
 2. An addition — every file of its folder in `references/additions/` — only when its condition holds. Decide the
    conditions before reading any:
@@ -60,7 +60,6 @@ Every key is optional. The defaults:
 {
   "stack": [],
   "root": "src/App",
-  "utils": "src/utils",
   "uiKit": "src/ui-kit",
   "lib": "src/lib",
   "types": "src/types",
@@ -81,7 +80,7 @@ Every key is optional. The defaults:
 - **`stack`** — the stacks to read, in order, each named as its folder in `references/stack/`.
 - **`root`** — the folder of the app's root level, relative to the project root: never the source folder
   itself: the places lie beside it.
-- **`utils`**, **`uiKit`**, **`lib`**, **`types`**, **`logic`**, **`stores`**, **`tasks`** — the places of the app
+- **`uiKit`**, **`lib`**, **`types`**, **`logic`**, **`stores`**, **`tasks`** — the places of the app
   outside its levels, each a folder relative to the project root, in the folder that holds `root`; by default
   named as its key, `ui-kit` for `uiKit`.
 - **`folders`** — the names of a level's parts ([a unit](references/core/unit.md)): its logic folder, the

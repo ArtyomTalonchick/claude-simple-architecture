@@ -1,5 +1,5 @@
 import { useEffect, useState, type ChangeEvent } from 'react';
-import { useDebouncedValue } from '../../../utils/debounce/useDebouncedValue';
+import { useDebouncedValue } from '../../../lib/debounce';
 import { searchArticles } from './_tasks/searchArticles';
 
 const DELAY = 300;

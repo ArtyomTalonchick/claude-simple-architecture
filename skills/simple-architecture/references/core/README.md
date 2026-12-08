@@ -18,9 +18,8 @@ The places:
 
 - [A unit](unit.md) — the parts of its folder, entry folders, the start file, tests, one thing per file.
 - [The app's logic folder](logic.md) — shared code knowing the app.
-- [Utils](utils.md) — code that knows neither the app nor the world outside.
 - [The ui-kit](ui-kit.md) — generic UI, knowing nothing of the app.
-- [Lib](lib.md) — modules that hide an integration.
+- [Lib](lib.md) — modules by subject behind one entry.
 
 The app's tasks, stores and types folders and the shared package have no card:
 [the model](../model.md) defines them.

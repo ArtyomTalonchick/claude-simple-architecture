@@ -83,9 +83,8 @@ src/
   stores/     stores — the stores those tasks reach
   logic/      logic — shared functions that know the app
   types/      types
-  lib/        lib — modules that hide an integration
+  lib/        lib — modules by subject, each behind its index
   ui-kit/     uiKit — generic UI
-  utils/      utils — code that knows nothing of the app
 ```
 
 A repository with several apps declares them in `apps`, with a `shared` package; `"storeAccess": "closed"` makes

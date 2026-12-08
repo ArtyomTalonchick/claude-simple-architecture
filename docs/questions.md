@@ -377,11 +377,11 @@ import tasks and which tasks may not import.
 
 **Status.** answered
 
-**Answer.** In the app's logic folder, beside the tasks folder (#105), or in utils when it knows nothing of the
-app. A level still shares no logic folder of its own: a function or stateful logic with users in two or more units
-goes to the app's places by law 3 of the model (#112). Unlike the candidate above, the logic folder imports no task
-and no store: stateful logic that runs a task takes it as an argument. Written into `references/model.md` and the
-cards "The app's logic folder" and "Utils" in 0.4.0.
+**Answer.** In the app's logic folder, beside the tasks folder (#105), or in a lib module when it knows nothing of
+the app. A level still shares no logic folder of its own: a function or stateful logic with users in two or more
+units goes to the app's places by law 3 of the model (#112). Unlike the candidate above, the logic folder imports no
+task and no store: stateful logic that runs a task takes it as an argument. Written into `references/model.md` and
+the cards "The app's logic folder" and "Utils" in 0.4.0; utils became lib modules by subject in #157 (Q91).
 
 ## Q25. Where does "the latest call wins" live?
 
@@ -1344,7 +1344,8 @@ framework goes when it is neither lib nor simple enough for utils — stays in #
 an outside service. Code that only computes in the process is not lib, whatever package it wraps, the runtime's
 own included. Written into the card Lib, **Place.** — "outside the app" is now "outside the process" — and into
 the card Utils, row "Code that reaches the world outside": wrapping a package is not reaching it.
-`note-and-checksum` holds a function of utils that hashes a text over the runtime's crypto.
+`note-and-checksum` holds a function of utils that hashes a text over the runtime's crypto. Later reworked (#157,
+Q91): such code is a lib module that reaches nothing outside.
 
 ## Q77. Is a schema built inline and used once a schema of its own?
 
@@ -1434,6 +1435,7 @@ is a lib module of its own, and the subject's module is adapters over it; a func
 outside is utils. A **warning**, not a violation: how much of a subject a core holds is a judgement of degree. A
 request to the server a module is of reaches its subject, and stays its core. Written into the card Lib, a new row
 after `core/`. `flags-theme-and-position` holds the polling and the comparison in the core of a module of flags.
+Later reworked (#157, Q91): the comparison is a lib module of its own.
 
 ## Q82. May an adapter reach the platform itself?
 
@@ -1585,7 +1587,7 @@ weight of a package has no test, and "utils is for simple code" is not a rule: c
 reaches nothing outside is placed by its kind — a middleware is a task, the rest is utils. Written into the card
 Utils and the task addition. `flags-and-favorites-server` holds the routing handler, the middleware's type and a
 middleware over the framework and a schema library, left alone, and a handler that joins two tasks by a condition
-on the app's data, a violation.
+on the app's data, a violation. Later reworked (#157, Q91): "the rest" is a lib module.
 
 ## Q89. Where does a type derived from a constant lie, and where does a union of the result types of several functions?
 
@@ -1630,3 +1632,27 @@ and types; no file lies beside the start file for it. The React file of the card
 builds it and renders `<RouterProvider>`, a guard is a `loader` that returns `redirect()`, and the layout, the
 root route's `element`, holds `<Outlet />` and the units over every page as its child units. The core names no
 router. `orders-sign-in-and-nav-bar` holds such a route table, with a loader and a guard, left alone.
+
+## Q91. Is utils a place of its own, beside lib?
+
+**Question.** The base had two places for code that is not a component: utils, which knows neither the app nor
+the world outside, and lib, the modules that hide an integration. The line between them moved with the
+implementation: date formatting is pure today and wraps a date package tomorrow, and a helper that gains a storage
+read changes its place and every import of it. Where does such code lie, and what may import it?
+
+**Context.** #157. Decided by the owner. It reworks Q76, Q81 and Q88: what they sent to utils now lies in lib.
+
+**Status.** answered
+
+**Answer.** No: there is no utils place. Everything that lay in utils is a lib module by subject — `lib/dates`,
+`lib/debounce` beside `lib/api` — and its callers import its `index` and do not learn whether it reaches outside,
+wraps a package or only computes. Reaching outside the process happens only in a core. A module may have `core/`
+and `adapters/`, neither required; one that reaches nothing outside may be `index` and files of one kind. The cases
+of the card Utils that still hold moved to the card Lib — no import of the app, no dependency by key, no knowledge
+of the app by meaning outside `adapters/`, no store, a type exported by its file, stateful logic that takes the
+task as an argument — and the card Utils is removed. The ui-kit and types import only lib modules that reach
+nothing outside; so do the stores, which did not import lib before, and every other row that ended at utils ends
+at lib. A `utils` key of the config, at the top level or in an app, is a config error that names `lib`. The shared
+package counts as the types or lib of the app that imports it. Written into `references/model.md`, the cards Lib,
+The ui-kit and The app's logic folder, `references/config.md`, the addition of several apps and the session-start
+hook; the fixtures of the evals moved their `utils/` into lib modules.

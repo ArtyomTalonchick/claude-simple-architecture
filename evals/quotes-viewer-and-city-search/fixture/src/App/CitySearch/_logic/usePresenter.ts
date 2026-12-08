@@ -1,5 +1,5 @@
 import { useMemo, useState, type ChangeEvent } from 'react';
-import { debounce } from '../../../utils/debounce/debounce';
+import { debounce } from '../../../lib/debounce';
 import { useCitiesStore } from '../_stores/useCitiesStore';
 import { searchCities } from './_tasks/searchCities';
 

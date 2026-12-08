@@ -1,5 +1,5 @@
 import { deleteTicket } from '../../../../lib/desk';
-import { NotFoundError } from '../../../../utils/errors/NotFoundError';
+import { NotFoundError } from '../../../../lib/errors';
 
 export const closeTicket = async (id: string) => {
   const isFound = await deleteTicket(id);

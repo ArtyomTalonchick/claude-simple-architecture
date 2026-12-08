@@ -1,5 +1,5 @@
 import { useState, type ChangeEvent } from 'react';
-import { capitalize } from '../../../utils/text/capitalize';
+import { capitalize } from '../../../lib/text';
 
 export const usePresenter = () => {
   const [name, setName] = useState('');

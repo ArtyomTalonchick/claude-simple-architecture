@@ -1,5 +1,5 @@
 import { Hono } from 'hono';
-import { NotFoundError } from '../../utils/errors/NotFoundError';
+import { NotFoundError } from '../../lib/errors';
 import { closeTicket } from './_logic/_tasks/closeTicket';
 import { openTicket } from './_logic/_tasks/openTicket';
 import { requireUser } from './_logic/_tasks/requireUser';

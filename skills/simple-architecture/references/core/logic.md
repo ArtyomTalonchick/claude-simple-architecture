@@ -2,9 +2,9 @@
 
 **Place.** Functions and stateful logic that know the app — its types, its data shapes — and have users in two or
 more units, or among the app's tasks and stores, in the logic folder (default `logic/`) beside the root level. It
-is utils that knows the app: it holds no task and no store.
+holds no task and no store.
 
-**Imports.** Lib, types, utils — the row of logic in [the model](../model.md): no store, no task, no level.
+**Imports.** Lib, types — the row of logic in [the model](../model.md): no store, no task, no level.
 
 **Cases.**
 
@@ -15,7 +15,7 @@ is utils that knows the app: it holds no task and no store.
 | A function in the app's tasks folder that more than one task or unit uses | a violation: that folder holds tasks and the parts of tasks only |
 | An import of a store or a task | a violation: the data, or the task to run, comes as an argument |
 | A subscription to a store | not here: it lies with the store's reads ([Store](store.md)) |
-| Stateful logic that runs a task | takes the [task](task.md) as an argument, as in [Utils](utils.md) |
+| Stateful logic that runs a task | takes the [task](task.md) as an argument, as in [Lib](lib.md) |
 | A call of [lib](lib.md) | by meaning ([the model](../model.md), law 4): a business request is a task's |
 | A folder inside it | named by its subject (`orders/`); one named by the kind of code — `helpers/`, `functions/` — is a violation |
 

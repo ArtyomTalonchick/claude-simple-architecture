@@ -1,6 +1,6 @@
 schema_version: "1.1"
 name: items-drawer-and-reports
-description: Five units over shared business actions, stores, a type, a shared component and the folders of generic code, under a config that renames every folder of `folders` and the folders of `utils`, `uiKit`, `lib`, `tasks`, `stores` and `types` — with a function file at a unit's root, a store of the root level with one unit as its user, and a shared business action that one unit calls.
+description: Five units over shared business actions, stores, a type, a shared component and the folders of generic code, under a config that renames every folder of `folders` and the folders of `uiKit`, `lib`, `tasks`, `stores` and `types` — with a function file at a unit's root, a store of the root level with one unit as its user, and a shared business action that one unit calls.
 execution:
   timeout_seconds: 900
   allowed_tools: [Read, Glob, Grep]

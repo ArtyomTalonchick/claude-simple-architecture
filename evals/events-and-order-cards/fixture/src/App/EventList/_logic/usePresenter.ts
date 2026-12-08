@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { formatDate } from '../../../utils/dates/formatDate';
+import { formatDate } from '../../../lib/dates';
 
 const EVENTS = [
   { id: '1', name: 'Meetup', date: '2030-01-15' },

@@ -4,7 +4,8 @@
 what they show by themselves, such as toasts, in the ui-kit folder (default `ui-kit/`) beside the root level. A
 value from outside reaches a component as a prop.
 
-**Imports.** Utils — the row of the ui-kit in [the model](../model.md): no lib, no type of the app, no level.
+**Imports.** Lib modules that reach nothing outside — the row of the ui-kit in [the model](../model.md): no type of
+the app, no level.
 
 **Cases.**
 
@@ -16,7 +17,7 @@ value from outside reaches a component as a prop.
 | A placeholder or a part of a component that knows the app — an order card's skeleton, an order row's actions | a violation with it; a generic skeleton block of a given size is fine |
 | Where a component that knows the app goes | to the app, by its users ([the model](../model.md), law 3): with one user, its child unit; with more, the components folder of the lowest level that covers them. When the call is a judgement, say so |
 | A style or a text a component looks up by name | defined in the ui-kit (`theme/`); one defined only outside it is a violation. The app may mount or extend what the ui-kit defines |
-| A value from the world outside: the window size, a stored setting | comes as a prop; an import of lib is a violation |
+| A value from the world outside: the window size, a stored setting | comes as a prop; an import of a lib module that reaches outside is a violation |
 | A folder beside the components | named by its subject: `theme/` (tokens and the styles of the components), `icons/`, `toasts/` |
 | A component | a unit, its View and Presenter checked by their cards; its props type is imported from it, and the ui-kit has no types file |
 | The folder's name | set by `uiKit`, never by `folders.components` |

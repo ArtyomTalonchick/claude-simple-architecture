@@ -1,6 +1,6 @@
 schema_version: "1.1"
 name: note-and-checksum
-description: A function of utils that hashes a text over the runtime's crypto and reaches nothing outside the process, called by a Presenter, which must give no finding.
+description: A lib module of `index` and one function that hashes a text over the runtime's crypto and reaches nothing outside the process, called by a Presenter, which must give no finding.
 execution:
   timeout_seconds: 900
   allowed_tools: [Read, Glob, Grep]
