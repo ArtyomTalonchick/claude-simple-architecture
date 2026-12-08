@@ -1,5 +1,8 @@
 # Evals of the reviewer
 
+> **Not run.** Since 2026-12-08 the suite is not run at all, by the owner's decision: a run spends the usage
+> limits. This page describes the suite as it stands; no release, check or task runs it.
+
 The tests of `node --test` check the form of the rules. The evals check what the `architecture-reviewer` agent
 reports: each case gives it a small project and grades its report. A case is a full agent run, so the suite is
 not a part of `node --test` and is run by hand, with `claude plugin eval`.

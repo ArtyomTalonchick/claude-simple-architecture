@@ -41,14 +41,9 @@ heading is skipped. Content may be in any language.
 - Before the version bump, read the rules added or changed since the last release (`git diff vA.B.C -- skills/`
   for the last tag) and remove what repeats another rule or no longer applies — see "Keeping rules short" in
   `docs/rule-format.md`.
-- After a large change to the rules or to the reviewer, and before every release, run the eval suite and compare
-  the result with the kept baseline: `node evals/compare.mjs evals/baseline.json <new>.json` — see "Run the
-  suite" and "Compare two runs" in `docs/evals.md`. The suite runs once, with `--keep-temp`; each case that failed
-  its run is run twice more, and `--keep` joins the runs before the comparison. What stops the release is a case
-  below the baseline by more than the noise after its extra runs — `REGRESSION` by the count of runs passed; a
-  case `below` within the noise is named, not a stop. A regression is fixed or goes back to the owner before the
-  version bump. The raw results, with the reports of every failing run, are kept outside the repository until
-  the release is done. Three runs of every case only when the owner asks.
+- Never run the eval suite (`claude plugin eval`, anything in `evals/`): not before a release, not after a
+  change to the rules or to the reviewer. A run spends the owner's usage limits. A release goes out without a
+  suite run; the checks of the config stay the gate. Do not file or plan tasks that ask for a suite run.
 - Set `version` in `.claude-plugin/plugin.json` to X.Y.Z of the milestone; the file goes into the release commit.
 - In `CHANGELOG.md`, add `## [X.Y.Z] — YYYY-MM-DD` right under `## [Unreleased]` and move its entries there;
   `[Unreleased]` stays empty. The file goes into the release commit.
