@@ -11,7 +11,7 @@ no level.
 | Case | Answer |
 |---|---|
 | `index` | re-exports what the module gives, its types among them, each type exported by the file it belongs to: a module has no types file |
-| The parts beside `index` | `core/` and `adapters/`, neither required, no empty folder. A module that reaches nothing outside may instead hold files of one kind — plain functions, or stateful logic; any other file beside `index` is a violation |
+| The parts beside `index` | `core/` and `adapters/`, neither required, no empty folder. A module that reaches nothing outside may instead hold files of one kind, any kind — plain functions, stateful logic, error classes; a second kind beside `index` is a violation |
 | `core/` | general abilities under an interface of the module's own: nothing of the UI framework, nothing of the app's needs — it could move to another project as it is, a subscription to the platform too. It returns the raw answer |
 | A core with no name, type or value of its module's subject, that does not reach that subject either — polling while the page is visible, in a module of feature flags | a **warning**: a lib module of its own, the subject's module adapters over it |
 | `adapters/` | code fitted to a need the app has, even before its first caller: stateful logic (loading, the error, a subscription), a function that joins core steps, a conversion of the raw answer to the app's shape — never a conversion no one asked for or a second shape of the same answer |

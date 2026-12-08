@@ -5,6 +5,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- **A lib module of one kind may hold any kind, error classes among them.** The card Lib let a module that
+  reaches nothing outside hold, beside `index`, plain functions or stateful logic, and any other file was a
+  violation — so the plugin's own `lib/errors/`, with the `NotFoundError` a server's handler answers with, broke
+  it. Now those kinds are examples: plain functions, stateful logic, error classes or any other kind, still one
+  kind per module; a module of two kinds has `core/` and `adapters/`, as before. `tickets-server` grades that its
+  module of error classes gets no finding (Q91).
+
 ## [0.5.0] — 2026-12-08
 
 ### Changed

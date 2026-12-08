@@ -1655,7 +1655,10 @@ nothing outside; so do the stores, which did not import lib before, and every ot
 at lib. A `utils` key of the config, at the top level or in an app, is a config error that names `lib`. The shared
 package counts as the types or lib of the app that imports it. Written into `references/model.md`, the cards Lib,
 The ui-kit and The app's logic folder, `references/config.md`, the addition of several apps and the session-start
-hook; the fixtures of the evals moved their `utils/` into lib modules.
+hook; the fixtures of the evals moved their `utils/` into lib modules. Later relaxed (#163): the kinds of a
+module that reaches nothing outside are examples — plain functions, stateful logic, error classes such as the
+`NotFoundError` of the addition of an app with no UI — and any other kind is allowed; it is still one kind, and a
+module of two kinds has `core/` and `adapters/`. `tickets-server` holds such a module of error classes, clean.
 
 ## Q92. May small functions stay in the file of the function that uses them?
 
