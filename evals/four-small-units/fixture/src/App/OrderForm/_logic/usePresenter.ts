@@ -1,8 +1,11 @@
 import { useState, type ChangeEvent } from 'react';
-import { orderTotal } from './orderTotal';
+import { orderTotal, roundPrice } from './orderTotal';
+
+const TAX_RATE = 0.2;
 
 export const usePresenter = () => {
   const [quantity, setQuantity] = useState(1);
   const changeQuantity = (event: ChangeEvent<HTMLInputElement>) => setQuantity(Number(event.target.value));
-  return { quantity, total: orderTotal(quantity), changeQuantity };
+  const total = orderTotal(quantity);
+  return { quantity, total, tax: roundPrice(total * TAX_RATE), changeQuantity };
 };

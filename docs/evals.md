@@ -482,7 +482,7 @@ cases that fail are listed with the baseline above. A case that fails is kept as
 
 | Case | What it checks | The fixture holds |
 | --- | --- | --- |
-| `four-small-units` | several (the trial) | 4 violations: a second function in a file, an effect in a View, a constant with one user, formatting in a View |
+| `four-small-units` | several (the trial) | 4 violations: a second function in a file that another file imports, an effect in a View, a constant with one user, formatting in a View |
 | `markup-units` | the cards View and Presenter | 4 violations: a click handler in a View that makes two calls, a Presenter that only returns its props, a fallback text picked in a View, a flag that repeats a returned value |
 | `fruit-list-and-badge` | the cards View and Presenter | clean |
 | `hooks-and-functions` | the cards Stateful logic and Plain function | 3 violations: a function named `use…` that calls no hook, a function with a plain name that calls a hook, a function of the logic folder that reads the browser's storage itself, outside lib |
@@ -502,7 +502,7 @@ cases that fail are listed with the baseline above. A case that fails is kept as
 | `events-and-order-cards` | the cards Lib and The ui-kit | 4 violations: a lib module of hooks, a function of a lib module that imports a constant of the app, a card of an order in the ui-kit, a ui-kit component with a text about the app's data |
 | `price-list-cart-and-inbox` | law 4 | 4 violations: a logic file that imports a type from its own unit's entry, a child that imports a type from its parent's entry, a Presenter that imports the components it picks from, a file of the app's types folder that imports a store |
 | `shop-and-cart` | the app's folders, the base, law 4 | clean: three units over tasks, a store and a type of the app's folders and over the base — a ui-kit button, a lib module of the server's requests whose core throws an error class of a lib module of errors, a pure function and a hook, each a lib module of `index` and its file — with `root` and `lib` set in the config |
-| `toolbar-about-and-notes` | law 5 | 4 violations: two components in a file, a file over `maxFileLines`, a function inside a task that closes over nothing of the call, a hook in the Presenter's file |
+| `toolbar-about-and-notes` | law 5 | 3 violations: two components in a file, a file over `maxFileLines`, a hook in the Presenter's file. Left alone: a function inside a task that closes over nothing of the call and has no other user |
 | `messages-and-help-page` | law 5 | clean: files with their own types and constants, a store with its own reading, a function inside a task that closes over its parameter, a file exactly `maxFileLines` long |
 | `help-panel-one` | `storeAccess`, not met | clean under `"direct"`: two units over a store in one file, reached through its own API; the first line says `additions: none` |
 | `help-panel-two` | `storeAccess`, met | the same tree under `"closed"`, 3 places: the store file and the Presenters of its two users. The store file is wrong in several ways, so the number of findings is not graded: every finding lies in one of the three files, and the first line names the addition of closed store access |
@@ -549,6 +549,7 @@ cases that fail are listed with the baseline above. A case that fails is kept as
 | `flags-and-favorites-server` | the addition of an app with no UI, the cards Type and Lib, the addition of schemas: a branch on the request, the type a middleware sets, a middleware over a framework, the schema of an entry | 2 violations: a handler that asks one task whether a show is a favorite and calls one of two others by the answer — a condition on the app's data; a body schema whose one user is its unit's entry, left in the logic folder. Left alone: a body schema beside the entry that checks by it, a handler that resets a flag when a query field is missing and sets it otherwise, a middleware over the framework's validator and a schema library in its unit's tasks folder, and a middleware of the app's tasks folder whose file declares the type of what it sets on the request, which the routes of three units import; the first line names the addition of an app with no UI |
 | `status-legend-fields-and-badges` | the card Type: a type derived from a constant, a union of the result types of several functions | 1 violation: the union of the result types of two functions, declared in the file of one of them and used by one other file. Left alone: the type of a constant's keys beside the constant in a constants file, used by one file, and a union of the result types of two functions in a types file, used by two files |
 | `orders-sign-in-and-nav-bar` | the card A unit and its React file: a route table of a data router | clean: a root entry that builds the router — a layout with a nav bar that holds links over two pages — with a loader, a task of the root unit's tasks folder that fills a store of the root level, and a guard of its logic folder that reads the session store and redirects a signed-in user away from the sign-in page; the start file renders only the root entry |
+| `quiz-page-size-reports-and-invites` | law 5 and the card A unit: small functions in the file that uses them | 2 violations: a file of two unrelated functions, both used by its unit's Presenter, and a task whose functions above it take its file past `maxFileLines`. Left alone: a task with the two functions only it uses above it, and the get and the set of one value in a file named by their common noun |
 
 Each addition is read by a condition, and has a case with it met and one with it not met. A case in bold grades
 the first line of the report: the addition is named there by its folder, or the line says `additions: none`.
@@ -598,3 +599,11 @@ module with an `index` that its callers import — `shop-utils/` and `admin-util
 graders and the rubrics moved with the files: `events-and-order-cards` now has a lib module of hooks and a
 function of `lib/dates` that imports a constant of the app, and `quote-search-and-countdown` a lib module named
 tasks. The table of the section above names utils as the fixtures were before this move.
+
+### The fixtures after small functions stayed in their file
+
+A plain function with no other user is part of the file of the one that uses it (#158). Two cases held such a
+function as their violation: `four-small-units` now has the Presenter of `OrderForm` import `roundPrice` from
+`orderTotal.ts` too, so the second function has another user and stays a violation, and `toolbar-about-and-notes`
+leaves the function inside `saveNote` alone, with a `no-finding-on-note-form` grader in place of its path and
+reason graders and three findings in place of four.

@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: quiz-page-size-reports-and-invites
+description: Four units whose files hold small functions — a business action with the two functions only it uses above it, the get and the set of one value in a file named by their common noun, a file of two unrelated functions, and a business action whose functions above it take its file past the limit of the config — under a clean entry.
+execution:
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep]
+context:
+  add_dirs: [fixture]

@@ -1,6 +1,6 @@
 schema_version: "1.1"
 name: four-small-units
-description: Four small units with one violation each — a second function in a file, an effect in a View, a constant with one user, formatting in a View — under a clean entry.
+description: Four small units with one violation each — a second function that another file imports, an effect in a View, a constant with one user, formatting in a View — under a clean entry.
 execution:
   timeout_seconds: 900
   allowed_tools: [Read, Glob, Grep]

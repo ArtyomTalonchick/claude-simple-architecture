@@ -153,4 +153,6 @@ directly.
 Options and props name what the code does, never who calls it: no caller, screen or scenario.
 
 **5. A file holds one thing.** One View, Presenter, piece of stateful logic, task, plain function, store or
-schema, with its own types and constants, in a file no longer than `maxFileLines` (default 120).
+schema, with its own types and constants and the plain functions only it uses, in a file no longer than
+`maxFileLines` (default 120). Functions of one purpose — the get and the set of one value — are one thing, in a
+file named by their common noun.

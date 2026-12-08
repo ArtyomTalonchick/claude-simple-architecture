@@ -23,6 +23,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   rubrics (Q91). Budgets: the card Lib 810 → 1,035 and the card The ui-kit 525 → 535, from the 450 of the removed
   card Utils; the model 1,259 → 1,265, from the group of places, 2,935 → 2,929 — the model's new rows do not fit
   its old budget.
+- **Small functions may stay in the file that uses them.** Law 5 made every second function in a file a
+  violation, so a task's `buildRequestParams` and `normalizeAnswer` became files of three lines whose only reader
+  was the file next to them. Now law 5 says a file holds its thing with the plain functions only it uses, and
+  that functions of one purpose — the get and the set of one value — are one thing, in a file named by their
+  common noun. The card of a unit says such a function is part of its thing above it or inside it; still a second
+  thing are a function another file imports that is not what the file is named for, a file of unrelated functions
+  (`helpers`), a function with its own state and lifecycle, and a second View, Presenter, piece of stateful logic,
+  task, store or schema; a file past `maxFileLines` moves its functions out, and its thing becomes an entry folder
+  with its parts. New eval case `quiz-page-size-reports-and-invites`; `four-small-units` now has its second
+  function imported by another file, and `toolbar-about-and-notes` leaves the function inside a task alone (Q92).
+  Budgets: the model 1,265 → 1,295 and the card of a unit 755 → 830, from the group of places, 2,929 → 2,899 —
+  the new rows do not fit the old budgets.
 
 ## [0.4.2] — 2026-12-07
 

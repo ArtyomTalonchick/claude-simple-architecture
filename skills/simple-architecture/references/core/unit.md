@@ -23,8 +23,10 @@ file and child units, each optional.
 | The start file (`main`) | lies beside the root level's folder. It imports the root entry, the child units of the root level it wraps the entry in, the tasks it calls on start — of the root unit's tasks folder, or of the app's that set up a [lib](lib.md) module — the base, types |
 | A test | lies beside its code or in a tests folder there: no part of the shape, its imports and length not checked |
 | The test infrastructure — the runner's setup, shared fixtures | one folder beside the start file, checked only by its place; app code importing it is a violation |
-| A second thing in a file, exported or not | a violation. A function with its own state and lifecycle — a timer, a listener — is a second thing even declared inside another, with no other user, closing over its call or as an option's value: it can take what it needs as arguments. Not a second thing: a store's own reads, and a function with no state of its own and no other user that closes over its call or is an option's value — a default, an option of a call it makes — inline or named |
-| A file over `maxFileLines` | a violation by the whole file; a file written by a tool is not checked |
+| A second thing in a file, exported or not | a violation: a second View, Presenter, piece of stateful logic, task, store or schema; a function another file imports that is not what the file is named for; a file of unrelated functions (`helpers`); a function with its own state and lifecycle — a timer, a listener — even declared inside another or as an option's value: it can take what it needs as arguments |
+| A plain function with no other user — a task's `buildRequestParams` and `normalizeAnswer` — above or inside the one that uses it, an option's value among them | part of that thing, inline or named; so are a store's own reads |
+| Functions of one purpose — `getToken` and `setToken` | one thing, in a file named by their common noun (`token`) |
+| A file over `maxFileLines` | a violation by the whole file: its functions move out, and the thing becomes an entry folder with its parts; a file written by a tool is not checked |
 | A relative path or an alias | judged the same |
 
 **Good.**
@@ -45,8 +47,9 @@ src/
         orderSearch/      an entry folder
           orderSearch
           toSearchView    a part: only orderSearch uses it
+        pageSize          getPageSize and setPageSize
         _tasks/
-          exportOrders
+          exportOrders    toFileName above it: only it uses it
           toCsvRow        only exportOrders uses it — flat is fine
       _stores/
         filtersStore
@@ -72,5 +75,7 @@ src/
         filters/
           filters         only its entry — a file
         formatTotal       imported by OrderTable's presenter — a parent's logic folder
+        helpers           unrelated functions
+        sortOrders        also exports byDate, which orderSearch imports
       _components/        empty
 ```

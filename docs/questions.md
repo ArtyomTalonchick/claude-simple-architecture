@@ -1656,3 +1656,30 @@ at lib. A `utils` key of the config, at the top level or in an app, is a config 
 package counts as the types or lib of the app that imports it. Written into `references/model.md`, the cards Lib,
 The ui-kit and The app's logic folder, `references/config.md`, the addition of several apps and the session-start
 hook; the fixtures of the evals moved their `utils/` into lib modules.
+
+## Q92. May small functions stay in the file of the function that uses them?
+
+**Question.** Law 5 made every second function in a file a violation, with two exceptions — a store's own reads
+and a function with no state of its own that closes over its call or is an option's value. A task's
+`buildRequestParams` and `normalizeAnswer` each became a file of three lines whose only reader is the file next to
+it. Where does a small function with one user lie, and when are several functions one thing?
+
+**Context.** #158. Decided by the owner. It reworks Q59 and Q84: what they allowed only inside a body or as an
+option's value is now allowed for any plain function with no other user. Q83 stays.
+
+**Status.** answered
+
+**Answer.** A plain function with no other user is part of the thing that uses it, above it or inside it, while
+the file stays within `maxFileLines`; a file past the limit moves its functions out, and the thing becomes an
+entry folder with its parts beside it — flat in a tasks folder. Functions of one purpose — the get and the set of
+one value — are one thing, in a file named by their common noun. Still a second thing: a function another file
+imports that is not what the file is named for, a file of unrelated functions (`helpers`), a function with its
+own state and lifecycle, and a second View, Presenter, piece of stateful logic, task, store or schema — a second
+component is a child unit, a second hook a piece of stateful logic of its own. It holds for every kind of file,
+unless another part of the rules says otherwise: a View still computes nothing, a constants file holds no
+function. The rule allows; it does not require: a part that lies beside its entry stays right. Written into law 5
+of `references/model.md` and the card of a unit — the row "A second thing in a file", two rows for a plain
+function with no other user and for functions of one purpose, the row of a file over `maxFileLines`, and the Good
+and Bad examples. The reviewer agent states no such rule and is unchanged. `quiz-page-size-reports-and-invites`
+holds such a task and such a pair, a file of unrelated functions and a task whose functions take it past the
+limit; `four-small-units` and `toolbar-about-and-notes` changed with it.
