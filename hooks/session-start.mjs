@@ -14,6 +14,7 @@ const DEFAULT_FOLDERS = {
   tasks: '_tasks',
   logic: '_logic',
   stores: '_stores',
+  utils: 'utils',
 };
 
 // The places of an app outside its levels: the config key, the default folder name and the name in the output.
@@ -385,7 +386,7 @@ function main() {
     lines.push(`Shared package: ${config.shared}/ - types and the runtime code two or more apps use; every app may import it, and it imports no app.`);
   }
   lines.push(
-    `On every level: the own unit's non-UI code in ${f.logic}/ next to its entry - only the unit itself imports from it - and the tasks only it calls in ${f.logic}/${f.tasks}/; its stores in ${f.stores}/, never in ${f.logic}/; its types and constants files at the level root; shared child units in ${f.components}/.`,
+    `On every level: the own unit's non-UI code in ${f.logic}/ next to its entry - only the unit itself imports from it - and the tasks only it calls in ${f.logic}/${f.tasks}/; its plain functions flat in ${f.logic}/ or all in ${f.logic}/${f.utils}/, one layout per unit; its stores in ${f.stores}/, never in ${f.logic}/; its types and constants files at the level root; shared child units in ${f.components}/.`,
     "Tasks that two or more units call, and the stores those tasks reach, live in the app's tasks folder and stores folder; the types the places and the units share, in its types folder.",
     'The ui-kit knows nothing of the app - by import, by key or by meaning; lib holds modules by subject, each imported through its index, and only the core of a module reaches outside the process. What each place imports is the table of places of the model (references/model.md); no place imports a level.',
     `File size limit: ${config.maxFileLines} lines; a longer file is a violation (test files and generated files are not checked).`

@@ -1724,3 +1724,28 @@ keep `index`. Written into law 2 of `references/model.md` and the card of a unit
 the Good and Bad examples. The reviewer agent and the session-start hook state no entry's name and are unchanged.
 `book-list-tags-cart-and-footer` holds an entry folder with each name, one with both, and a unit whose entry is
 named `index`.
+
+## Q95. May a unit keep its plain functions in a folder of their own?
+
+**Question.** A unit with many small plain functions has them flat in its logic folder, mixed with the Presenter
+and stateful logic. May they lie in a folder of their own inside the logic folder, and what may that folder hold?
+
+**Context.** #159. Decided by the owner. After Q91 there is no `utils` place, so a `utils/` folder inside a
+logic folder is not confused with it.
+
+**Status.** answered
+
+**Answer.** A plain functions folder inside the logic folder is allowed and optional, by default `utils/`, set by
+`folders.utils`. It holds the unit's plain functions only, each a file or an entry folder; no stateful logic, task
+or store. One unit uses one layout — all its plain functions flat or all in the folder — and different units may
+choose differently; flat stays valid, and the reviewer asks no project to switch. The folder is never shared: a
+function another unit needs moves by law 3. The plain functions only the unit's tasks use stay in the tasks folder.
+Any other folder named by the kind of code inside a logic folder (`hooks/`, `helpers/`) is a violation. The key is
+`folders.utils`, named as its default as the other keys of `folders` are; the top-level and per-app `utils` key
+stays a config error that names `lib`, and `config.md` says the two are different keys. Written into the place and
+the row of the logic folder of the card of a unit, with a Bad example, and into the Good example of the card Plain
+function; `SKILL.md`, `config.md` and the README name the key. The session-start hook accepts the key and names the
+folder. The reviewer agent needs no change: what a text calls allowed is not a finding. The row on folder names
+of the card The app's logic folder repeated the model and is removed. `price-list-and-tag-filter` holds both
+layouts, clean; `search-box-reviews-and-cart-badge` holds a unit with both layouts at once, a `hooks/` folder in a
+logic folder and stateful logic in the folder.

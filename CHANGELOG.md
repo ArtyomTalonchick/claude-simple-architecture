@@ -55,6 +55,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   the group of places 2,861 → 2,880, from the cards Plain function 388 → 383, Store 375 → 374 and View 350 → 346,
   with the group of kinds 2,832 → 2,822, and from the addition of several apps 375 → 368, with the group of
   additions 3,295 → 3,283 — the new words do not fit the old budgets.
+- **A unit's plain functions may lie in a folder of their own.** A unit with many small plain functions had them
+  flat in its logic folder, mixed with the Presenter and stateful logic. Now the card of a unit allows a plain
+  functions folder inside the logic folder, by default `utils/`, set by the new key `folders.utils`: it holds the
+  unit's plain functions only — each a file or an entry folder — and no stateful logic, task or store. It is
+  optional and chosen per unit: all of a unit's plain functions lie flat or all in the folder; flat stays valid,
+  and the reviewer asks no project to switch. The folder is never shared: a function another unit needs still
+  moves by law 3. Any other folder named by the kind of code in a logic folder (`hooks/`, `helpers/`) is a
+  violation. The top-level and per-app `utils` key is still a config error that names `lib`; `folders.utils` is
+  another key, and the session-start hook accepts it and names the folder. The card Plain function shows the
+  folder in its Good example. New eval cases `price-list-and-tag-filter` and `search-box-reviews-and-cart-badge`
+  (Q95). Budgets: the card of a unit 849 → 883, from the cards The app's logic folder 395 → 363 — its row on
+  folder names repeated the model's — and The ui-kit 535 → 533, within the group of places; the cards A unit and
+  Plain function and `config.md` were shortened to fit.
 
 ## [0.4.2] — 2026-12-07
 

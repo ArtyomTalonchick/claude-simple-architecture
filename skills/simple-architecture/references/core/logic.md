@@ -17,7 +17,6 @@ holds no task and no store.
 | A subscription to a store | not here: it lies with the store's reads ([Store](store.md)) |
 | Stateful logic that runs a task | takes the [task](task.md) as an argument, as in [Lib](lib.md) |
 | A call of [lib](lib.md) | by meaning ([the model](../model.md), law 4): a business request is a task's |
-| A folder inside it | named by its subject (`orders/`); one named by the kind of code — `helpers/`, `functions/` — is a violation |
 
 **Good.**
 

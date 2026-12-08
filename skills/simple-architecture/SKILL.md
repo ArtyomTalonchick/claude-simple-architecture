@@ -70,7 +70,8 @@ Every key is optional. The defaults:
     "components": "_components",
     "tasks": "_tasks",
     "logic": "_logic",
-    "stores": "_stores"
+    "stores": "_stores",
+    "utils": "utils"
   },
   "maxFileLines": 120,
   "storeAccess": "direct"
@@ -84,8 +85,8 @@ Every key is optional. The defaults:
   outside its levels, each a folder relative to the project root, in the folder that holds `root`; by default
   named as its key, `ui-kit` for `uiKit`.
 - **`folders`** — the names of a level's parts ([a unit](references/core/unit.md)): its logic folder, the
-  tasks folder inside that, its stores folder and its components folder. Not the places `logic`, `tasks` and
-  `stores`.
+  tasks and plain functions folders inside that, its stores folder and its components folder. Not the places
+  `logic`, `tasks` and `stores`.
 - **`maxFileLines`** — the lines above which a file is a violation.
 - **`storeAccess`** — how the stores of the stores folders are reached: `"direct"`, through the store's own API;
   `"closed"`, through named reads and writes

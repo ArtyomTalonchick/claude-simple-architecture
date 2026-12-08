@@ -63,7 +63,7 @@ test('empty config: every default', () => {
   assert.ok(out.includes(placesLine('src')), 'names the six places beside the root level');
   assert.match(
     out,
-    /On every level: the own unit's non-UI code in _logic\/ next to its entry - only the unit itself imports from it - and the tasks only it calls in _logic\/_tasks\/; its stores in _stores\/, never in _logic\/; its types and constants files at the level root; shared child units in _components\/\./
+    /On every level: the own unit's non-UI code in _logic\/ next to its entry - only the unit itself imports from it - and the tasks only it calls in _logic\/_tasks\/; its plain functions flat in _logic\/ or all in _logic\/utils\/, one layout per unit; its stores in _stores\/, never in _logic\/; its types and constants files at the level root; shared child units in _components\/\./
   );
   assert.match(out, /Tasks that two or more units call, and the stores those tasks reach, live in the app's tasks folder and stores folder; the types the places and the units share, in its types folder\./);
   assert.match(out, /The ui-kit knows nothing of the app - by import, by key or by meaning; lib holds modules by subject, each imported through its index, and only the core of a module reaches outside the process\. What each place imports is the table of places of the model \(references\/model\.md\); no place imports a level\./);
@@ -83,7 +83,7 @@ test('full config: its values are used', () => {
       logic: 'app/domain',
       stores: 'app/data',
       tasks: 'app/actions',
-      folders: { components: 'parts', tasks: 'actions', logic: 'own', stores: 'state' },
+      folders: { components: 'parts', tasks: 'actions', logic: 'own', stores: 'state', utils: 'pure' },
       maxFileLines: 200,
     })
   );
@@ -103,7 +103,7 @@ test('full config: its values are used', () => {
   );
   assert.match(
     out,
-    /On every level: the own unit's non-UI code in own\/ next to its entry - only the unit itself imports from it - and the tasks only it calls in own\/actions\/; its stores in state\/, never in own\/; its types and constants files at the level root; shared child units in parts\/\./
+    /On every level: the own unit's non-UI code in own\/ next to its entry - only the unit itself imports from it - and the tasks only it calls in own\/actions\/; its plain functions flat in own\/ or all in own\/pure\/, one layout per unit; its stores in state\/, never in own\/; its types and constants files at the level root; shared child units in parts\/\./
   );
   assert.match(out, /File size limit: 200 lines; a longer file is a violation \(/);
   assert.doesNotMatch(out, /problems|Unknown|Config error/);
@@ -163,6 +163,21 @@ test('folders.stores: a custom name is used, and a value of the wrong type falls
   const wrong = runHook(JSON.stringify({ folders: { stores: 3 } }));
   assert.match(wrong, /its stores in _stores\/, never in _logic\//);
   assert.ok(wrong.includes('"folders.stores" is not a folder name'), 'names folders.stores');
+});
+
+test('folders.utils: a unit\'s plain functions folder - a custom name is used, a wrong type falls back to utils, and the removed top-level utils is not touched', () => {
+  const custom = runHook(JSON.stringify({ folders: { utils: 'fns' } }));
+  assert.match(custom, /its plain functions flat in _logic\/ or all in _logic\/fns\/, one layout per unit;/);
+  assert.doesNotMatch(custom, /problems|Config error|removed key/);
+
+  const wrong = runHook(JSON.stringify({ folders: { utils: [] } }));
+  assert.match(wrong, /or all in _logic\/utils\/, one layout per unit;/);
+  assert.ok(wrong.includes('"folders.utils" is not a folder name'), 'names folders.utils');
+
+  const both = runHook(JSON.stringify({ utils: 'src/pure', folders: { utils: 'fns' } }));
+  assert.ok(both.includes('Config error: "utils" is a removed key'), 'the top-level key is still an error');
+  assert.doesNotMatch(both, /"folders\.utils"/);
+  assert.match(both, /or all in _logic\/fns\/, one layout per unit;/);
 });
 
 test('folders.lib and folders.uiKit: a config error that names the new keys, not a default and not an unknown key', () => {
