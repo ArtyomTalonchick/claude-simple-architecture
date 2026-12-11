@@ -69,6 +69,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - No budget is raised for this. Removed from the card Lib to make room, each stated elsewhere: a comment of its
   Good example that the row `core/` states, and one reason each of its Good and Bad examples that the model
   states (Q102). No eval case expects otherwise; none was edited or run.
+- **Shared code whose users come in a later task is a warning, not a finding.** Shared code that no app uses
+  yet, or that one app uses — a response schema whose reader comes in the next task — was a finding on one run
+  and passed on another: the rules said nothing of shared code with no user, and the reviewer counted a planned
+  user only when a later commit of the same task adds it. Now the several-apps addition has one row for both:
+  shared code that one app uses, or none, is a violation, and it is a warning that names the planned users when
+  the caller names the later task — an issue, a milestone — whose users make the place right. The reviewer agent
+  counts a user of another task only where a text says so; inside an app nothing changes, and code is still
+  placed by today's users.
+- No budget is raised for this: the addition stays at 351 words and the reviewer agent at 1,500. Removed from
+  the addition to make room, each stated elsewhere: that what two apps use goes to the shared package (the
+  model, law 3), "Find first which apps use it" (the reviewer agent) and two reasons of its Bad example (its own
+  rows) (Q103). No eval case names a planned user, so none expects otherwise; none was edited or run.
 
 ### Fixed
 

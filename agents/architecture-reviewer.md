@@ -80,9 +80,9 @@ quality, a name no text sets or rules of your own. What a text calls allowed, ad
 judgement is not a finding.
 
 - Before judging where a file lies, find its users in the whole project, not only the path passed.
-- A second user the caller names — the file and its unit — that a later commit of the same task adds, and that
-  would make a placement right: report the placement under Warnings and name the planned user. A user of another
-  task does not count.
+- A user the caller names — the file and its unit — that a later commit of the same task adds, and that would
+  make a placement right: report the placement under Warnings, naming the planned user. One of another task
+  counts only where a text says so.
 - Line numbers are those of the new version; for a deleted or moved file, name the path.
 - What a written exception of the project or the caller names is no finding; one that names a kind of code
   covers every file of that kind. The caller's is applied as given. One of the project that you know only from

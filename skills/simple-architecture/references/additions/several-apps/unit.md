@@ -10,11 +10,11 @@
 | Case | Answer |
 |---|---|
 | A level | belongs to one app: no level spans two apps, and the shared package is not a level |
-| An import from another app — its levels, its places, anything under its root | a violation: what two apps use goes to the shared package |
+| An import from another app — its levels, its places, anything under its root | a violation |
 | What the shared package holds | types, plain functions on them, constants, schemas, and code that would lie in lib. A store, a task, stateful logic or a component there is a violation |
 | An import of an app in the shared package | a violation |
-| A file of the shared package | checked as its kind, and as the types or lib of the app that imports it ([the model](../../model.md)); an import of it is judged the same way. Find first which apps use it |
-| Shared code only one app uses, with no type another app needs — a path schema only the server checks | a violation: it goes to that app |
+| A file of the shared package | checked as its kind, and as the types or lib of the app that imports it ([the model](../../model.md)); an import of it is judged the same way |
+| Shared code one app uses, or none, with no type another app needs — a path schema only the server checks | a violation: what one app uses goes to that app. A **warning** naming the planned users, when the caller names the later task — an issue, a milestone — whose users make the place right: a response schema whose reader comes next |
 | An app that uses only the type inferred from a shared schema | a user of the schema: the schema stays shared |
 
 **Good.**
@@ -43,7 +43,7 @@ client/src/
       _logic/
         presenter       imports server/src/tasks/createOrder — another app
 shared/src/
-  order                 imports client/src/App/OrderList — the shared package importing an app
+  order                 imports client/src/App/OrderList
   sessionStore          a store in the shared package
-  orderPathSchema       only server checks by it, with no type client needs — it goes to server
+  orderPathSchema       only server checks by it — it goes to server
 ```

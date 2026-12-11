@@ -917,6 +917,7 @@ differently across runs: no finding on most, and on one a finding with a hand-wr
 file, so an app that uses only that type counts as a user of the schema, and the schema stays in the shared
 package. A hand-written copy of the type in the second app is two records of one shape, which drift apart. Code
 only one app uses, with no type another app needs — a path schema only the server checks — still goes to that app.
+Later changed (#165): a warning when the caller names the later task whose users make the place right (Q103).
 Written into "Imports", in the shared package's allowed targets, its violation and both examples, and into the
 architecture-reviewer agent as a case that is no finding on every run. Word budget of `core/imports.md` raised
 1700→1750: the file was at its budget.
@@ -1990,3 +1991,36 @@ room, each stated elsewhere: in its Good example, "returns the raw answer" after
 and "no business meaning" after the Presenter (the model, law 4); in its Bad example, "past index" (the model:
 callers import a module's `index`). No eval case holds a lib module whose `index` re-exports everything of a
 file, and advice changes no expected finding, so none was edited, and none was run.
+
+## Q103. Is shared code whose users come in a later task a finding, and what holds for shared code no app uses yet?
+
+**Question.** Two reviews of a shared package read the same rules two ways. A registry of schemas with no app
+user yet — its users were the next two tasks of the same milestone — had no finding on one run and a finding by
+law 3 on another, called "a judgement: no rule text covers zero users directly". A response schema that the
+server checked by, and that the client was to read in a later task, was a finding until the caller told the
+reviewer of the owner's decision. The several-apps addition named only shared code one app uses, and the
+reviewer agent counted a planned user only when a later commit of the same task adds it: "A user of another
+task does not count".
+
+**Context.** #165, from a project that follows the plugin, on the rules of 0.5.1. Close to #176, point 2 — a
+planned user inside one app — which is left to that task, and to #145, point 3.
+
+**Status.** answered
+
+**Answer.** A warning, when the caller names the task. A contract two apps share is known from both sides when
+it is written, and its second side often comes in the next task, so moving it into one app and back is work for
+nothing; yet a plan the reviewer cannot read is no user, so the caller names the later task — an issue, a
+milestone — and the warning names the planned users, for the owner to decide. Shared code that no app uses is
+treated as shared code one app uses: without a named task it is a violation, since nothing shows that two apps
+need it; with one, it is the same warning, when the planned users make the place right — users in two apps, or
+one whose type the other needs. The warning does not depend on the kind of code: a response schema with one
+user today is the example of the row. Written into the several-apps addition, the row "Shared code one app uses,
+or none", as a **warning**, which the reviewer agent puts under Warnings; its sentence on a planned user now
+says that a user of another task counts only where a text says so, so inside an app code is still placed by
+today's users and a later commit of the same task is still the only planned user. No budget is raised: the
+addition stays at 351 words and the reviewer agent at 1,500. Removed from the addition to make room, each stated
+elsewhere: "what two apps use goes to the shared package" (the model, law 3), "Find first which apps use it"
+(the reviewer agent: "find its users in the whole project"), and in its Bad example "the shared package
+importing an app" (the row on an import of an app) and "with no type client needs" (the row itself). No eval
+case names a planned user to the reviewer — `polls-client-and-server` still expects its finding on a shared
+function only the client uses — so none was edited, and none was run.
