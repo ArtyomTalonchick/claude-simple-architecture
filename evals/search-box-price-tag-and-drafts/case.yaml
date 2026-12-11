@@ -1,6 +1,6 @@
 schema_version: "1.1"
 name: search-box-price-tag-and-drafts
-description: Three units with one misplaced file each — a helper lying beside the one hook that uses it, a logic file at a unit's root, a store among the logic files — under a clean entry.
+description: Three units — two with one misplaced file each, a logic file at a unit's root and a store among the logic files, and one whose helper lies flat beside the one hook that uses it, which must give no finding — under a clean entry.
 execution:
   timeout_seconds: 900
   allowed_tools: [Read, Glob, Grep]

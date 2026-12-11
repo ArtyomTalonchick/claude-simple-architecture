@@ -15,7 +15,7 @@ part of the View.
 | The tasks folder | the tasks only this unit calls, with the plain functions only they use; a function the Presenter or stateful logic also uses lies outside it |
 | A store, a types file or a constants file in the logic folder | a violation: a store lies in the stores folder, even with one user; the two files, at the unit's root |
 | Anything else at a unit's root — a logic file, a folder named by the kind of code (`helpers/`), a folder named as a place (`lib/`) — or an empty folder of the shape | a violation |
-| An entry folder | its entry — named as the folder or `index`, never both — the parts, their own entry folders and tests — no other folder. Required at any size, but in a tasks folder, where parts may lie flat; the Presenter has none |
+| An entry folder | an option anywhere: a file's parts may lie flat beside it instead. It holds its entry ([the model](../model.md), law 2), the parts, their own entry folders and tests — no other folder; the Presenter has none |
 | An entry folder with only its entry | a violation: it is a file |
 | A part with a user outside its entry's folder | a violation: it moves to the nearest folder that covers its users |
 | A part of stateful logic or of a plain function that is a step of a business action | a [task](task.md), in the tasks folder: a task is a part only of a task |
@@ -26,7 +26,7 @@ part of the View.
 | The test infrastructure — the runner's setup, shared fixtures | one folder beside the start file, checked only by its place; app code importing it is a violation |
 | A part with one user, not exported, whatever its kind — a plain function, a named schema, a step of a task, a timer, a listener — above or inside its user, an option's value among them | may lie in its user's file while the file stays small and readable; past that, it moves out beside its user. A store's own reads are part of the store |
 | A second thing in a file | a violation: a second View, Presenter or store; a second exported piece of stateful logic, task or schema; a function another file imports that is not what the file is named for; a file of unrelated functions (`helpers`) |
-| A file over `maxFileLines` | a violation by the whole file: its parts move out, and the thing becomes an entry folder with its parts; a file written by a tool is not checked |
+| A file over `maxFileLines` | a violation by the whole file: its parts move out; a file written by a tool is not checked |
 | A relative path or an alias | judged the same |
 
 **Good.**
@@ -47,6 +47,8 @@ src/
         orderSearch/      an entry folder
           orderSearch     its entry — or index
           toSearchView    a part: only orderSearch uses it
+        orderSort
+        compareDates      only orderSort uses it — flat beside it
         pageSize          getPageSize and setPageSize
         _tasks/
           exportOrders    toFileName and a retry timer above it: only it uses them
@@ -70,8 +72,6 @@ src/
       _logic/
         constants         it lies at the unit's root
         ordersStore       it belongs in _stores/
-        orderSearch       its part lies beside it — an entry folder
-        toSearchView
         filters/
           filters         only its entry — a file
         statuses/
@@ -81,6 +81,6 @@ src/
         formatTotal       imported by OrderTable's presenter — a parent's logic folder
         helpers           unrelated functions
         functions/        named by the kind of code
-        sortOrders        also exports byDate, which orderSearch imports
+        sortOrders        also exports byDate, which statuses imports
       _components/        empty
 ```

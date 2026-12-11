@@ -22,6 +22,29 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - **The default of `folders.utils` is `_utils`**, as the other parts of a unit have an underscore — in
   `SKILL.md`, the session-start hook and the README. A project that keeps its plain functions in `_logic/utils/`
   and does not set the key sets `"folders": { "utils": "utils" }` or renames the folder.
+- **An entry folder is an option, everywhere.** A file's parts had to lie in an entry folder at any size, but in
+  a tasks folder, so a one-user function lying flat beside its user in a logic folder or a lib module was
+  reported. Now the parts may lie flat beside their user or in an entry folder, in a logic folder, a tasks folder
+  and a lib module alike; an entry folder that exists is checked as before. Its file named as the folder is
+  imported by its path and needs no `index`. Law 2, the card of a unit and the card Lib say so.
+- **Law 5 allows, it does not require.** The get and the set of one value may share a file named by their common
+  noun, and files split by role — a holder, its reads, its writes — are as valid: the reviewer no longer asks to
+  merge them.
+- **The card Lib: the state, the adapters and the configuration of a module.** A holder of a module's state with
+  several user files may be a folder as a closed store is — the holder, `reads`, `writes`, `index` — and one with
+  a single user file lies beside it; the closed-store addition says it does not cover a lib module's state. The
+  `adapters/` folder holds concrete things fitted to the app, a component — a View and a Presenter — with no
+  store and no task among them, never a wrapper no one asked for. What a core does not know comes through its
+  configuration or as an argument; the app hands in only its own functions, never one of the module's, and a
+  decision of the app is a parameter or a prop, never a constant of lib.
+- **Three cases have one answer.** A name no text sets is not judged — the reviewer agent says so; a one-user
+  function beside its user is right; a schema with one user lies in its user's file or beside it, in lib too.
+- Budgets of this change, inside the total of what is read on every run: `model.md` 1,316 → 1,327 and the card
+  Lib 1,065 → 1,095, for the new rows, from the cards A unit 894 → 866 and The ui-kit 518 → 505, both under their
+  budgets — the group of places is 2,816 → 2,805. Lines that the model or another card states were removed from
+  the cards Lib and A unit to make room (Q100).
+- The eval cases `search-box-price-tag-and-drafts` and `orientation-lock-and-hourly-forecast` expect no finding
+  for a part lying flat beside its user; they were edited, not run.
 
 ### Fixed
 

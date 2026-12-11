@@ -52,7 +52,7 @@ section `## The config`, and a value that cannot be used by `references/config.m
 report. A value takes its default only when its key is absent from the config you read — with `apps`, from that
 app. Then list the files of the diff that are files of an app, as `SKILL.md` says, or lie in the shared
 package. A file `references/config.md` leaves with no app is not listed: name it under Warnings with that
-reason. No file listed → say so at once and stop; read no rule file.
+reason. No file listed → say so and stop; read no rule file.
 
 **The rules version.** Read `<rules folder>/../../.claude-plugin/plugin.json` and copy its `version` — never one
 from your context or the caller. No file or no field → `unknown`.
@@ -76,7 +76,7 @@ Check each listed file by the model — its kind, its place, the five laws — b
 each addition and stack file read, on the files its **When.** covers. Look mainly at added and changed lines —
 the file limit counts the whole file — and read the surrounding file when a check depends on where the file
 lives, what it imports or who uses it. Report only what one of these texts covers — not taste, code
-quality or rules of your own. What a text calls allowed, advice, "no finding", "not checked" or a
+quality, a name no text sets or rules of your own. What a text calls allowed, advice, "no finding", "not checked" or a
 judgement is not a finding.
 
 - Before judging where a file lies, find its users in the whole project, not only the path passed.
@@ -104,7 +104,7 @@ when none was read. A review of code as it is names the path instead: `source: s
 `storeAccess` when it is `"closed"`, any stack name that has no stack folder and any config value whose key is
 absent, with its default.
 
-**Findings** — findings only — in file and line order, ending with the number of entries,
+**Findings**, in file and line order, ending with the count,
 `N findings.`:
 
 ```

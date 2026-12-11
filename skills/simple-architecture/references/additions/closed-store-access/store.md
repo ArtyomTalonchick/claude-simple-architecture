@@ -10,13 +10,14 @@ in one file and of where the type of a store's data is declared ([Type](../../co
 store, where it lies and what it imports stay as they are.
 
 - Covered: every store of a level's stores folder and of the app's stores folder. Not covered, the same in both
-  modes: a store of the ui-kit ([a library's state](../ui-kit-state/ui-kit.md)), and a store over its own database
-  or with several implementations ([an app with no UI](../no-ui/store.md)).
+  modes: a store of the ui-kit ([a library's state](../ui-kit-state/ui-kit.md)), a store over its own database
+  or with several implementations ([an app with no UI](../no-ui/store.md)), and a lib module's state
+  ([Lib](../../core/lib.md)).
 - Shape. A store is a folder in a stores folder, named as its store (`ordersStore/`), with four files:
   - the store file, named as the folder — the store object. Data only: an action or a method in it is a violation;
   - `reads` — everything that reads the store. One read is a getter `(state) => value`, pure and private to the
     file; a read function (`getOrderById(id)`) that applies it to the current state; and, in an app with a UI, a
-    read subscription that subscribes with it, for a Presenter or stateful logic. Both are always written and both
+    read subscription that subscribes with it, for a Presenter or stateful logic. Both are always written and
     use the same getter: one that repeats the reading is a violation;
   - `writes` — everything that changes the store: plain functions (`addOrderInStore(order)`,
     `resetOrdersInStore()`);

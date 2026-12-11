@@ -86,8 +86,8 @@ and nothing else lies at a unit's root.
 
 **2. A folder that is a module has one entry.** From outside the folder, only the entry is imported:
 
-- a unit — the file named as the folder; an entry folder — a logic file or a store with parts only it uses —
-  that file or `index`, never both;
+- a unit — the file named as the folder; an entry folder — an option for a file with parts only it
+  uses — that file, imported by its path with no `index`, or `index`, never both;
 - a closed store — a store as a folder of named reads and writes — and a lib module — `index`.
 
 **3. Code lies at the lowest place that covers its users.** A unit's own code counts as one user, each child unit
@@ -156,5 +156,5 @@ variant, not a caller. Good: a `place`, card or row — a toast on a card, an un
 
 **5. A file holds one thing.** One View, Presenter, piece of stateful logic, task, plain function, store or
 schema, with its own types and constants and the parts only it uses, of any kind — while the file stays small and
-readable, no longer than `maxFileLines` (default 120). Functions of one purpose — the get and the set of one value — are one thing, in a
-file named by their common noun.
+readable, no longer than `maxFileLines` (default 120). Functions of one purpose — the get and the set of one
+value — may share a file named by their common noun; files split by role are as valid.

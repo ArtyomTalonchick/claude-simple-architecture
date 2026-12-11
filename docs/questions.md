@@ -363,7 +363,8 @@ parts would lie flat one level down, and the grouping would be lost again there.
 **Answer.** A part with parts only it uses is an entry folder of its own, inside its entry's folder, at any depth.
 The same rules hold at each depth: others import only an entry folder's entry, and a part used from outside its
 folder moves out to the nearest folder that covers all its users. Written into "Levels and placement", "Imports",
-"Tasks", "Stateful logic and plain functions" and the architecture-reviewer agent.
+"Tasks", "Stateful logic and plain functions" and the architecture-reviewer agent. Later changed (#170): an entry
+folder is an option, and a part may lie flat beside its user (Q100).
 
 ## Q24. Where does shared UI behaviour live when it cannot be a component?
 
@@ -1685,7 +1686,8 @@ of `references/model.md` and the card of a unit — the row "A second thing in a
 function with no other user and for functions of one purpose, the row of a file over `maxFileLines`, and the Good
 and Bad examples. The reviewer agent states no such rule and is unchanged. `quiz-page-size-reports-and-invites`
 holds such a task and such a pair, a file of unrelated functions and a task whose functions take it past the
-limit; `four-small-units` and `toolbar-about-and-notes` changed with it.
+limit; `four-small-units` and `toolbar-about-and-notes` changed with it. Later reworded (#170): the get and
+the set may share a file, and files split by role are as valid (Q100).
 
 ## Q93. May a request to the app's server lie in the file of the task that calls it?
 
@@ -1813,7 +1815,8 @@ runs a task and on a call of lib; the model's list of a unit's parts, which the 
 and the session-start hook state none of these rules and are unchanged. The README says a session started on
 an older version keeps loading it until restarted. `wake-lock-clock-and-forecast` and
 `battery-storage-cards-and-tokens` hold the allowed cases, clean; `orientation-lock-and-hourly-forecast` holds
-a one-off act called from a Presenter and an adapter's part lying flat.
+a one-off act called from a Presenter and an adapter's part lying flat. Later changed (#170): a part lying flat
+in `adapters/` is allowed (Q100).
 
 ## Q98. Where does a type derived from a constant lie when one file uses it, is a prop that names a place a caller, and how does a table show no part?
 
@@ -1874,3 +1877,54 @@ resolved values and says to delete the key, and `config.md` says the removed key
 one. No budget is raised: the Zustand file lost two sentences that the cards View and Store state and a comment, and
 `config.md` a line on a missing file that `SKILL.md` states. The reviewer agent states none of these rules and
 is unchanged. The fixtures that changed: `docs/evals.md`, the last section.
+
+## Q100. Is an entry folder required, does a folder with one export need an `index`, and what shape do the state, the adapters and the configuration of a lib module have?
+
+**Question.** A review of a client lib module that keeps a queue and sends it in batches met seven cases. A plain
+function with one user, lying flat beside it in a folder of the core, was reported: an entry folder was required
+at any size, but in a tasks folder. A folder whose one export is the file named as the folder was asked for an
+`index`. Law 5 — "the get and the set of one value are one thing" — was read as a requirement, and the reviewer
+asked to merge a holder's reads and writes into one file. The state of the module had no shape in the rules: a
+holder several files use, and one a single file uses. A component with an empty View that tracks a page view was
+the module's own adapter, yet the `adapters/` row named stateful logic and functions only. What the app decides
+and what the core does not know had no line. And the reviewer answered three cases differently on different runs:
+the name of a read (`readDevice` or `getDeviceKind`), a one-user function beside its user, and where a schema
+with one user lies in a core.
+
+**Context.** #170. Decided by the owner. It reverses the entry folders required since #48 (Q23) and the row of
+Q97 on a part in `adapters/`; it rewords law 5 of Q92 and builds on Q99. How deep a chain of one-user parts
+nests is #168; a one-loader conversion adapter is #173.
+
+**Status.** answered
+
+**Answer.** An entry folder is an option, everywhere — a logic folder, a tasks folder, a lib module: a file's
+parts may lie flat beside it, and code is grouped when a flat list stops reading well, which is the author's call
+and never a finding. A folder that is used is still checked: one entry, no folder with only its entry, no part
+used from outside. An entry folder's file named as the folder is imported by its path and needs no `index`; a
+folder with several exports — a closed store, a lib module, a holder folder — keeps `index`. Law 5 allows: the
+get and the set of one value may share a file named by their common noun, and files split by role — a holder,
+its reads, its writes — are as valid. In a lib module, a holder of state with several user files may be a folder
+as a closed store is — the holder, `reads`, `writes` and `index`, its only entry — and a holder with one user
+file lies beside that file; the closed-store addition says it does not cover a lib module's state, so its own
+checks — a read subscription beside each read function, the `InStore` ending — are not asked of it. The
+`adapters/` folder holds concrete things fitted to a need the app has, a component — a View and a Presenter —
+with no store and no task among them, never a wrapper no one asked for. What a core does not know comes through
+its configuration or as an argument; the app hands in only its own functions, never one the module itself gave
+it — an adapter that passes a step to its own core is not the app handing a function back, and stays allowed; a
+decision of the app is a parameter or a prop, never a constant of lib. The three cases: a name no text sets is
+not judged, and the reviewer agent says so; a one-user function beside its user is right, as it is in its user's
+file or in an entry folder; a schema with one user lies in its user's file or beside it, in lib too — never in
+the core's root for its own sake. Written into laws 2 and 5 of `references/model.md`; the card of a unit — the
+row "An entry folder", which now points at law 2 for the entry's name, the row of a file over `maxFileLines`,
+and the Good and Bad examples; the card Lib — the rows `adapters/`, "A file of a module with parts only it
+uses", "What a core does not know", which takes in the row of a step that knows one endpoint's answer, and
+"State that outlives a call", with a holder folder in the Good example; the closed-store addition; the schemas
+addition; and the reviewer agent. Budgets, inside the total of what is read on every run: the model
+1,316 → 1,327 and the card Lib 1,065 → 1,095, from the cards A unit 894 → 866 and The ui-kit 518 → 505, so the
+group of places is 2,816 → 2,805. Removed to make room, each stated elsewhere: in the card Lib, "each a folder
+with `index`, its only entry" (the model, law 2), "Lib imports no store and no task" (its own Imports), that a
+value from outside needs no task and an effect on its change may call one (the model, law 4, and the card Task)
+and the Bad line of a module named by the kind of code (the model); in the card of a unit, the name of an entry
+folder's entry (law 2) and where the parts of a long file go (the row of a part with one user); in the reviewer
+agent, three phrases that repeated their own sentence. The fixtures that changed: `docs/evals.md`, the last
+section.
