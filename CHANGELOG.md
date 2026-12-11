@@ -128,6 +128,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   in the card Presenter, "not a violation" after the warning (the reviewer agent) and a reason of its Bad
   example (its own row); in the React file of View, a sentence of its Adds that states no rule (Q106). No eval
   case expects otherwise; none was edited or run.
+- **Starting a long-lived subprocess and reading it is one purpose of one file.** A lib core that starts a
+  long-running subprocess once, with listeners that outlive the call, and returns its last sample was left as a
+  judgement call: a listener counted as a second thing in a file. The rules of this release already answer most
+  of it — the start and its listeners, not exported and used only by the read, are parts of its file, and the
+  last sample is state of the module, in its core. The row "State that outlives a call" of the card Lib now
+  settles the rest: a holder with one user file lies in or beside that file, and a subprocess's start and read,
+  both exported, are one purpose by law 5 — they may share a file, and files split by role stay as valid. No
+  budget is raised: the card stays at 1,095 words. Removed to make room: "elsewhere, a violation" after "only
+  in a core" (the same row says it) and "a task calls lib" in its Bad example (the model, law 4); "the size,
+  kept up to date" of its Good example is now "the current size" (Q107). No eval case expects otherwise; none
+  was edited or run.
 
 ### Fixed
 

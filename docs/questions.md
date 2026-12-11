@@ -2158,3 +2158,39 @@ reviewer agent, "One of another task counts only where a text says so", now repl
 redirect component in a View or names a planned user to the reviewer, and advice changes no expected finding —
 a one-user task or store in the app's folders, with no later task named, is still the finding its case expects
 — so none was edited, and none was run.
+
+## Q107. Is a lib core that starts a long-running subprocess once and returns its last sample one thing or two?
+
+**Question.** A core of a lib module starts a long-running subprocess on its first call, with listeners that
+outlive the call, keeps the last sample and returns it. When the issue was written, the card of a unit counted
+"a listener, even declared inside another" as a second thing in a file, while the card Lib called a long-lived
+listener a core's subscription and its state "a detail of the module, in its core"; the reviewer left the file
+as a judgement call. Is starting the subprocess and reading it one purpose of one file?
+
+**Context.** #172. No owner's answer: decided by the current rules, which changed after the issue was written.
+Q99 (#164) removed the exception by kind — a part with one user, not exported, "a timer, a listener" among
+them, may lie in its user's file; Q100 (#170) gave the state of a lib module its row and made law 5 a
+permission. The same question as point 2 of #161, a settle timer inside a watcher, which this answer covers and
+does not write.
+
+**Status.** answered
+
+**Answer.** One thing. The rules answered most of it already. The function that starts the subprocess and its
+listeners have one user, the read, and are not exported: parts that lie in its file while the file stays small
+and readable, by the row "A part with one user" of the card of a unit and law 5 — a timer inside a listener
+is such a part too. The last sample is state that outlives a call: a detail of the module, in its core. Two
+places still made a reader hesitate, and both are settled in the row "State that outlives a call" of the card
+Lib. A holder with one user file "lies beside that file", which read as a file of its own: it lies in or beside
+that file, as any one-user part does. And a start that is exported beside the read — called on start by a task,
+or by an adapter — is a second exported function: law 5 lets "functions of one purpose — the get and the set
+of one value" share a file, and did not say that a start and a read are such a pair. They are: both exist for
+one running thing, neither is used without the other, and the state they share is seen by nobody else. So the
+row says that a subprocess's start and read are one purpose, by law 5 — they may share a file named by their
+common noun, and files split by role, with the holder beside them, stay as valid; the reviewer asks for neither.
+What law 5 limits still holds: the file stays small and readable and under `maxFileLines`, and past that the
+parts move out beside it. A subscription to the platform is the same case under the same row. The model and
+the card of a unit are unchanged. No budget is raised: the card Lib stays at 1,095 words. Removed to make
+room, each stated elsewhere: in its row "Reaching outside", "elsewhere, a violation" (the same row: "only in a
+core"; the model: the core is the only code that reaches outside); in its Good example, "kept up to date", now
+"the current size"; in its Bad example, "a task calls lib" (the model, law 4). No eval case holds a lib core
+with an exported start and read or a one-user holder, so none expects otherwise; none was edited or run.
