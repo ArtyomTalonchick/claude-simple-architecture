@@ -109,6 +109,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   module itself", so that this task may hand one module a function of another. No budget is raised: phrases the
   model or the same card states were removed from the card Lib to make room (Q105). The rubric of one grader of
   the eval case `flags-theme-and-position` named the old answer and was edited, not run.
+- **A named function above the Presenter is advice.** A returned value that held a condition and a
+  transformation in one line reads better built in a small named function above the Presenter, which the
+  Presenter only calls. The row "A value that may be absent" of the card Presenter now ends with that advice. It
+  is not checked: the inline form stays allowed and the reviewer does not report it.
+- **A planned user of a later task makes a placement a warning inside an app too.** A task and its store with
+  one unit user, kept in the app's tasks and stores folders beside a pair of the same shape that has two, were
+  placed by law 3 with that one user whatever was planned. Now the reviewer agent reports such a placement under
+  Warnings, naming the planned user, when the caller names the later task that adds it — as it did for a later
+  commit of the same task, and for the shared package. With no later task named nothing changes: mirroring a
+  sibling adds no user, and the code lies with its one user unless the project writes an exception.
+- **A router's redirect component is markup of a View.** The React stack did not say whether a View may return
+  `<Navigate>`. It may, by a ready address: the row "Markup, in JSX" of the React file of View shows it. The
+  Presenter decides the redirect and builds the address.
+- Budgets of this change, inside the group of kinds: the card Presenter 419 → 425, for the advice, from the
+  cards Task 479 → 476, Stateful logic 346 → 344 and Plain function 383 → 382, each under its budget. The React
+  file of View stays at 501 words and the reviewer agent at 1,500. Removed to make room, each stated elsewhere:
+  in the card Presenter, "not a violation" after the warning (the reviewer agent) and a reason of its Bad
+  example (its own row); in the React file of View, a sentence of its Adds that states no rule (Q106). No eval
+  case expects otherwise; none was edited or run.
 
 ### Fixed
 

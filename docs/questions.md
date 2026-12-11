@@ -2104,3 +2104,57 @@ endpoint, the params and the answer's shape move; the core stays" (the same row:
 folder (the row "State that outlives a call"); in its Bad example, "an adapter reaching outside" (the row
 "Reaching outside"). One rubric of `flags-theme-and-position` named the old answer and was edited
 (`docs/evals.md`, the last section); no case was run.
+
+## Q106. Is a named function above the Presenter a rule or advice, may the app's folders hold a one-user task and store that mirror a sibling, and is a router's redirect component markup?
+
+**Question.** Three cases from one review. A Presenter returned a field that held a condition and a
+transformation in one line — a list mapped when it has items, else none: the owner prefers a small named
+function above the Presenter that returns early, and asked that this be a hint for whoever writes the code, not
+something the reviewer reports. A task and the store it writes had one unit user and lay in the app's tasks and
+stores folders, beside a task and a store of the same shape that have two users; the reviewer warned by law 3,
+and the owner kept them there, the second user being only planned. And a View returned the router's redirect
+component when the id of the address is unknown, the Presenter deciding that and building the address: the React
+stack did not say whether that is markup or an effect of the Presenter.
+
+**Context.** #176. No owner's answer to the two open questions: decided by the owner's words in the issue and by
+the nearest cases. Point 1 uses the form of Q102. Point 2 is the case Q103 left to this task — a planned user
+inside one app. Point 4 of the issue, the empty row of a table of components, is in the rules since Q98.
+
+**Status.** answered
+
+**Answer.** The named function is advice, in the form of Q102: the row "A value that may be absent" of the card
+Presenter ends with `advice, not checked` — a value that a transformation builds is built in a named function
+above the Presenter. The other way stays allowed: a short choice of plain values inline, as in the card's Good
+example, and the inline line the owner rewrote too; the reviewer reports neither. The row "A part with one
+user" of the card of a unit already lets such a function lie in the Presenter's file, so the advice only says
+when to prefer one. The core card names no syntax, and the React file is unchanged.
+
+A one-user task and its store in the app's folders are a **warning** when the caller names the later task that
+adds the second user, and a violation of law 3 as before when no one does. The reviewer agent already turned a
+placement into a warning for a user that a later commit of the same task adds, and Q103 did the same for the
+shared package and a later task; the sentence now covers a later task everywhere, so no new kind of warning is
+added. The reason is that of Q103: moving a task and its store into a unit and back in the next task is work for
+nothing, yet a plan the reviewer cannot read is no user, so the caller names it and the warning names the
+planned user, for the owner to decide. Mirroring a sibling is no user: with no planned user named, the pair lies
+with its one user — the unit's tasks folder and the level's stores folder, where the task still writes the
+status and the handle of the latest call — or the project writes an exception, which the reviewer already
+honours. A child unit that calls the task itself is a second user by law 3, and then the app's folders are
+right with no warning. The row of the several-apps addition stays: it adds what a planned user must be for
+shared code, and shared code no app uses.
+
+The router's redirect component is markup: a component the View renders by a ready address that is there or
+not, as it renders any part by a ready value; a View already holds the router's links and outlet. What decides
+the redirect and builds the address is the Presenter's — a comparison or an address built in the View is a
+computation as anywhere. A redirect after a task stays the Presenter's call (the React file of Task), and a
+guard of a route stays a loader (the React file of A unit); neither changes. Written into the React file of
+View, the row "Markup, in JSX".
+
+Budgets, inside the group of kinds and the total of what is read on every run: the card Presenter 419 → 425,
+from the cards Task 479 → 476, Stateful logic 346 → 344 and Plain function 383 → 382, each under its budget.
+Removed to make room, each stated elsewhere: in the card Presenter, "not a violation" after the warning (the
+reviewer agent) and the reason of the flag in its Bad example (the row "A value that may be absent"); in the
+React file of View, "The rows below say how the cases of the card look in it", which states no rule; in the
+reviewer agent, "One of another task counts only where a text says so", now replaced. No eval case holds a
+redirect component in a View or names a planned user to the reviewer, and advice changes no expected finding —
+a one-user task or store in the app's folders, with no later task named, is still the finding its case expects
+— so none was edited, and none was run.
