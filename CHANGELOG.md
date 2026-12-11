@@ -81,6 +81,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   the addition to make room, each stated elsewhere: that what two apps use goes to the shared package (the
   model, law 3), "Find first which apps use it" (the reviewer agent) and two reasons of its Bad example (its own
   rows) (Q103). No eval case names a planned user, so none expects otherwise; none was edited or run.
+- **A chain of one-user parts lies as each of its files chooses.** "A file's parts may lie flat beside it" did
+  not say how deep a chain nests — a loader, its conversion, a part of that conversion — so an entry folder was
+  asked for the last part while the others lay flat. An entry folder is chosen per file: a part's own parts lie
+  flat beside it or in its entry folder, at any depth, and none of the layouts is a finding. The card of a unit
+  says so, in the row "An entry folder" and its Good example.
+- **A part may be exported only for a test.** A test counts as no user and its imports are not checked, so such
+  a part still has one user and may stay in its user's file — the row "A part with one user" of the card of a
+  unit.
+- **A script another tool runs is not checked.** A script an app's package ships for another tool lies outside
+  the root level and the places, belongs to no app and is not checked: `SKILL.md` says so where it says what a
+  file of an app is.
+- No budget is raised for these three. Removed to make room, each stated elsewhere: in the card of a unit, where
+  code another unit needs moves and where a part with a user outside its entry's folder moves (law 3, now
+  named), that the start file lies beside the root level's folder (the model's map) and a comment of its Good
+  example; in `SKILL.md`, that the rules name each folder by its default (the model) (Q104). No eval case
+  expects otherwise; none was edited or run.
 
 ### Fixed
 

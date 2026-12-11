@@ -2024,3 +2024,40 @@ elsewhere: "what two apps use goes to the shared package" (the model, law 3), "F
 importing an app" (the row on an import of an app) and "with no type client needs" (the row itself). No eval
 case names a planned user to the reviewer — `polls-client-and-server` still expects its finding on a shared
 function only the client uses — so none was edited, and none was run.
+
+## Q104. How does a chain of one-user parts lie, may a part be exported only for a test, and is a script another tool runs a file of the app?
+
+**Question.** A review of a lib module left three cases open. A loader's conversion had a part of its own — a
+chain of three files, each the only user of the next: the reviewer asked for an entry folder for the new part,
+while the two files above it lay flat. A part kept in its user's file had to be "not exported", and the rules
+did not say whether an export that only a test imports counts. And a script in an app's package that another
+tool runs, outside the source folder, writes a shape the app reads, yet is no start file, no place and no test
+infrastructure: the reviewer left it unchecked and called that a gap.
+
+**Context.** #168. No owner's answer: decided by the nearest cases the rules already settle. The nesting follows
+from Q100; the export, from law 3 and the row "A test"; the script, from Q50 and Q61's "files of no app". The
+script is also #161, point 1; a tool's config as a user of shared code is #171 and is not decided here.
+
+**Status.** answered
+
+**Answer.** A chain lies as each of its files chooses: an entry folder is chosen per file, so a part's own parts
+lie flat beside it or in its entry folder, at any depth, and one link does not decide the next. Three files flat
+in one folder, the same three in the first one's entry folder, and an entry folder inside an entry folder are
+all right; none is asked for, and what an entry folder that exists must hold is unchanged. An export only for a
+test is allowed: law 3 counts a test as no user and the row "A test" does not check a test's imports, so the
+part still has one user and is not a second thing in its file. A project's own code style may forbid such an
+export; then the part takes a file beside its user, which the rules allow as well. A script another tool runs
+is outside the rules: it lies outside the root level and the places, belongs to no app and is not checked — as
+a file of no app already was, now said in words. No place and no row of imports is added for it: a second
+program beside an app is met in few projects, and law 4 already stops app code from importing a file that is in
+no row. Written into the card of a unit — the rows "An entry folder" and "A part with one user", and a line of
+the Good example — and `SKILL.md`, after the sentence that says what a file of an app is. The model, the card
+Lib, whose row of parts points at the card of a unit, and the reviewer agent, which already names an unlisted
+file in its report, are unchanged. No budget is raised: the card of a unit stays at 866 words and `SKILL.md` at
+825. Removed to make room, each stated elsewhere: in the card of a unit, "code another unit needs moves where
+law 3 says" (law 3: "a logic folder is never shared"), "the nearest folder that covers its users" (law 3, now
+named), that the start file lies beside the root level's folder (the model's map; `SKILL.md`) and the Good
+example's "its entry" (the line above it); in `SKILL.md`, "The rules name each folder by its default; in a
+project, use the configured name" (the first lines of the model). No eval case holds an export that only a test
+imports, a file of the fixture outside its source folder, or a finding for a part of a part lying flat, so none
+was edited, and none was run.

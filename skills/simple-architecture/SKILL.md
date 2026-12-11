@@ -50,8 +50,8 @@ general-purpose agent as instructions, or follow it yourself; say which ran, nev
 
 No addition and no stack file overrides the model. A file of an app
 lies in its root level or in one of its places, or is its start file or test infrastructure beside the root
-folder. With `apps`, the conditions and the stacks are those of the app that holds the code; code in the shared
-package gets no stack.
+folder. A script another tool runs lies outside these, belongs to no app and is not checked. With `apps`, the
+conditions and the stacks are those of the app that holds the code; code in the shared package gets no stack.
 
 ## The config
 
@@ -112,6 +112,5 @@ A repository with several apps declares them instead of `root`, `stack`, the key
 - **`shared`** — the folder of the shared package, relative to the project root. No default; with or without
   `apps`.
 
-The rules name each folder by its default; in a project, use the configured name. Without the session-start
-hook's resolved values in the context (a subagent), read the config by the keys above. Older keys, a wrong value
-and a file that cannot be read: [references/config.md](references/config.md).
+Without the session-start hook's resolved values in the context (a subagent), read the config by the keys
+above. Older keys, a wrong value and a file that cannot be read: [references/config.md](references/config.md).
