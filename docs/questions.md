@@ -2061,3 +2061,46 @@ example's "its entry" (the line above it); in `SKILL.md`, "The rules name each f
 project, use the configured name" (the first lines of the model). No eval case holds an export that only a test
 imports, a file of the fixture outside its source folder, or a finding for a part of a part lying flat, so none
 was edited, and none was run.
+
+## Q105. Does a subject's lib module build on the general module that feeds it, or does the app connect the two?
+
+**Question.** The card Lib said of a core with nothing of its module's subject — polling while the page is
+visible, in a module of feature flags — "a lib module of its own, the subject's module adapters over it".
+Followed as written, the subject's module imports the general one and takes a polling interval in its setup:
+the way its values are delivered is part of it, and replacing polling with a push from the server means
+rewriting it. Is such an import a warning, or only not the recommended form? And does the Good example show the
+three parts — the server's module, the delivery, the subject?
+
+**Context.** #177. The direction is the owner's, in the issue: the two modules stay independent and the app
+connects them, in the place that already hands a module the app's data. The two questions were left open and
+are decided here by the nearest cases. It rewords the answer of Q81 and one sentence of Q100.
+
+**Status.** answered
+
+**Answer.** The general ability is a lib module of its own, a **warning** as before. The subject's module does
+not import it: it exposes a function that takes new values, and a task of the app's tasks folder, called by the
+start file, connects the two — it runs the delivery with the request of the server's module and hands each
+answer to that function. Replacing the delivery then changes the task only. This is advice in the form of Q102,
+`advice, not checked`, at the end of the row of the warning — not a second warning: the model's table of
+places lets lib import lib, the row of the server's module has a lib module call it, and whether one module
+"feeds" another or is only used by it is a judgement no check of imports settles. So an import of the general
+module by the subject's module stays allowed, and the reviewer reports nothing of it, under Findings or
+Warnings; the reviewer agent is unchanged. When the delivery should run only while the values have readers, the
+subject's module tells the app through a callback the app passed in — the row "The app's data a module needs"
+already says so of a value the module changes, and no text is added. The Good example shows the three parts:
+the server's module was there, so it gains two lines of modules — `polling/`, which `flags/` does not
+import, and `flags/` with `setFlags` — and the task `watchFlags`. The Bad example is unchanged: the import
+is no violation. The connecting task hands a function of one module to another, which the sentence of Q100 —
+"the app hands in only its own functions, never one of the module's" — read as forbidden; it now says what
+Q100 meant: "the app hands in no function of the module itself". The card Task is unchanged: its row "Who
+calls it" names the start file, and the table of places lets a task import lib. Written into the card Lib —
+the row of a core with nothing of its subject, the row "What a core does not know" and the Good example. No
+budget is raised: the card stays at 1,095 words. Removed to make room, each stated elsewhere: in its Place,
+"beside the root level" (the model's map); in its rows, "neither required" (the model: a module may have
+`core/` and `adapters/`), "general abilities" and "concrete things" (the model's line of lib), "through
+`index`" (law 2), "fit for a request with many callers" (the same row: "or, with one caller"), "Only the
+endpoint, the params and the answer's shape move; the core stays" (the same row: the request lies over
+`request`), and "in an adapter or outside lib", now "elsewhere"; in its Good example, the files of the holder
+folder (the row "State that outlives a call"); in its Bad example, "an adapter reaching outside" (the row
+"Reaching outside"). One rubric of `flags-theme-and-position` named the old answer and was edited
+(`docs/evals.md`, the last section); no case was run.

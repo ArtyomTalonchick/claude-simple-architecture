@@ -97,6 +97,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   named), that the start file lies beside the root level's folder (the model's map) and a comment of its Good
   example; in `SKILL.md`, that the rules name each folder by its default (the model) (Q104). No eval case
   expects otherwise; none was edited or run.
+- **A subject's lib module stays independent of the module that feeds it.** Of a general ability found in the
+  core of a subject's module — polling, in a module of feature flags — the card Lib said "a lib module of its
+  own, the subject's module adapters over it", so the subject's module imported the general one and the way its
+  values are delivered became part of it. Now the general ability is still a lib module of its own, a warning
+  as before, and the card advises that the subject's module does not import it: it exposes a function that
+  takes new values, and a task of the app's tasks folder, called by the start file, connects the two. It is
+  advice, not checked — an import of one lib module by another stays allowed. The Good example shows the three
+  parts: the server's module, the polling and the flags, with the task that connects them. The sentence "the
+  app hands in only its own functions, never one of the module's" is now "the app hands in no function of the
+  module itself", so that this task may hand one module a function of another. No budget is raised: phrases the
+  model or the same card states were removed from the card Lib to make room (Q105). The rubric of one grader of
+  the eval case `flags-theme-and-position` named the old answer and was edited, not run.
 
 ### Fixed
 

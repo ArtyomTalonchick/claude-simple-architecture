@@ -634,3 +634,14 @@ alone, with a `no-finding-on-search-box` grader in place of its path and reason 
 place of three; `orientation-lock-and-hourly-forecast` leaves `toHour` beside `getHourly` alone, with a
 `no-finding-in-lib-forecast` grader in place of its path and reason graders and one finding in place of two.
 No fixture file changed, and no case was run.
+
+### The fixtures after a subject's module stopped building on the module that feeds it
+
+A general ability in the core of a subject's module is still a warning and still a lib module of its own, but
+the subject's module is no longer "adapters over it": the advice is that it does not import the general module,
+and a task of the app connects the two (#177). The rubric of `warning-poll` of `flags-theme-and-position`
+no longer asks the report to name the flags module as adapters over the polling, and fails a report that calls
+an import between two lib modules a finding. The advice is not checked, so the expected findings and warnings
+are the same: the adapters of the flags modules of `beta-banner-and-flags` and `catalog-admin-and-wishlist`
+import the request of the server's module and stay with no finding. No fixture file changed, and no case was
+run.
