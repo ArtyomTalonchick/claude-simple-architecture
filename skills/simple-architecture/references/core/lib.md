@@ -9,7 +9,7 @@ no level.
 
 | Case | Answer |
 |---|---|
-| `index` | re-exports what the module gives, its types among them, each type exported by the file it belongs to: a module has no types file |
+| `index` | re-exports what the module gives, its types among them, each type exported by the file it belongs to: a module has no types file. Advice, not checked: by name, not everything a file exports |
 | The parts beside `index` | `core/` and `adapters/`, neither required, no empty folder. A module that reaches nothing outside may instead hold files of one kind, any kind — plain functions, stateful logic, error classes; a second kind beside `index` is a violation |
 | `core/` | general abilities under an interface of the module's own: nothing of the UI framework, nothing of the app's needs — it could move to another project as it is, a subscription to the platform too. It returns the raw answer |
 | A core with no name, type or value of its module's subject, that does not reach that subject either — polling while the page is visible, in a module of feature flags | a **warning**: a lib module of its own, the subject's module adapters over it |
@@ -43,7 +43,7 @@ src/
     api/                the app's server
       index             re-exports request and the adapters
       core/
-        request         returns the raw answer
+        request
         session/        a holder with several user files: session, reads, writes, index
       adapters/
         configureApi    takes the session from a task on start
@@ -58,7 +58,7 @@ src/
   App/
     Sidebar/
       _logic/
-        presenter       takes windowSize from lib/window — no business meaning
+        presenter       takes windowSize from lib/window
 ```
 
 **Bad.**
@@ -82,7 +82,7 @@ src/
   App/
     Sidebar/
       _logic/
-        presenter       imports lib/window/adapters/windowSize — past index
+        presenter       imports lib/window/adapters/windowSize
                         calls postFavourite — an action of the app: a task calls lib
         savedWidth      reads the platform's storage — outside lib
 ```

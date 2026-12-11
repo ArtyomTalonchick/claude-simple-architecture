@@ -58,6 +58,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   of a unit, "each optional" (the model), that a store's own reads are part of the store (the card Store), where
   the parts of a long file go (the row of a part with one user) and two comments of its Good example (Q101). No
   eval case expects otherwise; none was edited or run.
+- **The `index` of a lib module is advised to name what it re-exports.** The card Lib said that `index`
+  re-exports what the module gives, and not how: when it re-exports everything a file exports, an export the
+  file added for its neighbours inside the module becomes part of the module's API unnoticed. The row `index`
+  now ends with advice — by name, so the API is read in one file and grows only on purpose. It is not checked:
+  re-exporting everything of a file stays allowed and the reviewer does not report it.
+- **Advice has one form.** A better way that the reviewer does not report is written at the end of the answer
+  of its case as `advice, not checked: <the better way>`, the form the cards already used; `docs/rule-format.md`
+  now says so. The reviewer agent already reports no advice and is unchanged.
+- No budget is raised for this. Removed from the card Lib to make room, each stated elsewhere: a comment of its
+  Good example that the row `core/` states, and one reason each of its Good and Bad examples that the model
+  states (Q102). No eval case expects otherwise; none was edited or run.
 
 ### Fixed
 

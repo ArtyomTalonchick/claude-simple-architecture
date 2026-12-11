@@ -1958,3 +1958,35 @@ parts move out" (the row of a part with one user), and the Good example's "or in
 (the line above it shows a flat part). The reviewer agent states neither case and is unchanged. No eval case
 expects otherwise — the fixtures shared by two units' specs stay in the infrastructure folder, and a conversion
 beside its one loader was already clean — so none was edited, and none was run.
+
+## Q102. How does the `index` of a lib module re-export, and what form does advice the reviewer does not report have?
+
+**Question.** The card Lib said that `index` re-exports what the module gives, and not how. When `index`
+re-exports everything a file exports — `export *` in JavaScript — an export the file added for its neighbours
+inside the module becomes part of the module's API unnoticed. Is that a finding, and how is a recommendation
+written so that the reviewer does not report it?
+
+**Context.** #178. The form is reused by #176, point 1. The rules already held advice in three wordings:
+"advice, not checked" (the card Store, the closed-store addition, the React stack's Stateful logic),
+"advice, not a violation" (the card The ui-kit) and "recommended: … Allowed: …" (the card Lib, for two valid
+ways of one case).
+
+**Status.** answered
+
+**Answer.** It is advice, not a check: `index` names each thing it re-exports, so the API of the module is read
+in one file and grows only on purpose. Re-exporting everything of a file stays allowed — where a file exports
+one thing and the parts of a module import each other directly, it gives away nothing extra — and the reviewer
+does not report it. The form of advice is the one most used already, not a new one: `advice, not checked: <the
+better way>` at the end of the answer of the case it belongs to, naming the better way only. The reviewer agent
+already says that what a text calls advice or "not checked" is not a finding, so it is unchanged; advice goes
+under neither Findings nor Warnings. `docs/rule-format.md`, "Writing a text", now states the form. The two
+other wordings stay as they are: each is read by the same sentence of the reviewer agent, and rewording them is
+not this task. The advice is in the core card, in words — "by name, not everything a file exports" — as a
+core text names no technology and re-exporting is no syntax of one language; `export *` is not written there,
+and no stack file is added, since no stack of the plugin is a language. A closed store's `index` is not covered:
+the closed-store addition has it re-export everything of `reads` and `writes`, which is that folder's rule.
+Written into the card Lib, the row `index`. No budget is raised: the card stays at 1,095 words. Removed to make
+room, each stated elsewhere: in its Good example, "returns the raw answer" after `request` (the row `core/`)
+and "no business meaning" after the Presenter (the model, law 4); in its Bad example, "past index" (the model:
+callers import a module's `index`). No eval case holds a lib module whose `index` re-exports everything of a
+file, and advice changes no expected finding, so none was edited, and none was run.
