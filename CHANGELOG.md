@@ -5,6 +5,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+- **A review is no longer skipped when a subagent has no `architecture-reviewer` agent type.** The plugin declares
+  the agent as Claude Code's documentation asks — `agents/architecture-reviewer.md`, found by default, named
+  `simple-architecture:architecture-reviewer` — yet a subagent's Agent tool was not offered the type and answered
+  «not found»: the documentation names no such limit and no setting of a plugin that lifts it. Now `SKILL.md`
+  says what to do then: give the agent's file to a general-purpose agent as instructions, or follow it yourself,
+  and say which ran. Budgets: `SKILL.md` 800 → 825, from the additions 3,276 → 3,251 — the files
+  `several-apps/unit.md` 361 → 351 and `translation-texts/view.md` 250 → 235, both under their budgets — since
+  `SKILL.md` was at its budget.
+
 ## [0.5.1] — 2026-12-08
 
 ### Changed

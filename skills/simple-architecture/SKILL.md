@@ -21,7 +21,8 @@ Whenever code structure is written, changed, moved or reviewed in a project that
 `.claude/simple-architecture/config.json`. No file: the project does not follow Simple Architecture.
 
 The `architecture-reviewer` agent may be skipped only when no changed file lies inside an app or the shared
-package.
+package. No such agent type (a subagent) → give [its file](../../agents/architecture-reviewer.md) to a
+general-purpose agent as instructions, or follow it yourself; say which ran, never skip silently.
 
 ## What to read
 
