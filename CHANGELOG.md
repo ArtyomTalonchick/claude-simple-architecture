@@ -45,6 +45,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   the cards Lib and A unit to make room (Q100).
 - The eval cases `search-box-price-tag-and-drafts` and `orientation-lock-and-hourly-forecast` expect no finding
   for a part lying flat beside its user; they were edited, not run.
+- **A conversion only one loader calls is a part of that loader.** The card Lib named a conversion of the raw
+  answer among the adapters and sent a file's parts to the row of parts, so such a conversion read two ways. It
+  is a part: flat beside its loader in `adapters/` or in the loader's entry folder, both valid, and `index`
+  does not export it. The row of parts and the Good example say so.
+- **A fixture of one unit's or one lib module's tests lies with them.** A fixture that two test folders of one
+  lib module use had no stated place. It lies in the lowest tests folder that covers the tests using it; the
+  test infrastructure beside the start file holds the fixtures that units or lib modules share. The card of a
+  unit says so.
+- No budget is raised for these two. Removed to make room, each stated elsewhere: in the card Lib, the examples
+  of subjects in its Place (the model) and two reasons of its Bad example (its Imports, the model); in the card
+  of a unit, "each optional" (the model), that a store's own reads are part of the store (the card Store), where
+  the parts of a long file go (the row of a part with one user) and two comments of its Good example (Q101). No
+  eval case expects otherwise; none was edited or run.
 
 ### Fixed
 

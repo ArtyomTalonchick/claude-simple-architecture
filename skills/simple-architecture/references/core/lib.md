@@ -1,7 +1,6 @@
 ## Lib
 
-**Place.** Modules by subject — dates, the window size, the app's server — in the lib folder (default `lib/`)
-beside the root level.
+**Place.** Modules by subject in the lib folder (default `lib/`) beside the root level.
 
 **Imports.** Lib, types (in adapters only) — the row of lib in [the model](../model.md): no store, no task,
 no level.
@@ -15,7 +14,7 @@ no level.
 | `core/` | general abilities under an interface of the module's own: nothing of the UI framework, nothing of the app's needs — it could move to another project as it is, a subscription to the platform too. It returns the raw answer |
 | A core with no name, type or value of its module's subject, that does not reach that subject either — polling while the page is visible, in a module of feature flags | a **warning**: a lib module of its own, the subject's module adapters over it |
 | `adapters/` | concrete things fitted to a need the app has, even before its first caller: stateful logic (loading, the error, a subscription), a function that joins core steps, a conversion of the raw answer to the app's shape, a component — a View and a Presenter — with no store and no task. Never a wrapper or a conversion no one asked for, or a second shape of the same answer |
-| A file of a module with parts only it uses | flat beside it or an entry folder, as in [a unit](unit.md) |
+| A file of a module with parts only it uses, a conversion only one loader calls among them | flat beside it or an entry folder, as in [a unit](unit.md) |
 | A dependency by key: a text or a service looked up by a name defined outside lib | a violation, as an import is |
 | Code outside `adapters/` that knows the app by meaning — named after or shaped by a domain entity — with no import of the app | a violation: app code, placed by its users ([the model](../model.md), law 3) |
 | Who calls it | by meaning ([the model](../model.md), law 4); a value from outside comes through an adapter. An act on the platform that returns nothing — a screen wake lock — is called through an adapter of stateful logic when tied to a screen's lifetime, by a task when one-off |
@@ -49,6 +48,7 @@ src/
       adapters/
         configureApi    takes the session from a task on start
         getOrders       converts the answer to the Order type
+        toOrders        a part: only getOrders calls it
         postFavourite
   tasks/
     favourites/
@@ -73,10 +73,10 @@ src/
     window/
       windowSize        beside index and core/ — belongs in adapters/
       core/
-        watchWindowSize   imports adapters/windowSize — the core importing an adapter
+        watchWindowSize   imports adapters/windowSize
     api/
       core/
-        request         imports stores/sessionStore — lib importing a store
+        request         imports stores/sessionStore
       adapters/
         getOrders       sends its request itself — an adapter reaching outside
   App/

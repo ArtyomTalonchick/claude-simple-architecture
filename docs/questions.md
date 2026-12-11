@@ -1928,3 +1928,33 @@ and the Bad line of a module named by the kind of code (the model); in the card 
 folder's entry (law 2) and where the parts of a long file go (the row of a part with one user); in the reviewer
 agent, three phrases that repeated their own sentence. The fixtures that changed: `docs/evals.md`, the last
 section.
+
+## Q101. Is a conversion that one loader calls a part of it or an adapter of its own, and where does a fixture that two test folders of one lib module use lie?
+
+**Question.** A lib module's review met two cases. A conversion of the raw answer to the app's shape, called by
+one loader of `adapters/`, read two ways in the card Lib: the row of a file's parts made it a part of the
+loader, in the loader's entry folder; the `adapters/` row names a conversion among the adapters, which kept it a
+file beside the loader. And a fixture used by a test in the tests folder of `adapters/` and by a test in the
+tests folder of one adapter's entry folder had no stated place: the card of a unit said only that "shared
+fixtures" are test infrastructure, beside the start file.
+
+**Context.** #173. Builds on Q100: with entry folders an option, both layouts of the conversion are valid, and
+only what the conversion is had to be said. The fixtures follow Q50.
+
+**Status.** answered
+
+**Answer.** A conversion only one loader calls is a part of that loader, as any one-user part is: in the
+loader's file, flat beside it in `adapters/` or in its entry folder — none is a finding — and `index` does not
+export it. It becomes an adapter of its own when a second file of the module or a caller of the module needs it.
+A fixture that the tests of one unit or of one lib module use lies with those tests, in the lowest tests folder
+that covers them — the tests folder of `adapters/` in the case above; the test infrastructure beside the start
+file holds the runner's setup and the fixtures that units or lib modules share, as Q50 said. Written into the
+card Lib — the row "A file of a module with parts only it uses" and a line of the Good example — and the card of
+a unit — the rows "A test" and "The test infrastructure". No budget is raised. Removed to make room, each stated
+elsewhere: in the card Lib, the examples of subjects in its Place (the model) and the reasons after two lines of
+its Bad example (its Imports; the model's "adapters import the core, never the reverse"); in the card of a unit,
+"each optional" (the model), "A store's own reads are part of the store" (the Kind of the card Store), "its
+parts move out" (the row of a part with one user), and the Good example's "or index" (law 2) and "flat is fine"
+(the line above it shows a flat part). The reviewer agent states neither case and is unchanged. No eval case
+expects otherwise — the fixtures shared by two units' specs stay in the infrastructure folder, and a conversion
+beside its one loader was already clean — so none was edited, and none was run.

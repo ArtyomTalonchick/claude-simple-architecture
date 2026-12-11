@@ -2,7 +2,7 @@
 
 **Place.** A unit's folder holds its entry, the logic folder (default `_logic/`) with its tasks folder
 (`_tasks/`) and plain functions folder (`_utils/`), the stores folder (`_stores/`), the components folder
-(`_components/`), the types and constants files and child units, each optional. The View's style file beside it is
+(`_components/`), the types and constants files and child units. The View's style file beside it is
 part of the View.
 
 **Imports.** Every place below — the row of levels in [the model](../model.md); its law 4 decides the rest.
@@ -22,11 +22,11 @@ part of the View.
 | The Presenter | imported only by its own View. From another unit's entry — a ui-kit component's too — a logic file imports only a type of that unit's API; from its own unit's, nothing ([Type](type.md)) |
 | The root level | need not be named as its entry (`app/` with `createApp`). Its entry may build the pages' routes, with no Presenter: it imports the pages and their layout — child units — and the routes' loaders and guards, parts in its logic folder that import tasks, stores, plain functions, types |
 | The start file (`main`) | lies beside the root level's folder. It imports the root entry, the child units of the root level it wraps the entry in, the tasks it calls on start — of the root unit's tasks folder, or of the app's that set up a [lib](lib.md) module — the base, types |
-| A test | lies beside its code or in a tests folder there: no part of the shape, its imports and length not checked |
-| The test infrastructure — the runner's setup, shared fixtures | one folder beside the start file, checked only by its place; app code importing it is a violation |
-| A part with one user, not exported, whatever its kind — a plain function, a named schema, a step of a task, a timer, a listener — above or inside its user, an option's value among them | may lie in its user's file while the file stays small and readable; past that, it moves out beside its user. A store's own reads are part of the store |
+| A test | lies beside its code or in a tests folder there, a fixture of one unit's or lib module's tests in the lowest such folder covering them: no part of the shape, its imports and length not checked |
+| The test infrastructure — the runner's setup, fixtures units or lib modules share | one folder beside the start file, checked only by its place; app code importing it is a violation |
+| A part with one user, not exported, whatever its kind — a plain function, a named schema, a step of a task, a timer, a listener — above or inside its user, an option's value among them | may lie in its user's file while the file stays small and readable; past that, it moves out beside its user |
 | A second thing in a file | a violation: a second View, Presenter or store; a second exported piece of stateful logic, task or schema; a function another file imports that is not what the file is named for; a file of unrelated functions (`helpers`) |
-| A file over `maxFileLines` | a violation by the whole file: its parts move out; a file written by a tool is not checked |
+| A file over `maxFileLines` | a violation by the whole file; a file written by a tool is not checked |
 | A relative path or an alias | judged the same |
 
 **Good.**
@@ -45,14 +45,14 @@ src/
       _logic/
         presenter
         orderSearch/      an entry folder
-          orderSearch     its entry — or index
+          orderSearch     its entry
           toSearchView    a part: only orderSearch uses it
         orderSort
         compareDates      only orderSort uses it — flat beside it
         pageSize          getPageSize and setPageSize
         _tasks/
           exportOrders    toFileName and a retry timer above it: only it uses them
-          toCsvRow        only exportOrders uses it — flat is fine
+          toCsvRow        only exportOrders uses it
       _stores/
         filtersStore
       _components/
