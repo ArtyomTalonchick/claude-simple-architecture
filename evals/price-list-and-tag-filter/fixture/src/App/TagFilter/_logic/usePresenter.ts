@@ -1,6 +1,6 @@
 import { useTagSelection } from './useTagSelection';
-import { matchTags } from './utils/matchTags/matchTags';
-import { toTagLabel } from './utils/toTagLabel';
+import { matchTags } from './_utils/matchTags/matchTags';
+import { toTagLabel } from './_utils/toTagLabel';
 
 const BOOKS = [
   { title: 'Dune', tags: ['Sci-fi', 'Classics'] },

@@ -21,15 +21,14 @@ Each is a config error that names the new key; no default stands in for the old 
 - `folders.uiKit` — set `uiKit`: the ui-kit lies beside the root level, outside lib.
 - `lib` in its old meaning, the whole pure zone — the folder it names, or its default, holds a `ui-kit` folder:
   the ui-kit moves to the folder of `uiKit`.
-- `utils` — the place is gone: its code moves to `lib`, as modules by subject. `folders.utils`, a unit's
-  plain functions folder, is another key.
+- `utils`, top-level or an app's — the place is gone: delete the key, move its code to `lib` as modules by
+  subject. `folders.utils`, a unit's plain functions folder, is another key.
 
 A root level that is the source folder itself (`"root": "src"`, the old default) moves its root unit into a
 folder of its own, by default `src/App`: the places lie beside it.
 
 ## A file that cannot be read
 
-- No file: the project does not follow the rules.
 - A file that is not valid JSON, or whose top level is not an object: the config cannot be read. Tell the user,
   and do not apply or judge code by the rules until it is fixed.
 

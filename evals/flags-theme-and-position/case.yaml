@@ -1,6 +1,6 @@
 schema_version: "1.1"
 name: flags-theme-and-position
-description: Three lib modules — one of feature flags whose core polls while the page is visible and compares two objects with nothing of the flags in either, one of the theme whose adapter reads the platform's storage itself, and one of the position whose core holds the subscribers and the value beside an inner function with a timer and a listener of its own.
+description: Three lib modules — one of feature flags whose core polls while the page is visible and compares two objects with nothing of the flags in either, one of the theme whose adapter reads the platform's storage itself, and one of the position whose core holds the subscribers and the value beside an inner function with a timer and a listener of its own, a part with one user that must give no finding.
 execution:
   timeout_seconds: 900
   allowed_tools: [Read, Glob, Grep]

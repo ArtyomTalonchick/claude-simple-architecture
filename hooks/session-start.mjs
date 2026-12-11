@@ -14,7 +14,7 @@ const DEFAULT_FOLDERS = {
   tasks: '_tasks',
   logic: '_logic',
   stores: '_stores',
-  utils: 'utils',
+  utils: '_utils',
 };
 
 // The places of an app outside its levels: the config key, the default folder name and the name in the output.
@@ -49,7 +49,8 @@ const REMOVED_FOLDERS = {
 
 // The keys of an app that older versions had, at the top level and in an app of `apps`, each with what takes its place.
 const REMOVED_KEYS = {
-  utils: 'the place is gone: its code moves to the folder of the key "lib", as modules by subject, each imported through its index',
+  utils:
+    'the place is gone: delete the key and move the code of its folder to the folder of the key "lib", as modules by subject, each imported through its index',
 };
 
 function readStdinJson() {
@@ -365,6 +366,10 @@ function main() {
     `This project follows Simple Architecture (${CONFIG_PATH}).`,
     `${versionLine()} Its rules: ${rulesFolder()}. Pass this folder to the architecture-reviewer agent, so it checks against the same rules as the skill.`,
   ];
+  // The config errors come first, so that a key of an older version is not missed below the resolved values.
+  for (const error of errors) {
+    lines.push(`Config error: ${error}. How to move an old config: references/config.md of the rules. Tell the user.`);
+  }
   if (config.apps) {
     lines.push(
       'Apps - each is checked on its own, by the core and its own stacks; an app never imports from another app. The places of an app lie beside its root level, outside every level:'
@@ -391,9 +396,6 @@ function main() {
     'The ui-kit knows nothing of the app - by import, by key or by meaning; lib holds modules by subject, each imported through its index, and only the core of a module reaches outside the process. What each place imports is the table of places of the model (references/model.md); no place imports a level.',
     `File size limit: ${config.maxFileLines} lines; a longer file is a violation (test files and generated files are not checked).`
   );
-  for (const error of errors) {
-    lines.push(`Config error: ${error}. How to move an old config: references/config.md of the rules. Tell the user.`);
-  }
   if (config.apps) lines.push(...sharedPlaces(config.apps).map(sharedPlacesLine));
   if (unknown.length) {
     lines.push(

@@ -1,4 +1,4 @@
 ---
 type: regex
 ---
-(?<!\d)2 findings?\.
+(?<!\d)1 findings?\.

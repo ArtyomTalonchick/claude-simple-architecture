@@ -1,6 +1,6 @@
 schema_version: "1.1"
 name: price-list-and-tag-filter
-description: Two units with the two layouts of a unit's plain functions — one with its plain functions flat in its logic folder, one with all of them in the logic folder's utils folder, an entry folder among them, and its stateful logic flat — that must give no finding and no advice to switch layouts.
+description: Two units with the two layouts of a unit's plain functions — one with its plain functions flat in its logic folder, one with all of them in the logic folder's `_utils` folder, an entry folder among them, and its stateful logic flat — that must give no finding and no advice to switch layouts.
 execution:
   timeout_seconds: 900
   allowed_tools: [Read, Glob, Grep]

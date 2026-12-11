@@ -5,7 +5,32 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- **A part with one user may lie in its user's file, whatever its kind.** The rules let a type, a constant and a
+  plain function with one user stay in the file that uses them, yet reported a named schema with one user, a step
+  of a task above its task, and a timer or a listener inside its one user as a second thing in a file. Now there
+  is one general case, with no exception by kind: a part with one user, not exported, may lie in its user's file
+  while the file stays small and readable; past that it moves out beside its user. Still a second thing: a second
+  View, Presenter or store, a second exported piece of stateful logic, task or schema, a function another file
+  imports that is not what the file is named for, a file of unrelated functions. Law 5, the card of a unit, the
+  card Task and the schemas addition say so. No budget is raised.
+- **A middleware of the store library is part of the store.** The Zustand stack's Store says that wrapping
+  `create` in a middleware of the library, `persist` included, is not reaching outside; two sentences on
+  who may not subscribe or call the API, which the cards View and Store state, and a comment of the Good example
+  were removed to make room.
+- **The default of `folders.utils` is `_utils`**, as the other parts of a unit have an underscore — in
+  `SKILL.md`, the session-start hook and the README. A project that keeps its plain functions in `_logic/utils/`
+  and does not set the key sets `"folders": { "utils": "utils" }` or renames the folder.
+
 ### Fixed
+
+- **A config with the removed `utils` key is told what to do, first.** The session-start hook named the key —
+  at the top level and in an app of `apps` — as a config error below the resolved values, and said where the
+  code goes but not that the key is deleted. Now the config errors come before the resolved values, and the line
+  says to delete the key and move the code of its folder to lib. `references/config.md` says the removed key is
+  the top-level or an app's one, so it no longer reads as `folders.utils` of the default config in `SKILL.md`;
+  its line on a missing file, which `SKILL.md` states, was removed to make room.
 
 - **A review is no longer skipped when a subagent has no `architecture-reviewer` agent type.** The plugin declares
   the agent as Claude Code's documentation asks — `agents/architecture-reviewer.md`, found by default, named

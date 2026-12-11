@@ -9,11 +9,10 @@
 
 | Case | Answer |
 |---|---|
-| A schema | a file of its own, named as the schema; the type inferred from it is part of its API, needed only once a file names it, and then declared there |
-| A schema built inline for one call: derived, a combinator over one, a primitive | part of that call until it gets a name, a second user or a type, even by hand |
-| A schema that is only a part of another and has no other user | stays in that schema's file |
-| Two schemas with users of their own in one file | a violation, whatever subject they share |
-| Where the file lies | beside its one user: in the logic folder for a file there, at the unit's root for the entry — a route's body schema beside the file that builds the route, not in the logic folder; else where a type with the same users would lie: the unit's root, the app's types folder |
+| A schema two or more files use | a file of its own, named as the schema; the type inferred from it is part of its API, needed only once a file names it, and then declared there |
+| A schema one file uses, not exported — named, built inline for one call, a part of another schema | may lie in that file, as any part ([the model](../../model.md), law 5) |
+| Two schemas in one file, each imported by other files | a violation, whatever subject they share |
+| Where a schema's own file lies | beside its one user: in the logic folder for a file there, at the unit's root for the entry — a route's body schema beside the file that builds the route, not in the logic folder; else where a type with the same users would lie: the unit's root, the app's types folder |
 | A schema in a types file, a constants file or a folder of schemas | a violation |
 | A file that uses only the inferred type | a user of the schema |
 | A constant the schema uses in its own code and its callers need — a length limit | part of its API: declared in the schema's file and imported from there |
@@ -30,14 +29,14 @@ OrdersPage/
     presenter
     orderFilters
     orderFormSchema     only openOrderForm uses it; holds addressSchema, a part nothing else uses
-    openOrderForm
+    openOrderForm       draftSchema, named and not exported: only it uses it
 ```
 
 **Bad.**
 
 ```
 OrdersPage/
-  constants             orderSchema — no constant: it takes a file of its own
+  constants             orderSchema — no constant: it lies in its user's file or its own
   _logic/
     orderSchemas        orderSchema and customerSchema, each imported by its own users — two things
     pageSchema          the presenter and orderFilters use it — it belongs at OrdersPage's root

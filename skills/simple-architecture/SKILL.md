@@ -72,7 +72,7 @@ Every key is optional. The defaults:
     "tasks": "_tasks",
     "logic": "_logic",
     "stores": "_stores",
-    "utils": "utils"
+    "utils": "_utils"
   },
   "maxFileLines": 120,
   "storeAccess": "direct"

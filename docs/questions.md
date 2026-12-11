@@ -1471,7 +1471,7 @@ what it needs from the outer call as arguments: it is a concern of its own, as t
 concerns in one piece. A violation. An inner function that only closes over values of its call, with no lifecycle
 of its own, is still part of it. Written into the card of a unit, row "A second thing in a file".
 `flags-theme-and-position` holds a core of a module of the position with such a function beside one that only sets
-the value.
+the value. Later reversed (#164): with one user it may lie in its user's file (Q99).
 
 ## Q84. Is a function used as the value of one option a second thing in a file?
 
@@ -1751,7 +1751,7 @@ function; `SKILL.md`, `config.md` and the README name the key. The session-start
 folder. The reviewer agent needs no change: what a text calls allowed is not a finding. The row on folder names
 of the card The app's logic folder repeated the model and is removed. `price-list-and-tag-filter` holds both
 layouts, clean; `search-box-reviews-and-cart-badge` holds a unit with both layouts at once, a `hooks/` folder in a
-logic folder and stateful logic in the folder.
+logic folder and stateful logic in the folder. Later changed (#164): the default is `_utils/` (Q99).
 
 ## Q96. May a unit that renders nothing hand the app's data to a lib module?
 
@@ -1840,3 +1840,37 @@ ui-kit's on where a component that knows the app goes and its sentence on a valu
 sentence on types and logic going up the picture, and the React stack's words on where a `hooks/` folder is a
 violation. The reviewer agent and the session-start hook state none of these rules and are unchanged.
 `recipe-search-saved-and-save-toggle` holds the three cases, clean.
+
+## Q99. May a part of any kind with one user lie in its user's file, is a store library's middleware reaching outside, and what is the default of `folders.utils`?
+
+**Question.** A whole-app review met three cases. A named schema that one adapter uses, a step of a task above
+its task, and — by Q83 — a timer or a listener inside its one user were each a second thing in a file, while a
+type, a constant and a plain function with one user were not: the line ran by the kind of the part, not by its
+users. A store wrapped in a middleware of its store library that keeps it in a storage was read as reaching
+outside, which the card Lib puts only in a core. And the plain functions folder was `utils` by default, the one
+part of a unit with no underscore, read in a config as the removed place `utils` coming back. Five other tasks
+met a config that still had the removed `utils` key, noticed only by the reviewer.
+
+**Context.** #164. Decided by the owner. It reworks Q83 and Q92 and the schemas of Q47; it changes the default of
+Q95. Entry folders, optional or not, are #170.
+
+**Status.** answered
+
+**Answer.** One general case, with no exception by kind: a part with one user, not exported, may lie in its
+user's file while the file stays small and readable — a plain function, a named schema, a step of a task, a timer
+and a listener among them; past that it moves out beside its user. The rule allows and does not require. Still a
+second thing: a second View, Presenter or store, which have places of their own in a unit; a second exported piece
+of stateful logic, task or schema; a function another file imports that is not what the file is named for; a
+file of unrelated functions. A schema that two or more files use keeps a file of its own. Written into law 5 of
+`references/model.md`, which no longer says a schema takes a file of its own; the card of a unit — the row of a
+part with one user, which replaces the row of a plain function with no other user, and the row "A second thing in
+a file"; a row of the card Task; and the schemas addition, where one row replaces the rows of a schema built
+inline and of a part of another schema. A middleware of the store library, `persist` included, is part of the
+store: the library is the package that does the job, and wrapping `create` in it is not reaching outside —
+a row of the Zustand stack's Store. The default of `folders.utils` is `_utils`, in `SKILL.md`, the
+session-start hook, the README and the cards; no project relied on the old default, so there is no migration. The
+removed `utils` key was a config error of the hook since Q91; the hook now puts config errors before the
+resolved values and says to delete the key, and `config.md` says the removed key is the top-level or an app's
+one. No budget is raised: the Zustand file lost two sentences that the cards View and Store state and a comment, and
+`config.md` a line on a missing file that `SKILL.md` states. The reviewer agent states none of these rules and
+is unchanged. The fixtures that changed: `docs/evals.md`, the last section.

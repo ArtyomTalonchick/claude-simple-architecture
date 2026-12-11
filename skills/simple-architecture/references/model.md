@@ -19,7 +19,7 @@ top-down; the first yes decides.
 | Type | Does it only describe data, and run nothing? |
 
 A type has two variants, placed and imported as a type: a **schema**, a data shape written as a value that checks
-data, in a file of its own; and a **constant**, a fixed value, in a constants file.
+data; and a **constant**, a fixed value, in a constants file.
 
 A **unit** is a folder named as its entry: a View, its Presenter — none when it has no logic — and what only they
 use. In an app with no UI, and at a root level that builds the routes, the entry is the file that gives the unit
@@ -155,6 +155,6 @@ Options and props name what the code does, never who calls it: no caller, screen
 variant, not a caller. Good: a `place`, card or row — a toast on a card, an undo link in a row.
 
 **5. A file holds one thing.** One View, Presenter, piece of stateful logic, task, plain function, store or
-schema, with its own types and constants and the plain functions only it uses, in a file no longer than
-`maxFileLines` (default 120). Functions of one purpose — the get and the set of one value — are one thing, in a
+schema, with its own types and constants and the parts only it uses, of any kind — while the file stays small and
+readable, no longer than `maxFileLines` (default 120). Functions of one purpose — the get and the set of one value — are one thing, in a
 file named by their common noun.

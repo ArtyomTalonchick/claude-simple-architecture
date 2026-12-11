@@ -1,5 +1,5 @@
-import { formatCount } from './utils/formatCount';
-import { useCartCount } from './utils/useCartCount';
+import { formatCount } from './_utils/formatCount';
+import { useCartCount } from './_utils/useCartCount';
 
 export const usePresenter = () => {
   const { count, add } = useCartCount();

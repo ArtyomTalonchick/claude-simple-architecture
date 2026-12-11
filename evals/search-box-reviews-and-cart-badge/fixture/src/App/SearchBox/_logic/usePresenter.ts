@@ -1,6 +1,6 @@
 import { useState, type ChangeEvent } from 'react';
 import { highlightMatch } from './highlightMatch';
-import { trimQuery } from './utils/trimQuery';
+import { trimQuery } from './_utils/trimQuery';
 
 const CITIES = ['Berlin', 'Lisbon', 'Oslo'];
 

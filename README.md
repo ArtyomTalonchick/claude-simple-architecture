@@ -77,7 +77,7 @@ src/
   main        the start file
   App/        root — the root level: a unit, as every unit below it
     _logic/        folders.logic — the unit's own code, tasks in _tasks/ (folders.tasks), plain
-                   functions in utils/ if wanted (folders.utils)
+                   functions in _utils/ if wanted (folders.utils)
     _stores/       folders.stores
     _components/   folders.components — units its units share
   tasks/      tasks — the tasks two or more units call

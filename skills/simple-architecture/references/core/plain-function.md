@@ -22,7 +22,7 @@ function in [the model](../model.md).
 ```
 SearchPage/
   _logic/
-    utils/            optional — or all flat in _logic/
+    _utils/           optional — or all flat in _logic/
       formatPrice     number -> text
       showResults     screen and search stores changed inside a screen transition, then the caret
                       redrawn — UI state

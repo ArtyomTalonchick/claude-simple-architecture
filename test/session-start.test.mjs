@@ -63,7 +63,7 @@ test('empty config: every default', () => {
   assert.ok(out.includes(placesLine('src')), 'names the six places beside the root level');
   assert.match(
     out,
-    /On every level: the own unit's non-UI code in _logic\/ next to its entry - only the unit itself imports from it - and the tasks only it calls in _logic\/_tasks\/; its plain functions flat in _logic\/ or all in _logic\/utils\/, one layout per unit; its stores in _stores\/, never in _logic\/; its types and constants files at the level root; shared child units in _components\/\./
+    /On every level: the own unit's non-UI code in _logic\/ next to its entry - only the unit itself imports from it - and the tasks only it calls in _logic\/_tasks\/; its plain functions flat in _logic\/ or all in _logic\/_utils\/, one layout per unit; its stores in _stores\/, never in _logic\/; its types and constants files at the level root; shared child units in _components\/\./
   );
   assert.match(out, /Tasks that two or more units call, and the stores those tasks reach, live in the app's tasks folder and stores folder; the types the places and the units share, in its types folder\./);
   assert.match(out, /The ui-kit knows nothing of the app - by import, by key or by meaning; lib holds modules by subject, each imported through its index, and only the core of a module reaches outside the process\. What each place imports is the table of places of the model \(references\/model\.md\); no place imports a level\./);
@@ -165,13 +165,13 @@ test('folders.stores: a custom name is used, and a value of the wrong type falls
   assert.ok(wrong.includes('"folders.stores" is not a folder name'), 'names folders.stores');
 });
 
-test('folders.utils: a unit\'s plain functions folder - a custom name is used, a wrong type falls back to utils, and the removed top-level utils is not touched', () => {
+test('folders.utils: a unit\'s plain functions folder - a custom name is used, a wrong type falls back to _utils, and the removed top-level utils is not touched', () => {
   const custom = runHook(JSON.stringify({ folders: { utils: 'fns' } }));
   assert.match(custom, /its plain functions flat in _logic\/ or all in _logic\/fns\/, one layout per unit;/);
   assert.doesNotMatch(custom, /problems|Config error|removed key/);
 
   const wrong = runHook(JSON.stringify({ folders: { utils: [] } }));
-  assert.match(wrong, /or all in _logic\/utils\/, one layout per unit;/);
+  assert.match(wrong, /or all in _logic\/_utils\/, one layout per unit;/);
   assert.ok(wrong.includes('"folders.utils" is not a folder name'), 'names folders.utils');
 
   const both = runHook(JSON.stringify({ utils: 'src/pure', folders: { utils: 'fns' } }));
@@ -216,11 +216,12 @@ test('lib in its old meaning: a folder that holds a ui-kit is a config error tha
   assert.doesNotMatch(apps, /apps\.server\.lib/);
 });
 
-test('utils: a config error that names lib, at the top level and per app, not a default and not an unknown key', () => {
+test('utils: a config error that says what to do, at the top level and per app, before the resolved values, not a default and not an unknown key', () => {
   const error = (label) =>
-    `\nConfig error: "${label}" is a removed key: the place is gone: its code moves to the folder of the key "lib", as modules by subject, each imported through its index. How to move an old config: references/config.md of the rules. Tell the user.\n`;
+    `\nConfig error: "${label}" is a removed key: the place is gone: delete the key and move the code of its folder to the folder of the key "lib", as modules by subject, each imported through its index. How to move an old config: references/config.md of the rules. Tell the user.\n`;
   const one = runHook(JSON.stringify({ root: 'src/App', utils: 'src/pure' }));
   assert.ok(one.includes(error('utils')), 'names the top-level key');
+  assert.ok(one.indexOf('Config error:') < one.indexOf('\nStack:'), 'the error comes before the resolved values');
   assert.ok(one.includes(placesLine('src')), 'no place takes the old folder');
   assert.doesNotMatch(one, /utils src|src\/pure|is not a known key|problems/);
 
@@ -228,6 +229,7 @@ test('utils: a config error that names lib, at the top level and per app, not a 
     JSON.stringify({ utils: 'src/pure', apps: { web: { root: 'web/src/App', utils: 'web/src/pure' }, api: { root: 'api/src/App' } } })
   );
   assert.ok(apps.includes(error('apps.web.utils')), 'names the key of an app');
+  assert.ok(apps.indexOf('Config error:') < apps.indexOf('\nApps - '), 'the error comes before the apps');
   assert.ok(apps.includes(error('utils')), 'names the top-level key beside apps');
   assert.doesNotMatch(apps, /apps\.api\.utils|web\/src\/pure|is not a known key|is ignored because "apps" is set/);
 });
