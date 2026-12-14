@@ -32,8 +32,8 @@ general-purpose agent as instructions, or follow it yourself; say which ran, nev
      [stateful logic](references/core/stateful-logic.md), [task](references/core/task.md),
      [plain function](references/core/plain-function.md), [store](references/core/store.md),
      [type](references/core/type.md);
-   - the places: [a unit](references/core/unit.md), [the app's logic folder](references/core/logic.md),
-     [the ui-kit](references/core/ui-kit.md), [lib](references/core/lib.md).
+   - the places: [a unit](references/core/unit.md), the app's [utils](references/core/utils.md) and
+     [hooks](references/core/hooks.md), [the ui-kit](references/core/ui-kit.md), [lib](references/core/lib.md).
      The app's tasks, stores and types folders and the shared package have no card: the model defines them.
 2. An addition — every file of its folder in `references/additions/` — only when its condition holds. Decide the
    conditions before reading any:
@@ -64,7 +64,8 @@ Every key is optional. The defaults:
   "uiKit": "src/ui-kit",
   "lib": "src/lib",
   "types": "src/types",
-  "logic": "src/logic",
+  "utils": "src/utils",
+  "hooks": "src/hooks",
   "stores": "src/stores",
   "tasks": "src/tasks",
   "folders": {
@@ -82,12 +83,12 @@ Every key is optional. The defaults:
 - **`stack`** — the stacks to read, in order, each named as its folder in `references/stack/`.
 - **`root`** — the folder of the app's root level, relative to the project root: never the source folder
   itself: the places lie beside it.
-- **`uiKit`**, **`lib`**, **`types`**, **`logic`**, **`stores`**, **`tasks`** — the places of the app
+- **`uiKit`**, **`lib`**, **`types`**, **`utils`**, **`hooks`**, **`stores`**, **`tasks`** — the places of the app
   outside its levels, each a folder relative to the project root, in the folder that holds `root`; by default
   named as its key, `ui-kit` for `uiKit`.
 - **`folders`** — the names of a level's parts ([a unit](references/core/unit.md)): its logic folder, the
-  tasks and plain functions folders inside that, its stores folder and its components folder. Not the places
-  `logic`, `tasks` and `stores`.
+  tasks and utils folders inside it, its stores and components folders — not the places `utils`, `tasks`,
+  `stores`.
 - **`maxFileLines`** — the lines above which a file is a violation.
 - **`storeAccess`** — how the stores of the stores folders are reached: `"direct"`, through the store's own API;
   `"closed"`, through named reads and writes

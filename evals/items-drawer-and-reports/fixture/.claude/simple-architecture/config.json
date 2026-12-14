@@ -2,7 +2,8 @@
   "stack": ["react", "zustand"],
   "uiKit": "src/kit",
   "lib": "src/remote",
-  "logic": "src/domain",
+  "utils": "src/domain",
+  "hooks": "src/shared",
   "tasks": "src/actions",
   "stores": "src/state",
   "types": "src/models",
@@ -10,6 +11,7 @@
     "components": "_parts",
     "tasks": "_jobs",
     "logic": "_code",
-    "stores": "_data"
+    "stores": "_data",
+    "utils": "_pure"
   }
 }

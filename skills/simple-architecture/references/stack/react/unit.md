@@ -11,7 +11,8 @@
   it renders `<RouterProvider>`. A guard is a `loader` that returns `redirect()`. The layout, the root route's
   `element`, holds `<Outlet />` and, as child units, the units over every page that hold a link — a nav bar, a
   drawer.
-- A folder named `hooks/` is a folder named by the kind of code, wherever a card forbids one.
+- A folder named `hooks/` is a folder named by the kind of code, wherever a card forbids one — not the app's
+  hooks folder.
 
 **Good.**
 
@@ -35,6 +36,7 @@ const router = createBrowserRouter([
 export const App = () => <RouterProvider router={router} />;
 
 // src/App/OrdersPage/_logic/useOrderSearch.ts — a hook lies in the logic folder
+// src/hooks/orders/useOrderDraft.ts — two units use it
 ```
 
 **Bad.**

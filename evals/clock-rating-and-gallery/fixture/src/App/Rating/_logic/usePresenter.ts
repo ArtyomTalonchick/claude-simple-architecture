@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { clampRating } from './clampRating';
-import { toStars } from './toStars';
+import { clampRating } from './_utils/clampRating';
+import { toStars } from './_utils/toStars';
 
 export const usePresenter = () => {
   const [rating, setRating] = useState(0);

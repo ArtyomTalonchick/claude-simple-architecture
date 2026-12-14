@@ -5,6 +5,34 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- **The app's `logic` place is replaced by `utils` and `hooks`, and the plain function is a util or a UI
+  function.** Tasks and stores had a pair of places seen by the path (`_tasks/` and `tasks/`, `_stores/` and
+  `stores/`); functions and stateful logic had none. Now the app's folders are `tasks`, `stores`, `utils`,
+  `hooks` and `types`: `utils/` holds the utils with users in two or more units, or among the app's tasks and
+  stores, and `hooks/` the stateful logic with such users, both in folders named by subject. A plain function is
+  a **util** — a computation, input to output: no task, no store, no screen, no I/O, the same in a unit and in
+  the app — or a **UI function**, which may reach a store, act on the screen and call a task as a Presenter
+  does. In a unit, a util in a file of its own lies in `_logic/_utils/`, no longer flat in `_logic/` by choice;
+  UI functions and stateful logic stay flat there, and a small function with one user may still lie in its
+  user's file. A task imports utils, not UI functions: a function a task calls that reaches a store is a step of
+  the task. A UI function that two or more units share lies in `hooks/` too, and that place keeps the limits
+  `logic` had: no store and no task, which come as arguments. The import table has rows for `utils` and `hooks`;
+  `lib` and the ui-kit import neither. A folder named `hooks/` is still a folder named by the kind of code
+  inside a unit, inside a place and in lib.
+  **Config:** the keys `utils` and `hooks` set the two places, by default `src/utils` and `src/hooks`; the key
+  `logic`, top-level or an app's, is a config error that names them, and `folders.logic` stays. The top-level
+  `utils`, a config error since the place was removed, is a place again and is not `folders.utils`, a unit's
+  utils folder. The card `core/logic.md` is replaced by `core/utils.md` and `core/hooks.md`; the model, the
+  cards Plain function, A unit, Task, Store, Stateful logic and The ui-kit, `SKILL.md`, the config reference,
+  the React and Zustand stacks, two additions, the session-start hook and the README follow, and the eval
+  fixtures are moved by hand. A core text may now say `hooks`, as the name of the place only. Budgets: the group
+  `model` is raised from 1,327 to 1,367 for the two new rows and the two variants, with the words taken from
+  `places` (2,805 to 2,774: two short cards for one) and `kinds` (2,868 to 2,859); `stacks` is raised from 3,474
+  to 3,477 for the React line on the app's hooks folder, with the words taken from `additions` (3,251 to 3,248).
+  No total is raised.
+
 ## [0.5.2] — 2026-12-11
 
 ### Changed

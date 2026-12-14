@@ -1,4 +1,4 @@
-import { countTags } from './countTags/countTags';
+import { countTags } from './_utils/countTags/countTags';
 
 const LABELS = ['fantasy, classics', 'classics, poetry', 'fantasy'];
 

@@ -1,7 +1,7 @@
 ## A unit
 
 **Place.** A unit's folder holds its entry, the logic folder (default `_logic/`) with its tasks folder
-(`_tasks/`) and plain functions folder (`_utils/`), the stores folder (`_stores/`), the components folder
+(`_tasks/`) and utils folder (`_utils/`), the stores folder (`_stores/`), the components folder
 (`_components/`), the types and constants files and child units. The View's style file beside it is
 part of the View.
 
@@ -11,8 +11,8 @@ part of the View.
 
 | Case | Answer |
 |---|---|
-| The logic folder | the unit's own Presenter, stateful logic and plain functions. The plain functions may all lie in the plain functions folder instead, each a file or an entry folder, with nothing else; another folder named by the kind of code (`helpers/`) is a violation |
-| The tasks folder | the tasks only this unit calls, with the plain functions only they use; a function the Presenter or stateful logic also uses lies outside it |
+| The logic folder | the unit's own Presenter, stateful logic and UI functions, flat. A util in a file of its own lies in the utils folder — a file or an entry folder, nothing else there — never flat; another folder named by the kind of code (`helpers/`) is a violation |
+| The tasks folder | the tasks only this unit calls, with the utils only they use; a function the Presenter or stateful logic also uses lies outside it |
 | A store, a types file or a constants file in the logic folder | a violation: a store lies in the stores folder, even with one user; the two files, at the unit's root |
 | Anything else at a unit's root — a logic file, a folder named by the kind of code (`helpers/`), a folder named as a place (`lib/`) — or an empty folder of the shape | a violation |
 | An entry folder | an option anywhere, chosen per file: a file's parts may lie flat beside it, a part's own parts too, at any depth. It holds its entry ([the model](../model.md), law 2), the parts, their own entry folders and tests — no other folder; the Presenter has none |
@@ -24,7 +24,7 @@ part of the View.
 | The start file (`main`) | imports the root entry, the child units of the root level it wraps the entry in, the tasks it calls on start — of the root unit's tasks folder, or of the app's that set up a [lib](lib.md) module — the base, types |
 | A test | lies beside its code or in a tests folder there, a fixture of one unit's or lib module's tests in the lowest such folder covering them: no part of the shape, its imports and length not checked |
 | The test infrastructure — the runner's setup, fixtures units or lib modules share | one folder beside the start file, checked only by its place; app code importing it is a violation |
-| A part with one user, not exported, or only for a test, whatever its kind — a plain function, a named schema, a step of a task, a timer, a listener — above or inside its user, an option's value among them | may lie in its user's file while the file stays small and readable; past that, it moves out beside its user |
+| A part with one user, not exported, or only for a test, whatever its kind — a plain function, a named schema, a step of a task, a timer, a listener — above or inside its user, an option's value among them | may lie in its user's file while the file stays small and readable; past that, it moves out |
 | A second thing in a file | a violation: a second View, Presenter or store; a second exported piece of stateful logic, task or schema; a function another file imports that is not what the file is named for; a file of unrelated functions (`helpers`) |
 | A file over `maxFileLines` | a violation by the whole file; a file written by a tool is not checked |
 | A relative path or an alias | judged the same |
@@ -48,9 +48,10 @@ src/
           orderSearch
           toSearchView    a part: only orderSearch uses it
         orderSort
-        compareDates      only orderSort uses it — flat beside it
-        toDay             a part of compareDates — flat too
         pageSize          getPageSize and setPageSize
+        _utils/
+          compareDates    only orderSort uses it
+          toDay           a part of compareDates
         _tasks/
           exportOrders    toFileName and a retry timer above it: only it uses them
           toCsvRow        only exportOrders uses it
@@ -79,7 +80,7 @@ src/
           statuses        beside index — two entries
           index
           toLabel
-        formatTotal       imported by OrderTable's presenter — a parent's logic folder
+        openOrder         imported by OrderTable's presenter — a parent's logic folder
         helpers           unrelated functions
         functions/        named by the kind of code
         sortOrders        also exports byDate, which statuses imports

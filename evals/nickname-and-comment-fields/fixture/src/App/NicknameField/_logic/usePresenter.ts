@@ -1,5 +1,5 @@
 import { useState, type ChangeEvent } from 'react';
-import { isValidNickname, NICKNAME_MAX_LENGTH } from './isValidNickname';
+import { isValidNickname, NICKNAME_MAX_LENGTH } from './_utils/isValidNickname';
 
 export const usePresenter = () => {
   const [nickname, setNickname] = useState('');

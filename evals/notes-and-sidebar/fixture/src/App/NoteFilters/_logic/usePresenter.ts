@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { NoteFilter } from '../../../types/noteFilter';
-import { filterLabel } from './filterLabel';
+import { filterLabel } from './_utils/filterLabel';
 
 const FILTERS: NoteFilter[] = ['all', 'pinned'];
 

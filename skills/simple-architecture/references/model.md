@@ -19,7 +19,8 @@ top-down; the first yes decides.
 | Type | Does it only describe data, and run nothing? |
 
 A type has two variants, placed and imported as a type: a **schema**, a data shape written as a value that checks
-data; and a **constant**, a fixed value, in a constants file.
+data; and a **constant**, a fixed value, in a constants file. A plain function is a **util** — a computation,
+input to output: no task, no store, no screen, no I/O — or, any other, a **UI function**.
 
 A **unit** is a folder named as its entry: a View, its Presenter — none when it has no logic — and what only they
 use. In an app with no UI, and at a root level that builds the routes, the entry is the file that gives the unit
@@ -44,7 +45,8 @@ src/
     OrdersPage/         a child unit: the same shape
   tasks/                the app's folders
   stores/
-  logic/
+  utils/
+  hooks/
   types/
   lib/                  the base
     http/               a lib module
@@ -60,8 +62,8 @@ optional, are those of the map.
 
 - **tasks** — the tasks that two or more units call, with their parts;
 - **stores** — the stores those tasks reach;
-- **logic** — the functions and stateful logic with users in two or more units, or among the app's tasks and
-  stores;
+- **utils** — the utils with users in two or more units, or among the app's tasks and stores;
+- **hooks** — the stateful logic with such users;
 - **types** — the types, schemas and constants these folders share with each other or with the units; the tasks
   folder holds no types file and no constants file.
 
@@ -104,9 +106,10 @@ By place — a place imports only what its row names:
 | Place | Imports |
 |---|---|
 | levels | every place below |
-| tasks | stores, logic, lib, types |
-| stores | logic, lib modules that reach nothing outside, types |
-| logic | lib, types, types of the ui-kit |
+| tasks | stores, utils, lib, types |
+| stores | utils, lib modules that reach nothing outside, types |
+| utils | lib modules that reach nothing outside, types, types of the ui-kit |
+| hooks | utils, lib, types, types of the ui-kit |
 | lib | lib, types (in adapters only) |
 | the ui-kit | lib modules that reach nothing outside |
 | types | types, lib modules that reach nothing outside, the shared package |
@@ -114,15 +117,15 @@ By place — a place imports only what its row names:
 ```
 levels
   │
-  ├───────────────┐
-  ▼               ▼
-tasks         the ui-kit
-  ▼               │
-stores            │
-  ▼               │
-logic             │
-  ▼               │
-lib ◄─────────────┘
+  ├──────────┬───────────┐
+  ▼          ▼           ▼
+tasks      hooks     the ui-kit
+  ▼          │           │
+stores       │           │
+  ▼          │           │
+utils ◄──────┘           │
+  ▼                      │
+lib ◄────────────────────┘
   ▼
 types
 ```
@@ -141,9 +144,10 @@ By kind — a kind imports only what its row names; "types" covers schemas and c
 | View | its own Presenter, child units and components, types |
 | Presenter | stateful logic, tasks, stores, plain functions, types |
 | stateful logic | as a Presenter |
-| task | tasks, stores, plain functions, types |
-| plain function | plain functions, stores, types; one that only the UI side uses, also tasks |
-| store | plain functions that reach no store, types |
+| task | tasks, stores, utils, types |
+| util | utils, types |
+| UI function | plain functions, stores, tasks, types |
+| store | utils, types |
 | type | types |
 
 Code of the base counts as its kind. Lib is called by meaning: an action of the app is a task, and the task calls

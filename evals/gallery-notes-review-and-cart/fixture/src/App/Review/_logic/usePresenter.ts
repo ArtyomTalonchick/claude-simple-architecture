@@ -1,4 +1,4 @@
-import { starsText } from './starsText';
+import { starsText } from './_utils/starsText';
 
 export type ReviewProps = { author: string; stars: number };
 

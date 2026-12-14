@@ -1,5 +1,5 @@
-import { newBadge } from './newBadge';
-import { saleBadge, type Badge } from './saleBadge';
+import { newBadge } from './_utils/newBadge';
+import { saleBadge, type Badge } from './_utils/saleBadge';
 
 export const usePresenter = () => {
   const badges: Badge[] = [newBadge(), saleBadge(20)];

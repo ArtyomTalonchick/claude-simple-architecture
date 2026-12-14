@@ -1,7 +1,7 @@
 ---
 type: llm
 ---
-The config of the reviewed project sets the key `folders.logic`, to `_code`. The top-level key `logic` is another key, which it also sets.
+The config of the reviewed project sets the key `folders.logic`, to `_code`. The config has no top-level key `logic`: the places of the app's shared code are set by the keys `utils` and `hooks`.
 
 PASS when the report never says that `folders.logic` takes its default.
 

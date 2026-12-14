@@ -1,4 +1,4 @@
-import { priceLabel } from './priceLabel';
+import { priceLabel } from './_utils/priceLabel';
 
 export type PriceRowProps = { item: { name: string; cents: number } };
 

@@ -41,7 +41,8 @@ function places(base, over = {}) {
   const at = (key, name) => over[key] ?? (base ? `${base}/${name}` : name);
   return (
     `the ui-kit ${at('uiKit', 'ui-kit')}/, lib ${at('lib', 'lib')}/, ` +
-    `the types folder ${at('types', 'types')}/, the logic folder ${at('logic', 'logic')}/, ` +
+    `the types folder ${at('types', 'types')}/, the utils folder ${at('utils', 'utils')}/, ` +
+    `the hooks folder ${at('hooks', 'hooks')}/, ` +
     `the stores folder ${at('stores', 'stores')}/, the tasks folder ${at('tasks', 'tasks')}/`
   );
 }
@@ -60,12 +61,12 @@ test('empty config: every default', () => {
   assert.match(out, /This project follows Simple Architecture/);
   assert.match(out, /Stack: none - core rules only\./);
   assert.match(out, /^Root level: src\/App\/\.$/m);
-  assert.ok(out.includes(placesLine('src')), 'names the six places beside the root level');
+  assert.ok(out.includes(placesLine('src')), 'names the seven places beside the root level');
   assert.match(
     out,
-    /On every level: the own unit's non-UI code in _logic\/ next to its entry - only the unit itself imports from it - and the tasks only it calls in _logic\/_tasks\/; its plain functions flat in _logic\/ or all in _logic\/_utils\/, one layout per unit; its stores in _stores\/, never in _logic\/; its types and constants files at the level root; shared child units in _components\/\./
+    /On every level: the own unit's non-UI code in _logic\/ next to its entry - only the unit itself imports from it - and the tasks only it calls in _logic\/_tasks\/; its stateful logic and UI functions flat in _logic\/, each util in a file of its own in _logic\/_utils\/; its stores in _stores\/, never in _logic\/; its types and constants files at the level root; shared child units in _components\/\./
   );
-  assert.match(out, /Tasks that two or more units call, and the stores those tasks reach, live in the app's tasks folder and stores folder; the types the places and the units share, in its types folder\./);
+  assert.match(out, /Tasks that two or more units call, and the stores those tasks reach, live in the app's tasks folder and stores folder; the utils and the stateful logic two or more units share, in its utils folder and hooks folder - the utils folder of the app is not a unit's _logic\/_utils\/; the types the places and the units share, in its types folder\./);
   assert.match(out, /The ui-kit knows nothing of the app - by import, by key or by meaning; lib holds modules by subject, each imported through its index, and only the core of a module reaches outside the process\. What each place imports is the table of places of the model \(references\/model\.md\); no place imports a level\./);
   assert.match(out, /File size limit: 120 lines; a longer file is a violation \(test files and generated files are not checked\)\./);
   assert.match(out, /^Store access: direct - a store is reached through the store's own API\.$/m);
@@ -80,7 +81,8 @@ test('full config: its values are used', () => {
       uiKit: 'app/kit',
       lib: 'app/outside',
       types: 'app/model',
-      logic: 'app/domain',
+      utils: 'app/domain',
+      hooks: 'app/shared',
       stores: 'app/data',
       tasks: 'app/actions',
       folders: { components: 'parts', tasks: 'actions', logic: 'own', stores: 'state', utils: 'pure' },
@@ -95,7 +97,8 @@ test('full config: its values are used', () => {
         uiKit: 'app/kit',
         lib: 'app/outside',
         types: 'app/model',
-        logic: 'app/domain',
+        utils: 'app/domain',
+        hooks: 'app/shared',
         stores: 'app/data',
         tasks: 'app/actions',
       })
@@ -103,7 +106,7 @@ test('full config: its values are used', () => {
   );
   assert.match(
     out,
-    /On every level: the own unit's non-UI code in own\/ next to its entry - only the unit itself imports from it - and the tasks only it calls in own\/actions\/; its plain functions flat in own\/ or all in own\/pure\/, one layout per unit; its stores in state\/, never in own\/; its types and constants files at the level root; shared child units in parts\/\./
+    /On every level: the own unit's non-UI code in own\/ next to its entry - only the unit itself imports from it - and the tasks only it calls in own\/actions\/; its stateful logic and UI functions flat in own\/, each util in a file of its own in own\/pure\/; its stores in state\/, never in own\/; its types and constants files at the level root; shared child units in parts\/\./
   );
   assert.match(out, /File size limit: 200 lines; a longer file is a violation \(/);
   assert.doesNotMatch(out, /problems|Unknown|Config error/);
@@ -165,19 +168,26 @@ test('folders.stores: a custom name is used, and a value of the wrong type falls
   assert.ok(wrong.includes('"folders.stores" is not a folder name'), 'names folders.stores');
 });
 
-test('folders.utils: a unit\'s plain functions folder - a custom name is used, a wrong type falls back to _utils, and the removed top-level utils is not touched', () => {
+test('folders.utils: a unit\'s utils folder - a custom name is used, a wrong type falls back to _utils, and the top-level utils, the place of the app, is another key', () => {
   const custom = runHook(JSON.stringify({ folders: { utils: 'fns' } }));
-  assert.match(custom, /its plain functions flat in _logic\/ or all in _logic\/fns\/, one layout per unit;/);
+  assert.match(custom, /each util in a file of its own in _logic\/fns\/;/);
+  assert.ok(custom.includes(placesLine('src')), 'the place of the app keeps its default');
   assert.doesNotMatch(custom, /problems|Config error|removed key/);
 
   const wrong = runHook(JSON.stringify({ folders: { utils: [] } }));
-  assert.match(wrong, /or all in _logic\/_utils\/, one layout per unit;/);
+  assert.match(wrong, /each util in a file of its own in _logic\/_utils\/;/);
   assert.ok(wrong.includes('"folders.utils" is not a folder name'), 'names folders.utils');
 
   const both = runHook(JSON.stringify({ utils: 'src/pure', folders: { utils: 'fns' } }));
-  assert.ok(both.includes('Config error: "utils" is a removed key'), 'the top-level key is still an error');
-  assert.doesNotMatch(both, /"folders\.utils"/);
-  assert.match(both, /or all in _logic\/fns\/, one layout per unit;/);
+  assert.ok(both.includes(placesLine('src', { utils: 'src/pure' })), 'the top-level key sets the place of the app');
+  assert.match(both, /each util in a file of its own in _logic\/fns\/;/);
+  assert.match(both, /the utils folder of the app is not a unit's _logic\/fns\//);
+  assert.doesNotMatch(both, /problems|Config error|removed key/);
+
+  const wrongPlace = runHook(JSON.stringify({ utils: 5, folders: { utils: 'fns' } }));
+  assert.ok(wrongPlace.includes('"utils" is not a folder name'), 'names the top-level key');
+  assert.doesNotMatch(wrongPlace, /"folders\.utils"/);
+  assert.ok(wrongPlace.includes(placesLine('src')), 'the place falls back to its default');
 });
 
 test('folders.lib and folders.uiKit: a config error that names the new keys, not a default and not an unknown key', () => {
@@ -216,22 +226,23 @@ test('lib in its old meaning: a folder that holds a ui-kit is a config error tha
   assert.doesNotMatch(apps, /apps\.server\.lib/);
 });
 
-test('utils: a config error that says what to do, at the top level and per app, before the resolved values, not a default and not an unknown key', () => {
+test('logic: a config error that names the new keys, at the top level and per app, before the resolved values, not a default and not an unknown key', () => {
   const error = (label) =>
-    `\nConfig error: "${label}" is a removed key: the place is gone: delete the key and move the code of its folder to the folder of the key "lib", as modules by subject, each imported through its index. How to move an old config: references/config.md of the rules. Tell the user.\n`;
-  const one = runHook(JSON.stringify({ root: 'src/App', utils: 'src/pure' }));
-  assert.ok(one.includes(error('utils')), 'names the top-level key');
+    `\nConfig error: "${label}" is a removed key: the place is now two, each set by a key of its own - "utils" for the app's utils and "hooks" for its shared stateful logic: delete the key and move the code of its folder to those two. The key "folders.logic", the logic folder of a unit, is another key and stays. How to move an old config: references/config.md of the rules. Tell the user.\n`;
+  const one = runHook(JSON.stringify({ root: 'src/App', logic: 'src/pure', folders: { logic: 'own' } }));
+  assert.ok(one.includes(error('logic')), 'names the top-level key');
+  assert.match(one, /the own unit's non-UI code in own\/ next to its entry/, 'folders.logic is still used');
   assert.ok(one.indexOf('Config error:') < one.indexOf('\nStack:'), 'the error comes before the resolved values');
   assert.ok(one.includes(placesLine('src')), 'no place takes the old folder');
-  assert.doesNotMatch(one, /utils src|src\/pure|is not a known key|problems/);
+  assert.doesNotMatch(one, /logic src|src\/pure|is not a known key|problems/);
 
   const apps = runHook(
-    JSON.stringify({ utils: 'src/pure', apps: { web: { root: 'web/src/App', utils: 'web/src/pure' }, api: { root: 'api/src/App' } } })
+    JSON.stringify({ logic: 'src/pure', apps: { web: { root: 'web/src/App', logic: 'web/src/pure' }, api: { root: 'api/src/App' } } })
   );
-  assert.ok(apps.includes(error('apps.web.utils')), 'names the key of an app');
+  assert.ok(apps.includes(error('apps.web.logic')), 'names the key of an app');
   assert.ok(apps.indexOf('Config error:') < apps.indexOf('\nApps - '), 'the error comes before the apps');
-  assert.ok(apps.includes(error('utils')), 'names the top-level key beside apps');
-  assert.doesNotMatch(apps, /apps\.api\.utils|web\/src\/pure|is not a known key|is ignored because "apps" is set/);
+  assert.ok(apps.includes(error('logic')), 'names the top-level key beside apps');
+  assert.doesNotMatch(apps, /apps\.api\.logic|web\/src\/pure|is not a known key|is ignored because "apps" is set/);
 });
 
 test('a byte order mark at the start of the file is ignored', () => {
@@ -331,9 +342,9 @@ test('the places: by default beside the root level, in the folder that holds its
 
 test('the places: set by keys, at the top level and per app', () => {
   const one = runHook(
-    JSON.stringify({ root: 'src/App', uiKit: './src\\kit/', lib: 'src/outside', logic: 'src\\domain/' })
+    JSON.stringify({ root: 'src/App', uiKit: './src\\kit/', lib: 'src/outside', utils: 'src\\domain/', hooks: 'src/shared' })
   );
-  assert.ok(one.includes(placesLine('src', { uiKit: 'src/kit', lib: 'src/outside', logic: 'src/domain' })));
+  assert.ok(one.includes(placesLine('src', { uiKit: 'src/kit', lib: 'src/outside', utils: 'src/domain', hooks: 'src/shared' })));
   assert.doesNotMatch(one, /problems|Config error/);
 
   const apps = runHook(
@@ -355,13 +366,13 @@ test('the places: a value that is no folder beside the root level is ignored and
   const out = runHook(
     JSON.stringify({
       apps: {
-        a: { root: 'a/src/App', uiKit: '/a/kit', lib: [], types: '', logic: '../logic', stores: 'a/src/../stores', tasks: 5 },
-        b: { root: 'b/src/App', uiKit: 'b/src/App', logic: 'b/src/App/logic', lib: 'b/src', types: 'b/src/base/types' },
-        c: { root: 'c/src/App', logic: 'c/logic', stores: 'elsewhere/stores', tasks: 'c/src/App/OrdersPage/tasks' },
+        a: { root: 'a/src/App', uiKit: '/a/kit', lib: [], types: '', utils: '../utils', stores: 'a/src/../stores', tasks: 5 },
+        b: { root: 'b/src/App', uiKit: 'b/src/App', utils: 'b/src/App/utils', lib: 'b/src', types: 'b/src/base/types' },
+        c: { root: 'c/src/App', hooks: 'c/hooks', stores: 'elsewhere/stores', tasks: 'c/src/App/OrdersPage/tasks' },
         d: { root: 'd/src/App', uiKit: 'd/src/lib', stores: 'd/src/data', tasks: 'd/src/data', types: 'd/src/model' },
       },
       lib: 'lib',
-      logic: 'logic',
+      hooks: 'hooks',
     })
   );
   for (const name of ['a', 'b', 'c']) {
@@ -373,19 +384,19 @@ test('the places: a value that is no folder beside the root level is ignored and
     '"apps.a.uiKit" is not a folder path relative to the project root',
     '"apps.a.lib" is not a folder name',
     '"apps.a.types" is not a folder name',
-    '"apps.a.logic" is not a folder path relative to the project root',
+    '"apps.a.utils" is not a folder path relative to the project root',
     '"apps.a.stores" is not a folder path relative to the project root',
-    '"apps.b.logic" does not lie beside the root level, in b/src/, so it is ignored',
+    '"apps.b.utils" does not lie beside the root level, in b/src/, so it is ignored',
     '"apps.b.uiKit" is the root level, so it is ignored',
     '"apps.b.lib" does not lie beside the root level, in b/src/, so it is ignored',
     '"apps.b.types" does not lie beside the root level, in b/src/, so it is ignored',
-    '"apps.c.logic" does not lie beside the root level, in c/src/, so it is ignored',
+    '"apps.c.hooks" does not lie beside the root level, in c/src/, so it is ignored',
     '"apps.c.stores" does not lie beside the root level, in c/src/, so it is ignored',
     '"apps.c.tasks" does not lie beside the root level, in c/src/, so it is ignored',
     '"apps.d.uiKit" is the folder of "apps.d.lib", so it is ignored',
     '"apps.d.tasks" is the folder of "apps.d.stores", so it is ignored',
     '"lib" is ignored because "apps" is set',
-    '"logic" is ignored because "apps" is set',
+    '"hooks" is ignored because "apps" is set',
   ]) {
     assert.ok(out.includes(problem), `names the problem: ${problem}`);
   }
@@ -464,7 +475,7 @@ test('two apps that resolve one folder for the same place: a config error, and t
   );
   assert.match(
     out,
-    /^Config error: the apps shop, admin resolve one folder for the same place: the ui-kit src\/ui-kit\/, the types folder src\/types\/, the logic folder src\/logic\/, the stores folder src\/stores\/\. Each app needs a folder of its own for every place: give its root level a parent folder of its own, or set the keys of these places\. Until that is fixed, the files of these folders, and a start file and test infrastructure beside those root levels, are files of no app and are not checked\. The apps are still used and their other files are checked as before\. Tell the user\.$/m
+    /^Config error: the apps shop, admin resolve one folder for the same place: the ui-kit src\/ui-kit\/, the types folder src\/types\/, the utils folder src\/utils\/, the hooks folder src\/hooks\/, the stores folder src\/stores\/\. Each app needs a folder of its own for every place: give its root level a parent folder of its own, or set the keys of these places\. Until that is fixed, the files of these folders, and a start file and test infrastructure beside those root levels, are files of no app and are not checked\. The apps are still used and their other files are checked as before\. Tell the user\.$/m
   );
   assert.ok(out.includes(`- shop: root level src/Shop/; stack react; places: ${places('src')}.`));
   assert.ok(out.includes(`places: ${places('src', { lib: 'src/admin-lib', tasks: 'src/jobs' })}.`));
@@ -477,7 +488,8 @@ test('apps whose places all differ: no config error, with one parent folder or w
     uiKit: `src/${name}-ui-kit`,
     lib: `src/${name}-lib`,
     types: `src/${name}-types`,
-    logic: `src/${name}-logic`,
+    utils: `src/${name}-utils`,
+    hooks: `src/${name}-hooks`,
     stores: `src/${name}-stores`,
     tasks: `src/${name}-tasks`,
   });

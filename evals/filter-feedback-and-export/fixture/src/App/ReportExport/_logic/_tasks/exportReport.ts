@@ -1,5 +1,5 @@
 import { getReportRows, postExport } from '../../../../lib/api';
-import { toCsvRow } from '../toCsvRow';
+import { toCsvRow } from '../_utils/toCsvRow';
 
 export const exportReport = async () => {
   const rows = await getReportRows();

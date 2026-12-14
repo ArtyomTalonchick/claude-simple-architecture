@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { STATUS_COLORS, type StatusName } from '../constants';
-import { swatches } from './swatches';
+import { swatches } from './_utils/swatches';
 
 export const usePresenter = () => {
   const [selected, setSelected] = useState<StatusName>('open');

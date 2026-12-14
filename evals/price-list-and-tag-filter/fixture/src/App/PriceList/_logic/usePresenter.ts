@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
-import { formatPrice } from './formatPrice';
-import { sortByPrice } from './sortByPrice';
+import { formatPrice } from './_utils/formatPrice';
+import { sortByPrice } from './_utils/sortByPrice';
 
 const ITEMS = [
   { name: 'Tea', cents: 450 },

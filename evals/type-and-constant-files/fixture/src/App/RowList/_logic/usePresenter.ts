@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { PAGE_SIZE, visibleRows } from './visibleRows';
+import { PAGE_SIZE, visibleRows } from './_utils/visibleRows';
 
 const ROWS = ['One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven'];
 

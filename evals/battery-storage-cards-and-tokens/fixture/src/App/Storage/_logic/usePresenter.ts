@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { toCardStatus } from '../../../logic/gauges/toCardStatus';
+import { toCardStatus } from '../../../utils/gauges/toCardStatus';
 import type { Gauge } from '../../../types/gauge';
 import { loadStorage } from './_tasks/loadStorage';
 

@@ -126,7 +126,7 @@ No findings: the change follows every rule checked (<N> rules).
 
 ```
 Warnings:
-- src/tasks/priceOrder.ts — <Rule name>: one user today; src/cart/Cart.tsx (unit cart) comes later in this task.
+- src/utils/orders/orderPrice.ts — <Rule name>: one user today; src/cart/Cart.tsx (unit cart) comes later in this task.
 - src/main.ts — not checked, a file of no app: the apps shop and admin resolve one folder for a place.
 - Exception for schemas not applied: docs/exceptions.md, named in the context, is not on disk.
 - A newer version of the plugin is installed (<newer>); this session uses <version>. Restart the session to load it.

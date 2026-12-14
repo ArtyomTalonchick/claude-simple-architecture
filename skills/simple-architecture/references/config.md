@@ -8,10 +8,11 @@ In every case the user is told what was not used and why.
 
 ## The places of an app
 
-`uiKit`, `lib`, `types`, `logic`, `stores` and `tasks` — at the top level, and in each app of `apps` — each
-name the folder of one place, relative to the project root. A place lies beside the root level: in the folder
+`uiKit`, `lib`, `types`, `utils`, `hooks`, `stores` and `tasks` — at the top level, and in each app of `apps` —
+each name the folder of one place, relative to the project root. A place lies beside the root level: in the folder
 that holds the root level's folder, never inside a level. Its default is that folder with the key's name,
-`ui-kit` for `uiKit` — `src/lib` for the root `src/App`.
+`ui-kit` for `uiKit` — `src/lib` for the root `src/App`. `utils` is the app's utils folder; a unit's is
+`folders.utils`.
 
 ## Keys of older versions
 
@@ -21,8 +22,8 @@ Each is a config error that names the new key; no default stands in for the old 
 - `folders.uiKit` — set `uiKit`: the ui-kit lies beside the root level, outside lib.
 - `lib` in its old meaning, the whole pure zone — the folder it names, or its default, holds a `ui-kit` folder:
   the ui-kit moves to the folder of `uiKit`.
-- `utils`, top-level or an app's — the place is gone: delete the key, move its code to `lib` as modules by
-  subject. `folders.utils`, a unit's plain functions folder, is another key.
+- `logic`, top-level or an app's — the place is now two: set `utils` and `hooks`, and move its code there.
+  `folders.logic`, a unit's logic folder, stays.
 
 A root level that is the source folder itself (`"root": "src"`, the old default) moves its root unit into a
 folder of its own, by default `src/App`: the places lie beside it.

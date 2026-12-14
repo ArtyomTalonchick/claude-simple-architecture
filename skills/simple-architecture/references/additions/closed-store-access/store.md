@@ -19,7 +19,7 @@ store, where it lies and what it imports stay as they are.
     file; a read function (`getOrderById(id)`) that applies it to the current state; and, in an app with a UI, a
     read subscription that subscribes with it, for a Presenter or stateful logic. Both are always written and
     use the same getter: one that repeats the reading is a violation;
-  - `writes` — everything that changes the store: plain functions (`addOrderInStore(order)`,
+  - `writes` — everything that changes the store: functions (`addOrderInStore(order)`,
     `resetOrdersInStore()`);
   - `index` — re-exports everything from `reads` and from `writes`, and nothing else.
 - Inside the folder:
@@ -48,11 +48,11 @@ store, where it lies and what it imports stay as they are.
   - a test's use of the store object is never a violation: it may import the store file, set and reset its
     state, and read the whole state in an assertion;
   - a Presenter or other stateful logic calls read subscriptions and writes, and may call a read function, in a
-    handler and elsewhere; a task or a plain function calls read functions and writes. A read subscription called
+    handler and elsewhere; a task or a UI function calls read functions and writes. A read subscription called
     from a task or a plain function, or any of them from a View, is a violation.
 - A write:
-  - changes the data of its own store and nothing else: I/O, another store or a task in it is a violation. It is a
-    plain function, never a task; what makes a business action a task does not change ([Task](../../core/task.md));
+  - changes the data of its own store and nothing else: I/O, another store or a task in it is a violation. It is the
+    store's own, never a task; what makes a business action a task does not change ([Task](../../core/task.md));
   - may compute over the store's data — keep a list ordered, replace or remove an item by id. That logic lives in
     the write, not in the store object;
   - ends with `InStore`, so a task and the write it calls share a verb: `addOrder` calls `addOrderInStore`.
@@ -85,7 +85,7 @@ src/
       index             re-exports reads and writes
   tasks/
     addOrder            server call, then addOrderInStore(order) — imports stores/ordersStore/index
-    orderTotal          a plain function: getOrderById(id), then the sum
+    orderTotal          a task's step: getOrderById(id), then the sum
   App/
     OrdersPage/
       _logic/

@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useCallsStore } from '../../_stores/useCallsStore';
 import { loadCalls } from './_tasks/loadCalls';
-import { formatDuration } from './formatDuration';
+import { formatDuration } from './_utils/formatDuration';
 
 export const usePresenter = () => {
   const calls = useCallsStore((state) => state.calls);

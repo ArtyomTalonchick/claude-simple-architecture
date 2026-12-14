@@ -1,4 +1,4 @@
-import type { Field } from '../types';
+import type { Field } from '../../types';
 
 export const fieldLabels = (fields: Field[]) =>
   fields.map((field) =>

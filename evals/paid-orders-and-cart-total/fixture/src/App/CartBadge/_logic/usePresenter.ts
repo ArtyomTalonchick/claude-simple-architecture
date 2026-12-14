@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { useCartTotal } from '../../../logic/cart/useCartTotal';
+import { useCartTotal } from '../../../hooks/cart/useCartTotal';
 import { useCartStore } from '../../../stores/useCartStore';
 import { loadCart } from '../../../tasks/cart/loadCart';
 import { formatMoney } from '../../../lib/money';

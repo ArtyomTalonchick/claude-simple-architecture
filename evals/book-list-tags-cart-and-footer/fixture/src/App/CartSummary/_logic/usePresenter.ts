@@ -1,4 +1,4 @@
-import { cartTotal } from './cartTotal';
+import { cartTotal } from './_utils/cartTotal';
 
 const LINES = [
   { price: 12, quantity: 2 },

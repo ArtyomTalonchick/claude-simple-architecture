@@ -3,13 +3,13 @@
 **Kind.** Is it shared data that lives longer than one call? A store file holds the data and its own API — reading
 and changing that data — and nothing else.
 
-**Imports.** Plain functions that reach no store, types — the row of a store in [the model](../model.md).
+**Imports.** Utils, types — the row of a store in [the model](../model.md).
 
 **Cases.**
 
 | Case | Answer |
 |---|---|
-| How it is reached | through its own API. A Presenter and stateful logic subscribe to it or call the API; a task and a plain function call the API at any moment they run — a task after its own `await` too — and never subscribe |
+| How it is reached | through its own API. A Presenter and stateful logic subscribe to it or call the API; a task and a UI function call the API at any moment they run — a task after its own `await` too — and never subscribe |
 | A subscription the store file exports for a Presenter or stateful logic: whether a user is signed in | part of the store, when it means the same to every user |
 | A computation for one of its users: one page's title | a violation: that user's own logic |
 | A server call or a step of a business action in a store file | a violation: a [task](task.md) |

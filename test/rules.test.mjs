@@ -441,7 +441,7 @@ test('the budgets of the files are within their groups', () => {
 test('the model has the questions of seven kinds and the rows of two import tables', () => {
   const model = modelTables(read(`${references}/model.md`));
   assert.equal(model.questions.length, 7);
-  assert.equal(model.imports.length, 14);
+  assert.equal(model.imports.length, 16);
 });
 
 for (const [file, budget] of Object.entries(budgets)) {
@@ -494,13 +494,14 @@ for (const file of filesOnDisk().filter((f) => formatOf(f) === 'stack')) {
   });
 }
 
-test('the model, the cards and the additions say "stateful logic", never "hook"', () => {
+// `hooks`, in lower case and as a whole word, is the name of a place of the app, not the word for the kind.
+test('the model, the cards and the additions say "stateful logic", never "hook" - but for the place `hooks`', () => {
   const texts = filesOnDisk().filter(
     (f) => f === `${references}/model.md` || f.startsWith(`${references}/core/`) || formatOf(f) === 'addition',
   );
   assert.deepEqual(
-    texts.filter((file) => /hook/i.test(read(file))),
+    texts.filter((file) => /hook/i.test(read(file).replace(/\bhooks\b/g, ''))),
     [],
-    'core texts that say "hook": the word belongs to a stack',
+    'core texts that say "hook" for the kind: the word belongs to a stack',
   );
 });

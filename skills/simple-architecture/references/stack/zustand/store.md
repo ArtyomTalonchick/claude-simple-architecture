@@ -12,7 +12,7 @@ covers follow [closed store access](closed-store-access/store.md) instead.
 | Case | Answer |
 |---|---|
 | Subscribing | calling the store hook with a selector, or a read hook of the store file (`useHasOrders`): in a Presenter or stateful logic only |
-| The API a task and a plain function call | `getState()`, `setState()` and an action read through `getState()`, with no middleware such as thunks; using them does not make a function a task. A handler of a Presenter or of stateful logic may call them too |
+| The API a task and a UI function call | `getState()`, `setState()` and an action read through `getState()`, with no middleware such as thunks; using them does not make a function a task. A handler of a Presenter or of stateful logic may call them too |
 | An action in a Presenter or stateful logic | taken from the store hook and called in a handler |
 | A middleware of the library — `persist` included | part of the store: wrapping `create` in it is not reaching outside ([Lib](../../core/lib.md)) |
 | What an action does | reads and changes the store's state. One that calls the server or a task is a violation: the task does that, and the action only sets the result |
@@ -44,7 +44,7 @@ export const searchShows = async (query: string) => {
   }
 };
 
-// _logic/showResults.ts — a plain function calls an action read through getState()
+// _logic/showResults.ts — a UI function calls an action read through getState()
 export const showResults = (query: string) => useSearchStore.getState().setQuery(query);
 ```
 

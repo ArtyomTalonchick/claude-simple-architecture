@@ -11,7 +11,7 @@
 |---|---|
 | A level | belongs to one app: no level spans two apps, and the shared package is not a level |
 | An import from another app — its levels, its places, anything under its root | a violation |
-| What the shared package holds | types, plain functions on them, constants, schemas, and code that would lie in lib. A store, a task, stateful logic or a component there is a violation |
+| What the shared package holds | types, utils on them, constants, schemas, and code that would lie in lib. A store, a task, stateful logic or a component there is a violation |
 | An import of an app in the shared package | a violation |
 | A file of the shared package | checked as its kind, and as the types or lib of the app that imports it ([the model](../../model.md)); an import of it is judged the same way |
 | Shared code one app uses, or none, with no type another app needs — a path schema only the server checks | a violation: what one app uses goes to that app. A **warning** naming the planned users, when the caller names the later task — an issue, a milestone — whose users make the place right: a response schema whose reader comes next |
@@ -31,7 +31,7 @@ server/src/
       session           the entry: checks the request by signInSchema of shared/src
 shared/src/
   signInSchema          a schema with SignInBody, inferred from it: both apps are its users
-  isStrongPassword      a plain function both apps call
+  isStrongPassword      a util both apps call
 ```
 
 **Bad.**

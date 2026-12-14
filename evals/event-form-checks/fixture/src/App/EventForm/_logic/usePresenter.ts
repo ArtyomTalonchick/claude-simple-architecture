@@ -1,8 +1,8 @@
 import { useState, type ChangeEvent } from 'react';
 import { eventSchema } from '../eventSchema';
-import { areGuestsValid } from './areGuestsValid';
-import { canSaveDraft } from './canSaveDraft';
-import { toSeats } from './toSeats';
+import { areGuestsValid } from './_utils/areGuestsValid';
+import { canSaveDraft } from './_utils/canSaveDraft';
+import { toSeats } from './_utils/toSeats';
 
 export const usePresenter = () => {
   const [title, setTitle] = useState('');

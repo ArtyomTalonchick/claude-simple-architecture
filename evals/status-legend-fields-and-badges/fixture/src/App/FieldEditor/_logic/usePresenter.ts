@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import type { Field } from '../types';
-import { fieldLabels } from './fieldLabels';
-import { numberField } from './numberField';
-import { textField } from './textField';
+import { fieldLabels } from './_utils/fieldLabels';
+import { numberField } from './_utils/numberField';
+import { textField } from './_utils/textField';
 
 export const usePresenter = () => {
   const [fields, setFields] = useState<Field[]>([textField('Title')]);

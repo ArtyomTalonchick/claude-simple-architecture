@@ -1,5 +1,5 @@
 import { useState, type ChangeEvent } from 'react';
-import { getPageSize, setPageSize } from './pageSize';
+import { getPageSize, setPageSize } from './_utils/pageSize';
 
 const PAGE_SIZES = [10, 20, 50];
 

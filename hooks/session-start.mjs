@@ -22,7 +22,8 @@ const PLACES = [
   { key: 'uiKit', folder: 'ui-kit', name: 'the ui-kit' },
   { key: 'lib', folder: 'lib', name: 'lib' },
   { key: 'types', folder: 'types', name: 'the types folder' },
-  { key: 'logic', folder: 'logic', name: 'the logic folder' },
+  { key: 'utils', folder: 'utils', name: 'the utils folder' },
+  { key: 'hooks', folder: 'hooks', name: 'the hooks folder' },
   { key: 'stores', folder: 'stores', name: 'the stores folder' },
   { key: 'tasks', folder: 'tasks', name: 'the tasks folder' },
 ];
@@ -49,8 +50,8 @@ const REMOVED_FOLDERS = {
 
 // The keys of an app that older versions had, at the top level and in an app of `apps`, each with what takes its place.
 const REMOVED_KEYS = {
-  utils:
-    'the place is gone: delete the key and move the code of its folder to the folder of the key "lib", as modules by subject, each imported through its index',
+  logic:
+    'the place is now two, each set by a key of its own - "utils" for the app\'s utils and "hooks" for its shared stateful logic: delete the key and move the code of its folder to those two. The key "folders.logic", the logic folder of a unit, is another key and stays',
 };
 
 function readStdinJson() {
@@ -154,7 +155,7 @@ function isFolder(path) {
   }
 }
 
-// The places of one app outside its levels (keys `uiKit`, `lib`, `types`, `logic`, `stores`, `tasks`),
+// The places of one app outside its levels (keys `uiKit`, `lib`, `types`, `utils`, `hooks`, `stores`, `tasks`),
 // relative to the project root. Each lies beside the root level: in the folder that holds the root level's
 // folder. A bad value is named in `problems` and the default is used.
 function resolvePlaces(raw, prefix, root, problems) {
@@ -391,8 +392,8 @@ function main() {
     lines.push(`Shared package: ${config.shared}/ - types and the runtime code two or more apps use; every app may import it, and it imports no app.`);
   }
   lines.push(
-    `On every level: the own unit's non-UI code in ${f.logic}/ next to its entry - only the unit itself imports from it - and the tasks only it calls in ${f.logic}/${f.tasks}/; its plain functions flat in ${f.logic}/ or all in ${f.logic}/${f.utils}/, one layout per unit; its stores in ${f.stores}/, never in ${f.logic}/; its types and constants files at the level root; shared child units in ${f.components}/.`,
-    "Tasks that two or more units call, and the stores those tasks reach, live in the app's tasks folder and stores folder; the types the places and the units share, in its types folder.",
+    `On every level: the own unit's non-UI code in ${f.logic}/ next to its entry - only the unit itself imports from it - and the tasks only it calls in ${f.logic}/${f.tasks}/; its stateful logic and UI functions flat in ${f.logic}/, each util in a file of its own in ${f.logic}/${f.utils}/; its stores in ${f.stores}/, never in ${f.logic}/; its types and constants files at the level root; shared child units in ${f.components}/.`,
+    `Tasks that two or more units call, and the stores those tasks reach, live in the app's tasks folder and stores folder; the utils and the stateful logic two or more units share, in its utils folder and hooks folder - the utils folder of the app is not a unit's ${f.logic}/${f.utils}/; the types the places and the units share, in its types folder.`,
     'The ui-kit knows nothing of the app - by import, by key or by meaning; lib holds modules by subject, each imported through its index, and only the core of a module reaches outside the process. What each place imports is the table of places of the model (references/model.md); no place imports a level.',
     `File size limit: ${config.maxFileLines} lines; a longer file is a violation (test files and generated files are not checked).`
   );

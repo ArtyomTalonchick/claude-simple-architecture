@@ -1,4 +1,4 @@
-import { formatDuration } from './formatDuration';
+import { formatDuration } from './_utils/formatDuration';
 import { useElapsedSeconds } from './useElapsedSeconds';
 
 export const usePresenter = () => {

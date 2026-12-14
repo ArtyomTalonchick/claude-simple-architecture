@@ -1,4 +1,4 @@
-import { formatCount } from './formatCount';
+import { formatCount } from './_utils/formatCount';
 import { useStepper } from './useStepper';
 
 export const usePresenter = () => {

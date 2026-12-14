@@ -1,6 +1,6 @@
 import { useState, type ChangeEvent } from 'react';
 import { emailSchema } from './signUpSchemas';
-import { toPasswordHint } from './toPasswordHint';
+import { toPasswordHint } from './_utils/toPasswordHint';
 
 export const usePresenter = () => {
   const [form, setForm] = useState({ email: '', password: '' });

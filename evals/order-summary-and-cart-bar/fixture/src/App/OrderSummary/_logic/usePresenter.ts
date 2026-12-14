@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { isPaidOrder } from '../../../logic/orders/isPaidOrder';
+import { isPaidOrder } from '../../../utils/orders/isPaidOrder';
 import { useOrdersStore } from '../../../stores/useOrdersStore';
 import { loadOrders } from '../../../tasks/orders/loadOrders';
 

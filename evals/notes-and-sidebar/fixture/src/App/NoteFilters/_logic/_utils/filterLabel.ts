@@ -1,4 +1,4 @@
-import type { NoteFilter } from '../../../types/noteFilter';
+import type { NoteFilter } from '../../../../types/noteFilter';
 
 const LABELS: Record<NoteFilter, string> = { all: 'All notes', pinned: 'Pinned' };
 

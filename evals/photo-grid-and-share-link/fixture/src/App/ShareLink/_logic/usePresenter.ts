@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { getSelectedIds } from '../../_stores/selectionStore/index';
-import { buildShareLink } from './buildShareLink';
+import { buildShareLink } from './_utils/buildShareLink';
 
 export const usePresenter = () => {
   const [link, setLink] = useState<string | null>(null);

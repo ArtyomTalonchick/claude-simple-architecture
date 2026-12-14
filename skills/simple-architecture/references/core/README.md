@@ -10,14 +10,15 @@ The kinds of code:
 - [Presenter](presenter.md) — the logic of one View.
 - [Stateful logic](stateful-logic.md) — state, lifecycle or a subscription, one concern per piece.
 - [Task](task.md) — a business action as one function.
-- [Plain function](plain-function.md) — a computation, a change of UI state or an act on the screen.
+- [Plain function](plain-function.md) — a util, a computation, or a UI function.
 - [Store](store.md) — shared data with its own API.
 - [Type](type.md) — a type or a constant, placed by the files that name it.
 
 The places:
 
 - [A unit](unit.md) — the parts of its folder, entry folders, the start file, tests, one thing per file.
-- [The app's logic folder](logic.md) — shared code knowing the app.
+- [The app's utils folder](utils.md) — the utils two or more units share.
+- [The app's hooks folder](hooks.md) — the stateful logic two or more units share.
 - [The ui-kit](ui-kit.md) — generic UI, knowing nothing of the app.
 - [Lib](lib.md) — modules by subject behind one entry.
 

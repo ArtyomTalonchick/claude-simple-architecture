@@ -1,4 +1,4 @@
-import type { ReviewProps } from './usePresenter';
+import type { ReviewProps } from '../usePresenter';
 
 const MAX_STARS = 5;
 

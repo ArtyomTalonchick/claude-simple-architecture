@@ -9,7 +9,7 @@ do not hold it, and it runs anywhere: a handler, a test, an app with no React.
 
 | Case | Answer |
 |---|---|
-| The UI framework, for a task and for the plain functions it imports | `react`, `react-dom` (`flushSync`), a router, a UI library; and the DOM: `document`, `focus()`, `setSelectionRange` |
+| The UI framework, for a task and for the utils it imports | `react`, `react-dom` (`flushSync`), a router, a UI library; and the DOM: `document`, `focus()`, `setSelectionRange` |
 | Navigation | `navigate`, `router.push`, a redirect: the Presenter's, after it awaits the task |
 | An effect on mount | a `useEffect` with an empty dependency list |
 | An effect that watches | a `useEffect` with dependencies that calls a task — `useEffect(() => { loadShows(genre) }, [genre])` — on the app's own data: state, props, a store value, params built with `useMemo`. Also a generic hook that fetches whenever its params change: `useRequest(fn, params)`, `useShows(genre)`. Allowed on a value from outside: a route param, the query, the hash, a value of a lib hook. Advice, not checked: a unit that loads by a prop that changes while it stays mounted can get `key` from its parent, so a new value is a new mount |

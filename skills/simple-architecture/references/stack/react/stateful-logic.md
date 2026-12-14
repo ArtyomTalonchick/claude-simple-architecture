@@ -24,10 +24,10 @@ such function to its rules of hooks.
 // _logic/useCurrentUser.ts — calls a hook
 export const useCurrentUser = () => useContext(UserContext);
 
-// _logic/formatPrice.ts — calls none
+// _logic/_utils/formatPrice.ts — calls none
 export const formatPrice = (sum: number) => sum.toFixed(2);
 
-// _logic/focusSearch.ts — a plain function of the UI side: flushSync is no hook
+// _logic/focusSearch.ts — a UI function: flushSync is no hook
 export const focusSearch = (open: () => void) => {
   flushSync(open);
   document.getElementById('search')?.focus();
@@ -51,10 +51,10 @@ export const useListPage = (query: string) => {
 // _logic/getCurrentUser.ts — calls a hook: useCurrentUser
 export const getCurrentUser = () => useContext(UserContext);
 
-// _logic/useFormatPrice.ts — calls no hook: a plain function, formatPrice
+// _logic/useFormatPrice.ts — calls no hook: a util, _utils/formatPrice
 export const useFormatPrice = (sum: number) => sum.toFixed(2);
 
-// _logic/useFocusSearch.ts — calls no hook: a plain function, focusSearch
+// _logic/useFocusSearch.ts — calls no hook: a UI function, focusSearch
 export const useFocusSearch = (open: () => void) => {
   flushSync(open);
   document.getElementById('search')?.focus();

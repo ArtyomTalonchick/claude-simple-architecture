@@ -12,8 +12,8 @@ technology adds.
 Under `skills/simple-architecture/references/`:
 
 - The model: `model.md`. Every card comes from it.
-- Cards: `core/<kind or place>.md`, named as the kind or the place in the singular — `view.md`,
-  `plain-function.md`. Read on every run.
+- Cards: `core/<kind or place>.md`, named as the kind in the singular or as the place — `view.md`,
+  `plain-function.md`, `utils.md`. Read on every run.
 - Additions: `additions/<condition>/<card>.md` — the folder named as the condition, the file as the card it adds
   to. Read only when the condition holds.
 - Stack files: `stack/<tech>/<card>.md`, named as the card they add to, next to the stack's `README.md` with
@@ -22,7 +22,8 @@ Under `skills/simple-architecture/references/`:
   a condition, only when that addition is read too.
 
 A core text names no technology — no library, framework or tool. A text that needs such a name to make sense is a
-stack file: the kind is "stateful logic" in the core and a "hook" only in a stack.
+stack file: the kind is "stateful logic" in the core and a "hook" only in a stack — `hooks`, the name of a
+place of the app, is the one use of the word there.
 
 ## Card template
 
@@ -142,11 +143,11 @@ Every fix adds text, so the text is held short by two totals, a budget per file 
 
   | Group | Words |
   |---|---|
-  | `model` — `model.md` | 1,327 |
-  | `kinds` — the seven cards of kinds, about 400 each | 2,868 |
-  | `places` — the cards of places | 2,805 |
-  | `additions` | 3,251 |
-  | `stacks` — the stack files and their READMEs | 3,474 |
+  | `model` — `model.md` | 1,367 |
+  | `kinds` — the seven cards of kinds, about 400 each | 2,859 |
+  | `places` — the cards of places | 2,774 |
+  | `additions` | 3,248 |
+  | `stacks` — the stack files and their READMEs | 3,477 |
   | `reviewer` — the reviewer agent | 1,500 |
   | `skill` — `SKILL.md` | 825 |
   | `config` — `references/config.md` | 750 |
@@ -156,7 +157,8 @@ Every fix adds text, so the text is held short by two totals, a budget per file 
   text counts in a total. The change that adds a file adds its line, and the change that removes one removes it.
 - **The test.** `node --test` fails when a file is over its budget or has none, when the groups are over a total,
   when the files of a group are over the group, when a card, an addition or a stack file breaks its
-  template, when a stack file is not named as what it adds to, and when a core text says "hook". Words are counted
+  template, when a stack file is not named as what it adds to, and when a core text says "hook" but as the
+  place `hooks`. Words are counted
   as `LC_ALL=C wc -w` counts them.
 - **Raising a budget.** A change that takes a file over its budget shortens the file in the same change. A budget
   is raised only inside the two totals: within its group, or with words taken from another group in the same

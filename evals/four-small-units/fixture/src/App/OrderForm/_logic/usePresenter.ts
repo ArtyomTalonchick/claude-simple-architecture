@@ -1,5 +1,5 @@
 import { useState, type ChangeEvent } from 'react';
-import { orderTotal, roundPrice } from './orderTotal';
+import { orderTotal, roundPrice } from './_utils/orderTotal';
 
 const TAX_RATE = 0.2;
 

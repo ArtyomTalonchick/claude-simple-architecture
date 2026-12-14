@@ -76,13 +76,14 @@ The map of an app, each folder with its default name and its config key:
 src/
   main        the start file
   App/        root — the root level: a unit, as every unit below it
-    _logic/        folders.logic — the unit's own code, tasks in _tasks/ (folders.tasks), plain
-                   functions in _utils/ if wanted (folders.utils)
+    _logic/        folders.logic — the unit's own code, tasks in _tasks/ (folders.tasks), utils
+                   in _utils/ (folders.utils)
     _stores/       folders.stores
     _components/   folders.components — units its units share
   tasks/      tasks — the tasks two or more units call
   stores/     stores — the stores those tasks reach
-  logic/      logic — shared functions that know the app
+  utils/      utils — utils several units share
+  hooks/      hooks — stateful logic they share
   types/      types
   lib/        lib — modules by subject, each behind its index
   ui-kit/     uiKit — generic UI

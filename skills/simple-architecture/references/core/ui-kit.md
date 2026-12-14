@@ -4,7 +4,7 @@
 what they show by themselves, such as toasts, in the ui-kit folder (default `ui-kit/`) beside the root level.
 
 **Imports.** Lib modules that reach nothing outside — the row of the ui-kit in [the model](../model.md): no type of
-the app, no level. The app's logic folder may import its types.
+the app, no level. The app's utils and hooks folders may import its types.
 
 **Cases.**
 
