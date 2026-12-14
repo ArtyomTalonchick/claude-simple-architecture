@@ -66,6 +66,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   the card Lib); in the card Stateful logic, the row "Calling a task", which only linked to the card Task; a
   reason in an example of the cards Plain function, Stateful logic and Store (their own rows). No total is
   raised. No eval case expects otherwise; none was edited or run.
+- **A lib core that names the fields of the app's data is a violation, and the reviewer checks a core's types
+  and logic for such names.** The card Lib said that a core holds "nothing of the app's needs", yet a core that
+  imports nothing of the app passed the review while it typed the data the app hands it by the app's fields
+  and compared it field by field — a tracker's context as a page path and flags. The card has a row for it: a
+  core whose types or logic name a field of the app's data, not of its module's subject, is a violation with
+  no import too; the core takes any object and treats its fields alike, and an adapter or the app names them.
+  The fields of the module's own subject — the options of a request, a position's latitude — stay the core's.
+  The reviewer agent has a line for it: a lib core is checked by what its types and logic name, not only by
+  its imports (Q110). No budget is raised: the card Lib stays at 1,108 words and the reviewer agent at 1,528.
+  Removed to make room, each stated elsewhere or an example: in the card Lib, "neither imports utils" (the
+  import table of the model), "a subscription to the platform too" (the row "Reaching outside" and the Good
+  example), the examples of stateful logic in the row of adapters, "a refresh" in the server's row (its last
+  sentence), "flat beside it or an entry folder" (the card A unit, which the row links to), half of the advice
+  on a core of its own module (the Good example shows it) and reasons in the examples; in the reviewer agent,
+  three asides. No eval case holds such a core; none was edited or run.
 
 ## [0.5.2] — 2026-12-11
 

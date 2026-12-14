@@ -10,16 +10,17 @@
 |---|---|
 | `index` | re-exports what the module gives, its types among them, each type exported by the file it belongs to: a module has no types file. Advice, not checked: by name, not everything a file exports |
 | The parts beside `index` | `core/` and `adapters/`, no empty folder. A module that reaches nothing outside may instead hold files of one kind, any kind; a second kind is a violation |
-| A module that only computes | allowed when lib or the ui-kit uses it — neither imports [utils](utils.md). Used by one lib module, it lies inside it; used by the app only, a violation: a util |
-| `core/` | under an interface of the module's own: nothing of the UI framework, nothing of the app's needs — it could move to another project as it is, a subscription to the platform too. It returns the raw answer |
-| A core, no computation, with no name, type or value of its module's subject, that does not reach that subject either — polling while the page is visible, in a module of feature flags | a **warning**: a lib module of its own. Advice, not checked: the subject's module does not import it but exposes a function that takes new values; a task of the app's tasks folder, called by the start file, connects the two |
-| `adapters/` | fitted to a need the app has, even before its first caller: stateful logic (loading, the error, a subscription), a function that joins core steps, a conversion of the raw answer to the app's shape, a component — a View and a Presenter — with no store and no task. Never a wrapper or a conversion no one asked for, or a second shape of the same answer |
-| A file of a module with parts only it uses, a conversion only one loader calls among them | flat beside it or an entry folder, as in [a unit](unit.md) |
+| A module that only computes | allowed when lib or the ui-kit uses it. Used by one lib module, it lies inside it; used by the app only, a violation: a [util](utils.md) |
+| `core/` | under an interface of the module's own: nothing of the UI framework, nothing of the app's needs — it could move to another project as it is. It returns the raw answer |
+| A core, no computation, with no name, type or value of its module's subject, that does not reach that subject either — polling while the page is visible, in a module of feature flags | a **warning**: a lib module of its own. Advice, not checked: a task of the app's tasks folder, called by the start file, connects the two through a function the subject's module exposes |
+| `adapters/` | fitted to a need the app has, even before its first caller: stateful logic, a function that joins core steps, a conversion of the raw answer to the app's shape, a component — a View and a Presenter — with no store and no task. Never a wrapper or a conversion no one asked for, or a second shape of the same answer |
+| A file of a module with parts only it uses | placed as in [a unit](unit.md) |
 | A dependency by key: a text or a service looked up by a name defined outside lib | a violation, as an import is |
 | Code outside `adapters/` that knows the app by meaning — named after or shaped by a domain entity — with no import of the app | a violation: app code, placed by its users ([the model](../model.md), law 3) |
+| A core whose types or logic name a field of the app's data, not of its module's subject — a tracker's context typed or compared as a page path and flags | a violation, with no import too: the core takes any object and treats its fields alike; an adapter or the app names them |
 | Who calls it | by meaning ([the model](../model.md), law 4); a value from outside comes through an adapter. An act on the platform that returns nothing — a screen wake lock — is called through an adapter of stateful logic when tied to a screen's lifetime, by a task when one-off |
 | Stateful logic that runs an action of the app | takes the [task](task.md) as an argument and runs it from a handler it returns or once on start, never because a value changed |
-| The module of the app's own server | its core's `request` — the token, a refresh, a retry — and a function per request over it: in `adapters/`, called by tasks or by a lib module; or, with one caller, above that [task](task.md), over `request` from `index`, which then exports it. Given the session, its core reads the token per request and shares one refresh among the requests refused meanwhile |
+| The module of the app's own server | its core's `request` — the token, a retry — and a function per request over it: in `adapters/`, called by tasks or by a lib module; or, with one caller, above that [task](task.md), over `request` from `index`, which then exports it. Given the session, its core reads the token per request and shares one refresh among the requests refused meanwhile |
 | The app's data a module needs — the token, the user | recommended: a task of the app's tasks folder, called by the start file, sets the module up with functions of the app — a read of the token, a refresh. Allowed: a unit with an empty [View](view.md) (`TokenListener`) whose effect hands a store value to the module's setter. A value the module changes — a refreshed token — returns through a callback the app passed in |
 | What a core does not know — a schema, a limit, a step that knows one endpoint's answer (a refused refresh turned into nothing) | comes through its configuration or as an argument, and lies with who passes it: the app, an adapter or a task. The app hands in no function of the module itself; a decision of the app — the paths a tracker skips — is a parameter or a prop, never a constant of lib |
 | Reaching outside — the network, a storage, geolocation, the window size, an SDK | only in a core, of its own module or another's. Wrapping a package, however heavy — a hash over the runtime's crypto, a framework — is not reaching outside, nor is reading the device clock; a ticking timer is stateful logic |
@@ -33,22 +34,22 @@ src/
   lib/
     dates/              wraps a package
       index             re-exports formatDate and DateStyle
-      formatDate        exports DateStyle, its argument's type
+      formatDate        exports DateStyle
     window/
       index             re-exports windowSize
       core/
         watchWindowSize   subscribes to the platform's raw size
       adapters/
-        windowSize      stateful logic: the current size
+        windowSize      stateful logic
     api/                the app's server
       index             re-exports request and the adapters
       core/
         request
-        session/        a holder with several user files
+        session/        a holder, several user files
       adapters/
         configureApi    takes the session from a task on start
-        getOrders       converts the answer to the Order type
-        toOrders        a part: only getOrders calls it
+        getOrders       converts to the Order type
+        toOrders        a part of getOrders
         postFavourite
     polling/            general: flags/ does not import it
     flags/              setFlags takes new values
@@ -58,7 +59,7 @@ src/
     favourites/
       addToFavourites   calls postFavourite, changes the store
     reviews/
-      submitReview      postReview above it, over request: its one caller
+      submitReview      postReview above it: its one caller
 ```
 
 **Bad.**
@@ -69,9 +70,9 @@ src/
     dates/
       formatDate        imports the Order type outside adapters/
     orders/
-      formatOrderNumber   no import, but knows order numbers — app code
+      formatOrderNumber   no import, but knows order numbers
     window/
-      windowSize        beside index and core/ — belongs in adapters/
+      windowSize        beside index and core/
       core/
         watchWindowSize   imports adapters/windowSize
     api/

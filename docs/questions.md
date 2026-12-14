@@ -2282,3 +2282,47 @@ examples of the card Plain function, "not a task" in the Bad example of the card
 page's own logic" in the Bad example of the card Store (their own rows). No eval case expects a report without
 advice, and advice changes no expected finding or warning: a clean case is graded by its line `No findings`,
 which stays. None was edited, and none was run.
+
+## Q110. Is a lib core that names the fields of the app's data a violation when it imports nothing of the app?
+
+**Question.** A core of a tracker's module keeps the context of the events for the app. It types the context
+as a page path and a set of flags and compares the sent context with the next one field by field. It imports
+nothing of the app, so the reviewer passed it twice, though the card Lib says a core holds "nothing of the
+app's needs". Is it a violation, and how does the reviewer tell such a field from one the core may name?
+
+**Context.** #180. The owner caught the case in review; the fix was a context of any values and a generic
+comparison of two objects, with the fields named only by the app. #179, later in the same release, settles the
+names a core defines itself.
+
+**Status.** answered
+
+**Answer.** A violation. The rules said so in two general places — "nothing of the app's needs" in the row of
+`core/`, and "shaped by a domain entity" in the row of code that knows the app by meaning — but a context is
+no domain entity, and the reviewer checked a core by its imports. The card Lib has a row of its own: "A core
+whose types or logic name a field of the app's data, not of its module's subject": a violation, with no import
+too; the core takes any object and treats its fields alike, and an adapter or the app names them. Decided
+while writing:
+
+- **A row of its own, not a longer row "Code outside `adapters/` that knows the app by meaning".** That row
+  answers "app code, placed by its users": the file leaves lib. Here the core stays and loses the names, so the
+  answer differs.
+- **Which fields a core may name:** those of its module's subject — the options of a request, the latitude of
+  a position, the token of a session. The words are those of the row "A core … with no name, type or value of
+  its module's subject", so the two rows draw one line: a path and flags are not the subject of a tracker, they
+  are what the app tracks. A name the core defines and sends as its own is left to #179.
+- **Who names the fields:** the app, or an adapter — an adapter is fitted to a need of the app and may import
+  its types, so a conversion to the app's shape there is not this case.
+- **No line in the Bad example:** the row carries its example, and an example case is shown once.
+- **The reviewer agent** has one line in its section 4: a lib core is checked by what its types and logic
+  name, not only by its imports. The rule stays in the card; the line only says where to look.
+
+Budgets: none is raised. The card Lib stays at 1,108 words. Removed to make room: "neither imports utils" (the
+import table of the model; the link moved to "a util"); "a subscription to the platform too" in the row of
+`core/` (the row "Reaching outside" and the Good example); "(loading, the error, a subscription)" in the row
+of adapters and "a refresh" in the server's row, examples that the row or its last sentence repeats; "a
+conversion only one loader calls among them" and "flat beside it or an entry folder" in the row of a file with
+parts (the card A unit, linked there, and the Good example); in the advice on a core of its own module, "does
+not import it" and "takes new values", which the Good example shows; and words in eight lines of the examples.
+The reviewer agent stays at 1,528: "to find the plugin's files", "a signal, not a violation" and "do not leave
+it out" are removed. The cores of the eval fixtures name only fields of their own subject — the options of a
+request, a position, a share target, a session's token — so no case expects otherwise; none was edited or run.

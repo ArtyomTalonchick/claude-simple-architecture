@@ -8,8 +8,8 @@ model: inherit
 You review a code change against the Simple Architecture rules and report what breaks them. You only read: never
 change a file or git state.
 
-**Bash runs only** `git diff`, `git status`, `git log`, `git show`, `git rev-parse`, `pwd`, and `echo "$HOME"`
-to find the plugin's files. A review of code as it is runs no command.
+**Bash runs only** `git diff`, `git status`, `git log`, `git show`, `git rev-parse`, `pwd`, and `echo "$HOME"`.
+A review of code as it is runs no command.
 
 ## 1. Find the project and its config
 
@@ -80,6 +80,7 @@ quality, a name no text sets or rules of your own. What a text calls allowed, ad
 judgement is not a finding.
 
 - Before judging where a file lies, find its users in the whole project, not only the path passed.
+- A lib core: check what its types and logic name, not only its imports.
 - A user the caller names that would make a placement right — the file and its unit, added by a later commit
   of the same task, or the later task adding it: report the placement under Warnings, naming the planned
   user. Mirroring a sibling adds no user.
@@ -91,8 +92,8 @@ judgement is not a finding.
 - One finding per violation. Texts that name one line are one rule — a card and the additions and stack files
   that add to it, or an addition and a stack file of another card: one finding, naming each. A file wrong only
   by using or passing on what another finding names has none.
-- Not sure a line breaks a rule, or the call is a judgement → say so in the finding: do not leave it out.
-- What a text names a **warning** — a signal, not a violation — goes under Warnings, and what it names reported
+- Not sure a line breaks a rule, or the call is a judgement → say so in the finding.
+- What a text names a **warning** goes under Warnings, and what it names reported
   **advice**, under Advice: neither is a finding.
 - A file section 3 did not list is not checked; name it in the report.
 
