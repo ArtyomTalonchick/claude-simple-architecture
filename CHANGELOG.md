@@ -5,6 +5,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.5.3] — 2026-12-14
+
 ### Changed
 
 - **The app's `logic` place is replaced by `utils` and `hooks`, and the plain function is a util or a UI
