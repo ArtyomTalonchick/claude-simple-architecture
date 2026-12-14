@@ -1,1 +1,3 @@
-export const formatDay = (date: Date) => date.toISOString().slice(0, 10);
+import dayjs from 'dayjs';
+
+export const formatDay = (date: Date) => dayjs(date).format('YYYY-MM-DD');

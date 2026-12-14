@@ -32,6 +32,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `places` (2,805 to 2,774: two short cards for one) and `kinds` (2,868 to 2,859); `stacks` is raised from 3,474
   to 3,477 for the React line on the app's hooks folder, with the words taken from `additions` (3,251 to 3,248).
   No total is raised.
+- **A lib module reaches outside the process or wraps a package; a computation only the app uses is a util.**
+  A module might also "only compute", so a one-line function with one user became a folder with an `index` —
+  four such functions cost eight files in four folders. Now a module that only computes is allowed when lib
+  modules or the ui-kit use it, which cannot import the app's utils folder; a computation that one lib module
+  uses lies inside that module; and one that only the app uses is a **violation** as a lib module: it is a
+  util, in the unit's utils folder or the app's. Modules of stateful logic or of error classes are not
+  computations and stay as they were, and so does the import table: "lib modules that reach nothing outside"
+  for the stores, utils, the ui-kit and types. The warning on a core with nothing of its module's subject no
+  longer covers a computation, which stays inside the one lib module that uses it. The model and the card Lib
+  follow (Q108), and the eval fixtures are edited by hand: seven computations move from lib to utils, four
+  modules now wrap a package, and one warning of `flags-theme-and-position` is no warning. Budgets: the group
+  `places` is raised from 2,774 to 2,787 for the new row of the card Lib (1,095 to 1,108), with the words
+  taken from `model` (1,367 to 1,354), where the sentence on what callers do not learn is removed. No total
+  is raised.
 
 ## [0.5.2] — 2026-12-11
 

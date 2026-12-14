@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { isPaidOrder } from '../../../utils/orders/isPaidOrder';
 import { useOrdersStore } from '../../../stores/useOrdersStore';
 import { loadOrders } from '../../../tasks/orders/loadOrders';
-import { formatMoney } from '../../../lib/money';
+import { formatMoney } from '../../../utils/money/formatMoney';
 
 export const usePresenter = () => {
   const orders = useOrdersStore((state) => state.orders);

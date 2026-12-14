@@ -70,10 +70,9 @@ optional, are those of the map.
 **The base** lies there too:
 
 - **the ui-kit** — components that know nothing of the app; a value from outside comes as a prop;
-- **lib** — modules by subject: dates, debounce, the app's server. Callers import a module's `index` and do not
-  learn whether it reaches outside, wraps a package or only computes. A module may have `core/` (general
-  abilities; the only code that reaches outside the process) and `adapters/` (code fitted to a need of the app);
-  adapters import the core, never the reverse.
+- **lib** — modules by subject that reach outside the process or wrap a package: dates, the app's server. A
+  module may have `core/` (general abilities; the only code that reaches outside) and `adapters/` (code fitted
+  to a need of the app); adapters import the core, never the reverse.
 
 Folders inside the app's folders and lib are named by subject (`dates/`), never by the kind of code
 (`helpers/`).

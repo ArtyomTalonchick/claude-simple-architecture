@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useCartTotal } from '../../../stores/useCartStore';
-import { formatMoney } from '../../../lib/money';
+import { formatMoney } from '../../../utils/money/formatMoney';
 import { payCart } from './_tasks/payCart';
 
 export const usePresenter = () => {

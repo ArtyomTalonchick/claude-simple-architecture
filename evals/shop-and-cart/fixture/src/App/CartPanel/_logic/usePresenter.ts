@@ -1,5 +1,5 @@
 import { useDisclosure } from '../../../lib/disclosure';
-import { formatMoney } from '../../../lib/money';
+import { formatMoney } from '../../../utils/money/formatMoney';
 import { useCartStore } from '../../../stores/useCartStore';
 
 export const usePresenter = () => {

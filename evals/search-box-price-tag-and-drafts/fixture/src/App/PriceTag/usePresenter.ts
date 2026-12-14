@@ -1,4 +1,4 @@
-import { formatPrice } from '../../lib/money';
+import { formatPrice } from './_logic/_utils/formatPrice';
 
 export type PriceTagProps = { amount: number };
 

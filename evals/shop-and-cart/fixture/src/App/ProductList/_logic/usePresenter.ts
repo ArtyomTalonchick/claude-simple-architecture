@@ -1,4 +1,4 @@
-import { formatMoney } from '../../../lib/money';
+import { formatMoney } from '../../../utils/money/formatMoney';
 import { addToCart } from '../../../tasks/cart/addToCart';
 import type { Product } from '../../../types/product';
 

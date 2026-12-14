@@ -1661,6 +1661,7 @@ hook; the fixtures of the evals moved their `utils/` into lib modules. Later rel
 module that reaches nothing outside are examples — plain functions, stateful logic, error classes such as the
 `NotFoundError` of the addition of an app with no UI — and any other kind is allowed; it is still one kind, and a
 module of two kinds has `core/` and `adapters/`. `tickets-server` holds such a module of error classes, clean.
+Later narrowed (#183, Q108): a module that only computes is a lib module only when lib or the ui-kit uses it.
 
 ## Q92. May small functions stay in the file of the function that uses them?
 
@@ -2194,3 +2195,43 @@ room, each stated elsewhere: in its row "Reaching outside", "elsewhere, a violat
 core"; the model: the core is the only code that reaches outside); in its Good example, "kept up to date", now
 "the current size"; in its Bad example, "a task calls lib" (the model, law 4). No eval case holds a lib core
 with an exported start and read or a one-user holder, so none expects otherwise; none was edited or run.
+
+## Q108. Is a computation that only the app uses a lib module?
+
+**Question.** Since Q91 a lib module might reach outside, wrap a package or only compute, so a one-line function
+with one user became a folder with an `index`: four such functions cost eight files in four folders. The app
+has a place for utils again (#182). Where does a computation lie now, and what is left of a lib module that
+reaches nothing outside?
+
+**Context.** #183, which depends on #182. The four statements of the issue are the owner's; the rest is decided
+by the current rules.
+
+**Status.** answered
+
+**Answer.** A lib module reaches outside the process or wraps a package. A module that does neither — it only
+computes — is allowed when lib modules or the ui-kit use it, since neither may import the app's utils folder.
+A computation that one lib module uses lies inside that module, and one that only the app uses is a util,
+placed by its users as any util is: the unit's utils folder, or the app's. Written into the Lib paragraph of
+the model, into **Place.** of the card Lib and into its new row "A module that only computes". Decided while
+writing:
+
+- A module of computations whose only user is the app is a **violation**, as any code in a wrong place is. A
+  module that one lib module uses and that is not inside it is stated, not graded: the reviewer says where it
+  lies.
+- The rule is about computations — utils. Stateful logic, a delay with its timer and error classes are not
+  utils, and the row "The parts beside `index`" still lets a module that reaches nothing outside hold files
+  of one kind, any kind; its three examples of kinds are removed, for room.
+- The row "A core with no name, type or value of its module's subject" asked for a lib module of its own, which
+  the new row forbids for a computation with one lib module as its user. The row now starts "A core, no
+  computation": a general ability that reaches outside or keeps state is still a warning, a comparison of two
+  objects stays where it is.
+- The import table is unchanged: "lib modules that reach nothing outside" are the ones that wrap a package and
+  the ones that compute for lib and the ui-kit. The card The ui-kit copies its row and is unchanged.
+- The model no longer says that callers "do not learn whether it reaches outside, wraps a package or only
+  computes": law 2 states the one entry, and the place of a computation now does depend on what it is.
+
+Budgets: the model gives 13 words to the group `places` (1,367 to 1,354; 2,774 to 2,787), for the card Lib
+(1,095 to 1,108); no total is raised. Removed from the card Lib to make room, each stated elsewhere: in
+**Imports.**, "no store, no task, no level" (the row itself); the Good line of a Presenter that takes the
+window size (the model, law 4); the Bad line of a function that reads the platform's storage outside lib (the
+card Plain function). The fixtures: [evals.md](evals.md), "The fixtures after lib was narrowed"; none was run.

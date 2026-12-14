@@ -1,1 +1,3 @@
-export const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+import upperFirst from 'lodash/upperFirst';
+
+export const capitalize = (text: string) => upperFirst(text);

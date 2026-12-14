@@ -1,1 +1,3 @@
-export const formatMoney = (cents: number) => (cents / 100).toFixed(2);
+import currency from 'currency.js';
+
+export const formatMoney = (cents: number) => currency(cents, { fromCents: true }).format();

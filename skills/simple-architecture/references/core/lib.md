@@ -1,18 +1,18 @@
 ## Lib
 
-**Place.** Modules by subject in the lib folder (default `lib/`).
+**Place.** Modules by subject that reach outside or wrap a package, in the lib folder (default `lib/`).
 
-**Imports.** Lib, types (in adapters only) — the row of lib in [the model](../model.md): no store, no task,
-no level.
+**Imports.** Lib, types (in adapters only) — the row of lib in [the model](../model.md).
 
 **Cases.**
 
 | Case | Answer |
 |---|---|
 | `index` | re-exports what the module gives, its types among them, each type exported by the file it belongs to: a module has no types file. Advice, not checked: by name, not everything a file exports |
-| The parts beside `index` | `core/` and `adapters/`, no empty folder. A module that reaches nothing outside may instead hold files of one kind, any kind — plain functions, stateful logic, error classes; a second kind beside `index` is a violation |
+| The parts beside `index` | `core/` and `adapters/`, no empty folder. A module that reaches nothing outside may instead hold files of one kind, any kind; a second kind is a violation |
+| A module that only computes | allowed when lib or the ui-kit uses it — neither imports [utils](utils.md). Used by one lib module, it lies inside it; used by the app only, a violation: a util |
 | `core/` | under an interface of the module's own: nothing of the UI framework, nothing of the app's needs — it could move to another project as it is, a subscription to the platform too. It returns the raw answer |
-| A core with no name, type or value of its module's subject, that does not reach that subject either — polling while the page is visible, in a module of feature flags | a **warning**: a lib module of its own. Advice, not checked: the subject's module does not import it but exposes a function that takes new values; a task of the app's tasks folder, called by the start file, connects the two |
+| A core, no computation, with no name, type or value of its module's subject, that does not reach that subject either — polling while the page is visible, in a module of feature flags | a **warning**: a lib module of its own. Advice, not checked: the subject's module does not import it but exposes a function that takes new values; a task of the app's tasks folder, called by the start file, connects the two |
 | `adapters/` | fitted to a need the app has, even before its first caller: stateful logic (loading, the error, a subscription), a function that joins core steps, a conversion of the raw answer to the app's shape, a component — a View and a Presenter — with no store and no task. Never a wrapper or a conversion no one asked for, or a second shape of the same answer |
 | A file of a module with parts only it uses, a conversion only one loader calls among them | flat beside it or an entry folder, as in [a unit](unit.md) |
 | A dependency by key: a text or a service looked up by a name defined outside lib | a violation, as an import is |
@@ -31,9 +31,9 @@ no level.
 ```
 src/
   lib/
-    dates/              reaches nothing outside: plain functions
+    dates/              wraps a package
       index             re-exports formatDate and DateStyle
-      formatDate        exports DateStyle, the type of its argument
+      formatDate        exports DateStyle, its argument's type
     window/
       index             re-exports windowSize
       core/
@@ -59,10 +59,6 @@ src/
       addToFavourites   calls postFavourite, changes the store
     reviews/
       submitReview      postReview above it, over request: its one caller
-  App/
-    Sidebar/
-      _logic/
-        presenter       takes windowSize from lib/window
 ```
 
 **Bad.**
@@ -88,5 +84,4 @@ src/
       _logic/
         presenter       imports lib/window/adapters/windowSize
                         calls postFavourite — an action of the app
-        savedWidth      reads the platform's storage — outside lib
 ```
