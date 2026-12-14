@@ -115,7 +115,8 @@ The stack's `README.md` lists every file of the stack, and says so when the stac
 - Good and Bad show the same case, so the difference is the case itself.
 - An answer in a **Cases.** table must be something the agent can actually check in code, not a matter of taste.
 - Advice — a better way the reviewer does not report — has one form: `advice, not checked: <the better way>`,
-  at the end of the answer of the case it belongs to, or of a list item of an addition. It names the better way
+  at the end of the answer of the case it belongs to, of a list item of an addition, or of the statement of the
+  model it belongs to. It names the better way
   only; the other way stays allowed and is not listed. The reviewer agent reports no such advice, so it adds
   no line there. A core text words it with no syntax of a language; a stack file may show it.
 - Advice the reviewer does report has the form `reported **advice**: <the better way>`, in the answer of a

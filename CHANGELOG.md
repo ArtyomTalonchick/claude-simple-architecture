@@ -96,6 +96,26 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   the server's `request` and the app's functions do (the last sentence of the server's row),
   `TokenListener` (the card View), "however heavy" and words in the examples. No eval case holds such a core
   or adapter; none was edited or run.
+- **A Presenter or stateful logic may call lib itself where a task would only pass the call on.** The model
+  said that an action of the app is a task and the task calls lib; read strictly, every call of lib from a
+  Presenter that is no value from outside needed a task of its own, and the reviewer decided such a call
+  either way — an activity event sent next to the message in a handler's `catch` was flagged as a judgement.
+  Law 4 now adds: either may call lib itself where a task would only pass the call on — no step, condition or
+  store change of its own. The task stays the better way, as advice that is not checked, so the reviewer
+  reports no finding on such a call. The cases are not listed: the code decides them, by what the task would
+  hold. A call that comes with a store change, a second step or a condition on the app's data is still the
+  task's job, and a function that only passes the call on is still a task by its kind, placed as one. The
+  card Lib follows: a one-off act on the platform is called "as an action", no longer "by a task", and the
+  Bad line of its example is a Presenter that calls a request and changes the store (Q112). The card
+  Presenter and the reviewer agent are unchanged: the rule stands in the model, and the agent already reports
+  nothing a text calls advice that is not checked. Eval graders edited by hand: three cases held such a call
+  as a violation — `orientation-lock-and-hourly-forecast` is now clean, and `server-calls` and
+  `quote-search-and-countdown` expect three findings in place of four, each with a `no-finding-on-…`
+  grader for the Presenter. No budget is raised: the model stays at 1,354 words and the card Lib at 1,108.
+  Removed from the model to make room, each stated elsewhere: "A place says where code lies" (the heading and
+  the map), "Each import is checked by the places of both files and by their kinds" (the two tables, each
+  "imports only what its row names"), two comments of the map (the definition of a unit, law 1) and a second
+  "only". No case was run.
 
 ## [0.5.2] — 2026-12-11
 

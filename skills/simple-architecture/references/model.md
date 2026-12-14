@@ -28,7 +28,7 @@ to its users.
 
 ## Places
 
-A place says where code lies. The map of an app:
+The map of an app:
 
 ```
 src/
@@ -37,12 +37,12 @@ src/
     App                 the entry
     types               the types file
     constants           the constants file
-    _logic/             the logic folder: the unit's own code
+    _logic/             the logic folder
       presenter
       _tasks/           the tasks only this unit calls
     _stores/            the stores of this level
     _components/        units two or more units share
-    OrdersPage/         a child unit: the same shape
+    OrdersPage/         a child unit
   tasks/                the app's folders
   stores/
   utils/
@@ -98,7 +98,7 @@ lowest level that covers them; a logic folder is never shared. A task, a functio
 users goes to the app's folders; what two apps use, to the shared package. When the users change, the code moves.
 A type that is part of an API — a props type — stays with that API. The base is not placed by users.
 
-**4. Imports go one way.** Each import is checked by the places of both files and by their kinds.
+**4. Imports go one way.**
 
 By place — a place imports only what its row names:
 
@@ -129,7 +129,7 @@ lib ◄────────────────────┘
 types
 ```
 
-Imports only go down the picture, skipping steps or going up only as a row says. Inside a place, the table of
+Imports go down the picture, skipping steps or going up only as a row says. Inside a place, the table of
 kinds decides.
 
 Among the levels, a file imports its own child units, its own unit's logic folder, and the stores, types file,
@@ -151,7 +151,8 @@ By kind — a kind imports only what its row names; "types" covers schemas and c
 
 Code of the base counts as its kind. Lib is called by meaning: an action of the app is a task, and the task calls
 lib; a value from outside with no business meaning — the window size — a Presenter or stateful logic takes
-directly.
+directly. Either may call lib itself where a task would only pass the call on — no step, condition or store
+change of its own. Advice, not checked: the task.
 
 Options and props name what the code does, never who calls it: no caller, screen or scenario (`fromTap`,
 `forCheckout`). A closed set of places a shared component supports, each with its own look and behaviour, is a

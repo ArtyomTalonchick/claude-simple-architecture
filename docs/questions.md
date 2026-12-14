@@ -1818,7 +1818,8 @@ and the session-start hook state none of these rules and are unchanged. The READ
 an older version keeps loading it until restarted. `wake-lock-clock-and-forecast` and
 `battery-storage-cards-and-tokens` hold the allowed cases, clean; `orientation-lock-and-hourly-forecast` holds
 a one-off act called from a Presenter and an adapter's part lying flat. Later changed (#170): a part lying flat
-in `adapters/` is allowed (Q100).
+in `adapters/` is allowed (Q100). Later changed (#181): the one-off act called from a Presenter, where a task
+would only pass the call on, is allowed too (Q112).
 
 ## Q98. Where does a type derived from a constant lie when one file uses it, is a prop that names a place a caller, and how does a table show no part?
 
@@ -2378,3 +2379,60 @@ answers by the value's source); "the token, a retry" in the server's row and "a 
 in the row of the app's data (the last sentence of the server's row); `TokenListener` (the card View);
 "however heavy"; and words in seven lines of the examples. No eval fixture holds such a core or such an
 adapter, and no grader expects a finding on one; none was edited or run.
+
+## Q112. Is a call of lib from a Presenter or stateful logic a violation when a task would only pass the call on?
+
+**Question.** Presenters send an activity event through a typed lib adapter — next to the message in their
+handler's `catch`, first in the handler of a ui-kit control, right after a form shows its error. Law 4 said
+"an action of the app is a task, and the task calls lib", and that a Presenter takes directly only "a value
+from outside with no business meaning". Read strictly, each such call needs a task of its own, and that task
+would hold one line. The reviewer flagged the calls twice as a judgement, under law 4 and the row "Who calls
+it" of the card Lib. Are they violations?
+
+**Context.** #181. Both findings were left unfixed in the project they came from: the owner judged the direct
+call simpler than a layer with nothing of its own.
+
+**Status.** answered
+
+**Answer.** No. Law 4 of the model adds, after the sentence on lib: "Either may call lib itself where a task
+would only pass the call on — no step, condition or store change of its own. Advice, not checked: the task."
+Decided while writing:
+
+- **The test is what the task would hold, not what is called.** The cases are not listed — no "an event", no
+  "a request": the code decides. A task whose body would be the one call of lib, with its arguments passed
+  through and its result returned as it is, has nothing of its own. A step before or after the call, a
+  condition on the app's data (the row "A caller that reads the app's data to decide whether to call" of the
+  card Task) or a store change — a result written for units that did not call included — is the action's, and
+  stays a task.
+- **The task stays the recommended way,** in the form the rule format has for advice the reviewer does not
+  report: "advice, not checked". The reviewer agent already says that what a text calls allowed, advice or
+  "not checked" is no finding, so it gets no line.
+- **In the model only.** The statement stands in one place. The cards Presenter and Stateful logic copy the
+  row of imports and say nothing of lib; a row there would repeat law 4. The card Presenter is not changed.
+- **The card Lib.** The row "Who calls it" links to law 4 and said that an act on the platform that returns
+  nothing is called "by a task when one-off" (Q97). That read as a rule of its own, stricter than law 4; it is
+  now "as an action when one-off", so law 4 answers it: a task, or the handler itself where the task would
+  only pass the call on. The Bad line "calls postFavourite — an action of the app" is "calls postFavourite,
+  changes the store — a task": the Good example has that task, and the store change is what makes it one.
+  The row of the app's own server still says its requests are "called by tasks": it says where a request
+  lies, and who may call it is the row "Who calls it".
+- **A function that only passes the call on** — `sendFeedback = (text) => postFeedback(text)` among the
+  parts of stateful logic — is still a task by its kind and is placed as one. The rule lets the caller make
+  the call itself; it does not make a wrapper another kind.
+- **A request of the app's server is not set apart.** A handler that calls one request and keeps the answer
+  in its own state is the same case: the task would only pass the call on. This is wider than the events the
+  issue came from, and follows from its test; a line between "an event" and "a request" would be a list of
+  cases.
+- **An app with no UI** has no Presenter; the row of a handler there (the addition of an app with no UI) is
+  not changed.
+
+Budgets: none is raised. The model stays at 1,354 words and the card Lib at 1,108. Removed from the model to
+make room, each stated elsewhere: "A place says where code lies." (the heading Places and the map); "Each
+import is checked by the places of both files and by their kinds." (the two tables, each of which says "imports
+only what its row names", and "Inside a place, the table of kinds decides"); in the map, "the unit's own code"
+(the definition of a unit) and "the same shape" (law 1); the first "only" of "Imports only go down the
+picture". The eval graders are edited by hand, and no case was run: `orientation-lock-and-hourly-forecast`,
+whose Presenter calls a one-off act of a lib core, is a clean case; `server-calls` and
+`quote-search-and-countdown`, whose Presenters call one request and set their own state, expect three
+findings in place of four and no finding on that Presenter. `filter-feedback-and-export` stays: its
+`sendFeedback` is a task outside the tasks folder.

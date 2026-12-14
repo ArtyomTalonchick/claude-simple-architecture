@@ -18,7 +18,7 @@
 | A dependency by key: a text or a service looked up by a name defined outside lib | a violation, as an import is. Not one: a name the core defines and sends as its own — the event `returned`, which the app's registry lists too — or a value that defines it, the time away: the module's subject |
 | Code outside `adapters/` that knows the app by meaning — named after or shaped by a domain entity — with no import of the app | a violation: app code, placed by its users ([the model](../model.md), law 3) |
 | A core whose types or logic name a field of the app's data, not of its module's subject — a tracker's context typed or compared as a page path and flags | a violation, with no import too: the core takes any object and treats its fields alike; an adapter or the app names them |
-| Who calls it | by meaning ([the model](../model.md), law 4); a value from outside comes through an adapter. An act on the platform that returns nothing — a screen wake lock — is called through an adapter of stateful logic when tied to a screen's lifetime, by a task when one-off |
+| Who calls it | by meaning ([the model](../model.md), law 4); a value from outside comes through an adapter. An act on the platform that returns nothing — a screen wake lock — is called through an adapter of stateful logic when tied to a screen's lifetime, as an action when one-off |
 | Stateful logic that runs an action of the app | takes the [task](task.md) as an argument and runs it from a handler it returns or once on start |
 | The module of the app's own server | its core's `request` and a function per request over it: in `adapters/`, called by tasks or by a lib module; or, with one caller, above that [task](task.md), over `request` from `index`, which then exports it. Given the session, its core reads the token per request and shares one refresh among the requests refused meanwhile |
 | The app's data a module needs — the token, the user | recommended: a task of the app's tasks folder, called by the start file, sets the module up with functions of the app. Allowed: a unit with an empty [View](view.md) whose effect hands a store value to the module's setter. A value the module changes — a refreshed token — returns through a callback the app passed in |
@@ -84,5 +84,5 @@ src/
     Sidebar/
       _logic/
         presenter       imports lib/window/adapters/windowSize
-                        calls postFavourite — an action of the app
+                        calls postFavourite, changes the store — a task
 ```

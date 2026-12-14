@@ -1,6 +1,6 @@
 schema_version: "1.1"
 name: orientation-lock-and-hourly-forecast
-description: One violation of the card Lib — a Presenter whose handler calls a one-off act on the platform of a lib module itself, with no task — beside an adapter whose part lies flat beside it in `adapters/`, which must give no finding, and a clean unit that loads the hourly forecast through a task.
+description: A clean tree on law 4 and the card Lib — a Presenter whose handler calls a one-off act on the platform of a lib module itself, where a task would only pass the call on, an adapter whose part lies flat beside it in `adapters/`, and a unit that loads the hourly forecast through a task; none may give a finding.
 execution:
   timeout_seconds: 900
   allowed_tools: [Read, Glob, Grep]
