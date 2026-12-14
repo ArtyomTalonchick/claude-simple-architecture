@@ -81,6 +81,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   sentence), "flat beside it or an entry folder" (the card A unit, which the row links to), half of the advice
   on a core of its own module (the Good example shows it) and reasons in the examples; in the reviewer agent,
   three asides. No eval case holds such a core; none was edited or run.
+- **A lib core may define a name of its own that a registry of the app also lists, and an adapter may only
+  fix the type parameters of a generic core.** The card Lib called "a dependency by key" a name "defined
+  outside lib", and did not say whose a name is when the core defines it and the app's registry lists it too:
+  the reviewer flagged, as a judgement, a core that sends its own event by name and holds the time that
+  defines the event. The row now says what is not such a dependency: a name the core defines and sends as its
+  own — the event `returned`, which the app's registry lists too — or a value that defines it, the time
+  away. Both are the module's subject, the registry only lists the name, and the dependency goes from the app
+  to lib. A name of the app's data that a core reads or decides by stays a violation, and the app may still
+  hand a name in through the module's configuration. The row of `adapters/` lists a generic core with its
+  type parameters fixed as an adapter (Q111). No budget is raised: the card Lib stays at 1,108 words. Removed
+  to make room, each stated elsewhere or an example: "it could move to another project as it is" (a reason of
+  the row of `core/`), "never because a value changed" (the card Task, linked there), the examples of what
+  the server's `request` and the app's functions do (the last sentence of the server's row),
+  `TokenListener` (the card View), "however heavy" and words in the examples. No eval case holds such a core
+  or adapter; none was edited or run.
 
 ## [0.5.2] — 2026-12-11
 

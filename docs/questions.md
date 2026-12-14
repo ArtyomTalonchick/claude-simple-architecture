@@ -2326,3 +2326,55 @@ not import it" and "takes new values", which the Good example shows; and words i
 The reviewer agent stays at 1,528: "to find the plugin's files", "a signal, not a violation" and "do not leave
 it out" are removed. The cores of the eval fixtures name only fields of their own subject — the options of a
 request, a position, a share target, a session's token — so no case expects otherwise; none was edited or run.
+
+## Q111. Is a name a lib core defines for itself a dependency by key when a registry of the app lists it too, and is a generic core with its type parameters fixed an adapter?
+
+**Question.** A core of a module that watches the user's activity sends events of its own by name — a click,
+a return to the tab after a time away — and holds the time that makes a return. The app has a registry of
+events that checks every event before it is sent, so the names stand there too. The reviewer flagged the core
+twice, as a judgement: "a dependency by key", and, for the time away, "the app's own choice" that a core may
+not hold as a constant. In the same module an adapter is only a generic function of the core with its type
+parameter set to a type of the app. Is the core wrong, and is that an adapter?
+
+**Context.** #179. Both findings were left unfixed in the project they came from. Q110 (#180) left this case
+open: "a name the core defines and sends as its own".
+
+**Status.** answered
+
+**Answer.** The core is right, and so is the adapter. The row "A dependency by key" of the card Lib says what
+is not one: "a name the core defines and sends as its own — the event `returned`, which the app's registry
+lists too — or a value that defines it, the time away: the module's subject". The row of `adapters/` lists
+"a generic core with its type parameters fixed". Decided while writing:
+
+- **Why the name is the core's.** A dependency by key is a lookup by a name defined outside lib: the name
+  belongs to the app and lib needs the app to resolve it. Here the module defines the name — no unit of the
+  app owns the tab's visibility, and the module is the one that knows the user came back. The registry only
+  lists the name so that other code can check and read the event; the dependency goes from the app to lib.
+- **One line with Q110.** The row of Q110 forbids a core to name "a field of the app's data, not of its
+  module's subject"; this sentence calls the name the core defines "the module's subject", in the same words.
+  A name of the app's data the core reads or decides by stays a violation; a name the core sends as its own is
+  allowed. The test between them: who defines the name.
+- **The value that defines the event** — the time away that makes a return — is the module's too, by the same
+  reason: it is part of what the event means, and the module defines the event. This is not the last sentence
+  of the row "What a core does not know", which stays: a decision of the app — the paths a tracker skips — is
+  a parameter, never a constant of lib. The issue's Done-when names only the name; its comment brings the
+  value as a part of the same finding, left unfixed for the same reason, so the sentence covers both.
+- **The other way stays valid:** the app may hand the name in through the module's configuration, as the row
+  "What a core does not know" says. The card does not repeat it; a setting that only one value can ever fill
+  is not asked for.
+- **The core still imports nothing.** A core that imports the registry, or its type, from the app breaks the
+  import table as before; the sentence is about the name only.
+- **A sentence of the row "A dependency by key", not a row of its own:** it says what the case of that row
+  does not cover, and costs no second heading.
+- **The adapter** is in the list of the row of `adapters/`, before the conversion: it is fitted to a need of
+  the app — its type — and may import the app's types. The row's "never a wrapper … no one asked for" stays:
+  the app asked for its type.
+
+Budgets: none is raised. The card Lib stays at 1,108 words. Removed to make room, each stated elsewhere or an
+example: "it could move to another project as it is" in the row of `core/` (a reason; the row states the
+rule); "never because a value changed" in the row of stateful logic that runs an action (the row "An effect or
+stateful logic that calls a task when a value changes" of the card Task, which the row links to and which
+answers by the value's source); "the token, a retry" in the server's row and "a read of the token, a refresh"
+in the row of the app's data (the last sentence of the server's row); `TokenListener` (the card View);
+"however heavy"; and words in seven lines of the examples. No eval fixture holds such a core or such an
+adapter, and no grader expects a finding on one; none was edited or run.
