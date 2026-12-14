@@ -15,7 +15,6 @@ concern.
 | Steps of one job: waiting, cancelling and retrying one request | one concern |
 | What forms a group | state and lifecycle, not results: a request or a subscription can. A value computed only from the input forms none — a filter's options, its selected option and the filtered list are one concern — nor does a reference to an element that only one inline handler uses |
 | A listener that outlives the call that added it | stateful logic, not a [plain function](plain-function.md); free of the UI framework, a [lib](lib.md) core's subscription |
-| Calling a task | [Task](task.md) |
 
 **Good.**
 
@@ -38,5 +37,5 @@ OrderSearch/
     orderSearch     the field and the request in one — two concerns
     formatPrice     named as a plain function, but follows the currency in the store — stateful logic
     _tasks/
-      currentUser   subscribes to the user store — stateful logic, not a task
+      currentUser   subscribes to the user store — stateful logic
 ```

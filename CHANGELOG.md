@@ -46,6 +46,26 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `places` is raised from 2,774 to 2,787 for the new row of the card Lib (1,095 to 1,108), with the words
   taken from `model` (1,367 to 1,354), where the sentence on what callers do not learn is removed. No total
   is raised.
+- **A computation that has a name is advised to become a util, and the reviewer reports the advice.** A
+  filter with a sort, a chain of derived values, page arithmetic or a label chosen by several conditions, left
+  as lines in the body of a Presenter, stateful logic or a task, reads better as a named function — even three
+  lines with one user: the name says what the lines are for, and the function is tested alone. The card Plain
+  function has a row for it: such a computation, or one repeated in two or more files, is `reported **advice**`
+  to become one util, placed by its users — above its user only in a very short file, else in the unit's utils
+  folder or the app's. A lone simple ternary or template string gets none. This widens the advice of a named
+  function above the Presenter, which was not reported: that sentence of the card Presenter is removed, so the
+  rule stands in one place. The reviewer agent lists such advice under a new part of its report, **Advice**,
+  before Warnings; it is never a finding or a warning and is not counted, and advice a text calls "not
+  checked" is still not reported. `docs/rule-format.md` names the two forms of advice (Q109). The Good example
+  of the React file of Presenter calls a util in place of an inline filter. Budgets: the reviewer agent is
+  raised from 1,500 to 1,528 for the new part of the report, with the words taken from `additions` (3,248 to
+  3,220), from five files that were under their budgets; the group `kinds` stays at 2,859 — the card Plain
+  function 386 → 449, from the cards Task 466 → 431, Presenter 425 → 411, Stateful logic 346 → 336 and Store
+  369 → 365. Removed to make room, each stated elsewhere: in the card Task, the row "A step or a request only
+  this task calls" (the row "A part with one user" of the card A unit, and the row of the server's module of
+  the card Lib); in the card Stateful logic, the row "Calling a task", which only linked to the card Task; a
+  reason in an example of the cards Plain function, Stateful logic and Store (their own rows). No total is
+  raised. No eval case expects otherwise; none was edited or run.
 
 ## [0.5.2] — 2026-12-11
 

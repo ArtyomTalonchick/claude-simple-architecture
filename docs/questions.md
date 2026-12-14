@@ -2235,3 +2235,50 @@ Budgets: the model gives 13 words to the group `places` (1,367 to 1,354; 2,774 t
 **Imports.**, "no store, no task, no level" (the row itself); the Good line of a Presenter that takes the
 window size (the model, law 4); the Bad line of a function that reads the platform's storage outside lib (the
 card Plain function). The fixtures: [evals.md](evals.md), "The fixtures after lib was narrowed"; none was run.
+
+## Q109. Is a computation that has a name, left in the body of its user, a violation, and does the reviewer say so?
+
+**Question.** A Presenter, stateful logic or a task often holds a computation that could be given a name — a
+filter with a sort, a chain of derived values, page arithmetic, a label chosen by several conditions. The owner
+finds it better as a named function, even three lines with one user: the name says what the lines are for, and
+the function can be tested alone. The rules had only the advice of Q106, for one case — a returned value that
+a transformation builds — and the reviewer did not report it. Is the wider case a rule, and where does the
+function lie?
+
+**Context.** #184, which depends on #182 (the util and the utils folder) and widens point 1 of Q106: one text,
+not two. The statements of the issue are the owner's; the form is decided here.
+
+**Status.** answered
+
+**Answer.** It is advice, never a violation, and the reviewer gives it. One row of the card Plain function, "A
+computation with a name in a Presenter, stateful logic or a task … or one repeated in two or more files": one
+util, placed by its users. Decided while writing:
+
+- **Where the function lies** is not said twice. "Placed by its users" is law 3 and the card A unit: with one
+  user, the unit's utils folder; with users in two or more units, the app's. The row adds only what is stricter
+  than the row "A part with one user" of the card A unit: the function stays above its user only in a very
+  short file.
+- **What gets no advice:** a lone simple ternary or a template string. The row lists what is a computation with a
+  name, so that the answer can be checked in code.
+- **The advice of Q106 is removed** from the row "A value that may be absent" of the card Presenter: a value a
+  transformation builds is a computation with a name, and the new row covers it. That advice was not reported;
+  the owner now asks the reviewer to advise, so this point of Q106 is replaced.
+- **A second form of advice.** `advice, not checked: …` (Q102) is advice the reviewer does not report, and
+  stays for every other case. Advice the reviewer reports is written `reported **advice**: …`, in bold as a
+  warning is. The reviewer agent lists it under **Advice**, a new part of the report before Warnings; it is
+  not a finding, not counted, and leaves the line `No findings` as it is. [rule-format.md](rule-format.md)
+  names both forms.
+- **The stack.** The Good example of the React file of Presenter held an inline filter with a mapping; it now
+  calls a util, so the example does not show what the core advises against.
+
+Budgets: both totals were used up. The reviewer agent takes 28 words from the group `additions` (1,500 to
+1,528; 3,248 to 3,220), from five additions that were under their budgets. The group `kinds` is unchanged:
+the card Plain function 386 → 449, from the cards Task 466 → 431, Presenter 425 → 411, Stateful logic 346 → 336
+and Store 369 → 365. Removed to make room, each stated elsewhere: the row "A step or a request only this task
+calls" of the card Task (a step above its task: the row "A part with one user" of the card A unit; a request
+with one caller above that task, over `request`: the row "The module of the app's own server" of the card
+Lib); the row "Calling a task" of the card Stateful logic, which held only a link; "UI state" and "I/O" in the
+examples of the card Plain function, "not a task" in the Bad example of the card Stateful logic and "that
+page's own logic" in the Bad example of the card Store (their own rows). No eval case expects a report without
+advice, and advice changes no expected finding or warning: a clean case is graded by its line `No findings`,
+which stays. None was edited, and none was run.

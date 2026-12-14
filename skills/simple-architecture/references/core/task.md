@@ -19,7 +19,6 @@ of the call and what follows.
 | Loading, the error and the result | kept by the caller, or written by the task to a store when units that did not call it show them |
 | "The latest call wins" | the task cancels its ongoing call through a handle kept in a store |
 | An optimistic update and its rollback | one task |
-| A step or a request only this task calls | may lie in the task's file, a part of it ([the model](../model.md), law 5); the request, over `request` of the server's [lib](lib.md) module |
 
 **Good.**
 

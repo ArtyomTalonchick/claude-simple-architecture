@@ -12,6 +12,7 @@ no state between calls: a util or a UI function.
 |---|---|
 | One that reaches the server, or reads or writes a storage directly | a violation: the call lies in [lib](lib.md) |
 | A util | one definition wherever it lies: only its users differ. What it needs of a store comes as an argument |
+| A computation with a name in a Presenter, stateful logic or a task — a filter with a sort, a chain of derived values, page arithmetic, a label chosen by several conditions — or one repeated in two or more files | reported **advice**: one util, placed by its users; above its user only in a very short file. A lone simple ternary or template string: none |
 | A UI function | only the UI side uses it — a Presenter, stateful logic, other UI functions: it may reach a store, act on the screen, use the UI framework's API that is not stateful logic, and call a task as a Presenter does — await it and decide what the screen shows. Never among the utils |
 | A function a task calls that reaches a store | a step of the [task](task.md) |
 | A screen swap inside a screen transition that needs a task's change | calls the task, or takes its call as a callback; redoing the task's store changes itself is a violation |
@@ -26,7 +27,7 @@ SearchPage/
     _utils/
       formatPrice     number -> text
     showResults     screen and search stores changed inside a screen transition, then the caret
-                    redrawn — UI state
+                    redrawn
     waitForResize   waits once for the next resize or a timeout, removing its listener
     goHome          calls the task clearSearch inside a screen transition
 ```
@@ -36,9 +37,9 @@ SearchPage/
 ```
 SearchPage/
   _logic/
-    getClientId     reads and writes the platform's storage — I/O: it goes to lib
+    getClientId     reads and writes the platform's storage: it goes to lib
     goHome          empties the search store itself inside the transition — redoes the task clearSearch
-    formatPrice     a util — it belongs in _utils/
+    formatPrice     a util — belongs in _utils/
     _utils/
       showResults   a UI function
     _tasks/

@@ -15,10 +15,7 @@ export type OrderListProps = { status: OrderStatus };
 
 export const usePresenter = ({ status }: OrderListProps) => {
   const { orders, isLoading } = useOrders(); // stateful logic: subscribes to the orders store
-  const rows = useMemo(
-    () => orders.filter((o) => o.status === status).map((o) => ({ ...o, total: formatPrice(o.sum) })),
-    [orders, status],
-  );
+  const rows = useMemo(() => toOrderRows(orders, status), [orders, status]); // a util: the filter and the prices
   const { page, pageCount, setPage } = useOrderPage(status);
   const pagination: PaginationProps | null = pageCount > 1 ? { page, pageCount, onPageChange: setPage } : null;
   return { rows, isLoading, pagination, open: openOrder };

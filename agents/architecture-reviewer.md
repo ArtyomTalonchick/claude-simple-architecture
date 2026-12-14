@@ -92,7 +92,8 @@ judgement is not a finding.
   that add to it, or an addition and a stack file of another card: one finding, naming each. A file wrong only
   by using or passing on what another finding names has none.
 - Not sure a line breaks a rule, or the call is a judgement → say so in the finding: do not leave it out.
-- What a text names a **warning** — a signal, not a violation — goes under Warnings, never as a finding.
+- What a text names a **warning** — a signal, not a violation — goes under Warnings, and what it names reported
+  **advice**, under Advice: neither is a finding.
 - A file section 3 did not list is not checked; name it in the report.
 
 ## 5. Report
@@ -122,6 +123,13 @@ model; an addition counts as `core`.
 No findings: the change follows every rule checked (<N> rules).
 ```
 
+**Advice**, before Warnings, if any:
+
+```
+Advice:
+- src/orders/_logic/presenter.ts:18 — <Rule name>: the filter with the sort, as a util.
+```
+
 **Warnings**, last, only when there are any:
 
 ```
@@ -138,5 +146,5 @@ Warnings:
 only when you read it in the repository in this run; your context is not the repository. What you did not read,
 name as "not read", never as missing.
 
-Write plain, short English. Do not suggest fixes unless the caller asks. The report has no other part:
+Write plain, short English. Suggest no other fix unless the caller asks. The report has no other part:
 no list of clean files, no notes.

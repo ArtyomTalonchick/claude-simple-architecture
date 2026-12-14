@@ -116,8 +116,11 @@ The stack's `README.md` lists every file of the stack, and says so when the stac
 - An answer in a **Cases.** table must be something the agent can actually check in code, not a matter of taste.
 - Advice — a better way the reviewer does not report — has one form: `advice, not checked: <the better way>`,
   at the end of the answer of the case it belongs to, or of a list item of an addition. It names the better way
-  only; the other way stays allowed and is not listed. The reviewer agent reports nothing a text calls advice,
-  so advice adds no line there. A core text words it with no syntax of a language; a stack file may show it.
+  only; the other way stays allowed and is not listed. The reviewer agent reports no such advice, so it adds
+  no line there. A core text words it with no syntax of a language; a stack file may show it.
+- Advice the reviewer does report has the form `reported **advice**: <the better way>`, in the answer of a
+  case that names what the reviewer sees in code. It is listed under Advice in the report, never as a finding
+  or a warning; the other way stays allowed.
 
 ## Adding a case
 
@@ -146,9 +149,9 @@ Every fix adds text, so the text is held short by two totals, a budget per file 
   | `model` — `model.md` | 1,354 |
   | `kinds` — the seven cards of kinds, about 400 each | 2,859 |
   | `places` — the cards of places | 2,787 |
-  | `additions` | 3,248 |
+  | `additions` | 3,220 |
   | `stacks` — the stack files and their READMEs | 3,477 |
-  | `reviewer` — the reviewer agent | 1,500 |
+  | `reviewer` — the reviewer agent | 1,528 |
   | `skill` — `SKILL.md` | 825 |
   | `config` — `references/config.md` | 750 |
   | `coreReadme` — `core/README.md` | 200 |

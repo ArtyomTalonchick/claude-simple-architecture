@@ -35,6 +35,6 @@ OrdersPage/
 OrdersPage/
   _stores/
     ordersStore     the orders and loadOrders, which calls the server — a task inside a store
-                    pageTitle — a computation for one page: that page's own logic
+                    pageTitle — a computation for one page
     cartStore       reads ordersStore — a store that reaches another store
 ```
